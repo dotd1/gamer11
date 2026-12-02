@@ -38,8 +38,18 @@ Flash it with Rufus.
 
 ### Post-install (`-PostInstall On`)
 
-None of these programs are on the ISO. `C:\Windows\Setup\Scripts\PostInstall.ps1` downloads them after the first
-logon, the way the Vain Playbook installs Vain Tools:
+None of these programs are on the ISO. The ISO carries only a small bootstrap. After the first logon it asks GitHub
+for the newest commit of this repo, then downloads [`postinstall/PostInstall.ps1`](postinstall/PostInstall.ps1) and
+your configs from that commit and runs the script. So every install, and every run of **gamer11 post-install**
+from Start, uses whatever is on `main` right now. If GitHub can't be reached, it runs the copy baked into the ISO.
+
+To change what gets installed, edit `catalog/60-postinstall.psd1`, then run `.\gamer11.ps1 -ExportPostInstall`, then
+commit and push. You don't rebuild the ISO. `-SelfTest` fails while the committed script is out of date.
+
+Pulling from `main` means anyone who can push to this repo can run code, elevated, on machines installed from the ISO.
+Keep the repo's write access to yourself.
+
+These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 
 | Tool | Where it comes from | Your settings |
 | --- | --- | --- |

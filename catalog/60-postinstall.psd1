@@ -1,21 +1,26 @@
 # Post-install (PostInstall=On): personal tools and their settings. Nothing here is on the ISO.
-# At first logon, C:\Windows\Setup\Scripts\PostInstall.ps1 runs. It downloads:
+# At first logon, the bootstrap baked into the ISO (PostInstall-Bootstrap.ps1) looks up the newest commit of the
+# repo, downloads postinstall/PostInstall.ps1 from it and runs it with -Ref <that commit>. If GitHub can't be
+# reached, it runs the PostInstall.ps1 copy that was baked into the ISO instead.
+# The post-install script downloads:
 #   - third-party binaries from their own upstream release, pinned to a version and checked against a SHA-256
 #     (gamer11 never re-hosts other people's software)
-#   - configs from this repo's postinstall\ folder, pinned to a commit
-# Every step can be run again, and a Start-menu shortcut "gamer11 post-install" re-runs the whole script,
-# for example when the first logon was offline. Log: C:\Windows\Setup\Scripts\PostInstall.log
+#   - configs from this repo's postinstall\ folder, at the same commit as the script ($Ref)
+# After changing this file: .\gamer11.ps1 -ExportPostInstall, then commit and push. -SelfTest fails while the
+# committed postinstall/PostInstall.ps1 is out of date.
+# Every step can be run again. The Start-menu shortcut "gamer11 post-install" runs the bootstrap, so it always
+# gets the newest version. Log: C:\Windows\Setup\Scripts\PostInstall.log
 @{
 PostInstall = @(
     @{ Id='pi.settings'; When=@{ PostInstall='On' }; Note='settings, re-run shortcut, wait for internet'; Source='gamer11'
        Script=@'
-$script:Base     = 'https://raw.githubusercontent.com/dotd1/gamer11/ff8f8968bff10b842ad6ec5e0c882be8db595269/postinstall'
+$script:Base     = "https://raw.githubusercontent.com/dotd1/gamer11/$Ref/postinstall"
 $script:TimerRes = 5065   # 100 ns units (0.5065 ms). Best value from timer_latency_sweep.ps1 on the build PC; re-measure on new hardware.
 $script:Tools    = 'C:\Tools'
 $script:Startup  = [Environment]::GetFolderPath('Startup')
 $script:Programs = [Environment]::GetFolderPath('Programs')
 New-Item -ItemType Directory -Force -Path $Tools | Out-Null
-New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments '-NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\PostInstall.ps1' -RunAsAdmin
+New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments '-NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\PostInstall-Bootstrap.ps1' -RunAsAdmin
 if (-not (Wait-G11Online)) { throw 'no internet: the download steps below will fail. Run "gamer11 post-install" from Start once online.' }
 '@ }
 

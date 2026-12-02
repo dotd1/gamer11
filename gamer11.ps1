@@ -39,6 +39,7 @@ param(
     [string[]]$UpdatePackages = @(),
     [switch]$PlanOnly,
     [switch]$SelfTest,
+    [switch]$ExportPostInstall,
     [switch]$NoMenu,
     [switch]$KeepWork,
     [string]$Oscdimg
@@ -58,6 +59,15 @@ $schema = Get-G11ProfileSchema
 # Self-test: every combination of the options must either be rejected by Test-G11Profile or pass the gaming
 # safety rules. No image needed.
 # ----------------------------------------------------------------------------------------------------------
+# postinstall/PostInstall.ps1 in the repo is what every install downloads. Regenerate it after changing the catalog.
+$postInstallFile = Join-Path $root 'postinstall\PostInstall.ps1'
+function Get-G11PostInstallText { New-G11PostInstallScript -Plan (Resolve-G11Plan -Catalog $catalog -Profile (New-G11Profile @{ PostInstall = 'On' })) }
+if ($ExportPostInstall) {
+    [IO.File]::WriteAllText($postInstallFile, (Get-G11PostInstallText), (New-Object System.Text.UTF8Encoding($true)))
+    Write-G11Log "Wrote $postInstallFile - commit and push it so new installs pick it up" Ok
+    exit 0
+}
+
 if ($SelfTest) {
     $keys = @($schema.Keys)
     $combos = @(@{})
@@ -76,7 +86,7 @@ if ($SelfTest) {
         # The generated first-boot scripts and answer file must parse, or setup silently runs nothing.
         try {
             $gen = New-G11SetupScripts -Plan $plan
-            foreach ($name in 'Specialize', 'FirstLogon', 'PostInstall') {
+            foreach ($name in 'Specialize', 'FirstLogon', 'PostInstall', 'PostInstallBootstrap') {
                 if (-not $gen[$name]) { continue }
                 $tok = $null; $perr = $null
                 [void][System.Management.Automation.Language.Parser]::ParseInput($gen[$name], [ref]$tok, [ref]$perr)
@@ -96,7 +106,8 @@ if ($SelfTest) {
         @{ Name = 'Updates=Off rejected with Gaming=On';   Pass = [bool](Test-G11Profile -Profile (New-G11Profile @{ Gaming = 'On'; Updates = 'Off' })) }
         @{ Name = 'Defender=Removed rejected with Gaming=On'; Pass = [bool](Test-G11Profile -Profile (New-G11Profile @{ Gaming = 'On'; Defender = 'Removed' })) }
         @{ Name = 'PostInstall=Off adds no post-install script'; Pass = -not (New-G11SetupScripts -Plan (Resolve-G11Plan -Catalog $catalog -Profile (New-G11Profile @{ PostInstall = 'Off' }))).PostInstall }
-        @{ Name = 'Post-install configs are pinned to a commit'; Pass = -not ($catalog.PostInstall | Where-Object { $_.Script -match '__G11REF__' }) }
+        @{ Name = 'Post-install configs come from the same commit as the script ($Ref)'; Pass = [bool](($catalog.PostInstall | Where-Object { $_.Id -eq 'pi.settings' }).Script -match '/\$Ref/postinstall') }
+        @{ Name = 'postinstall\PostInstall.ps1 is up to date (else run -ExportPostInstall)'; Pass = (Test-Path -LiteralPath $postInstallFile) -and (([IO.File]::ReadAllText($postInstallFile) -replace "`r`n", "`n") -eq ((Get-G11PostInstallText) -replace "`r`n", "`n")) }
         @{ Name = 'Third-party post-install binaries carry a SHA-256'; Pass = -not ($catalog.PostInstall | Where-Object { $_.Script -match "Get-G11File -Url '[^']*(\.exe|\.zip)'" -and $_.Script -notmatch '-Sha256' }) }
         @{ Name = 'No profile deletes Windows Update services'; Pass = -not ($catalog.Registry | Where-Object { $_.ContainsKey('Delete') -and $_.Key -match 'Services\\(wuauserv|UsoSvc|WaaSMedicSvc)' }) }
     )
@@ -358,7 +369,10 @@ try {
     $utf8Bom = New-Object System.Text.UTF8Encoding($true)
     [IO.File]::WriteAllText((Join-Path $scriptsDir 'Specialize.ps1'), $gen.Specialize, $utf8Bom)
     [IO.File]::WriteAllText((Join-Path $scriptsDir 'FirstLogon.ps1'), $gen.FirstLogon, $utf8Bom)
-    if ($gen.PostInstall) { [IO.File]::WriteAllText((Join-Path $scriptsDir 'PostInstall.ps1'), $gen.PostInstall, $utf8Bom) }
+    if ($gen.PostInstall) {
+        [IO.File]::WriteAllText((Join-Path $scriptsDir 'PostInstall.ps1'), $gen.PostInstall, $utf8Bom)   # offline fallback
+        [IO.File]::WriteAllText((Join-Path $scriptsDir 'PostInstall-Bootstrap.ps1'), $gen.PostInstallBootstrap, $utf8Bom)
+    }
     $record = [ordered]@{ Builder = 'gamer11'; Built = (Get-Date).ToString('s'); SourceIso = [IO.Path]::GetFileName($Iso); Edition = $Edition; Release = $stats.Release; Profile = $cfg; Applied = @($plan.Included.Values | ForEach-Object { $_ } | ForEach-Object { $_.Id }) }
     [IO.File]::WriteAllText((Join-Path $scriptsDir 'gamer11-build.json'), ($record | ConvertTo-Json -Depth 4), $utf8Bom)
 
