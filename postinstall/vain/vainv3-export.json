@@ -1,0 +1,539 @@
+{
+  "format": "VainGovernorConfig",
+  "version": 1,
+  "exported": "2026-12-02T09:57:58Z",
+  "name": "vainv3",
+  "sections": {
+    "rules": {
+      "values": {},
+      "keys": {
+        "ApplicationFrameHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "backgroundTaskHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "CompatTelRunner.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "CompPkgSrv.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "conhost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "cs2.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {
+            "Threads": {
+              "values": {},
+              "keys": {
+                "0": {
+                  "values": {
+                    "MatchDescription": "sz:MainThrd",
+                    "Priority": "dword:2"
+                  },
+                  "keys": {}
+                },
+                "1": {
+                  "values": {
+                    "MatchDescription": "sz:D3D11RenderThread",
+                    "Priority": "dword:2"
+                  },
+                  "keys": {}
+                }
+              }
+            }
+          }
+        },
+        "ctfmon.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "deadlock.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "ThreadDirector": "dword:1",
+            "GpuPriority": "dword:4",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {
+            "Threads": {
+              "values": {},
+              "keys": {
+                "0": {
+                  "values": {
+                    "MatchDescription": "sz:MainThrd",
+                    "Priority": "dword:2"
+                  },
+                  "keys": {}
+                },
+                "1": {
+                  "values": {
+                    "MatchDescription": "sz:D3D11RenderThread",
+                    "Priority": "dword:2"
+                  },
+                  "keys": {}
+                }
+              }
+            }
+          }
+        },
+        "denuvo-anti-cheat-update-service.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "ThreadDirector": "dword:3"
+          },
+          "keys": {}
+        },
+        "Discord.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "Discovery.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "ThreadDirector": "dword:1",
+            "GpuPriority": "dword:4",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "dllhost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "EABackgroundService.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "EACefSubProcess.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "EADesktop.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "EALocalHostSvc.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "EpicGamesLauncher.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "ThreadDirector": "dword:3"
+          },
+          "keys": {}
+        },
+        "fontdrvhost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "FortniteBootstrapper.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "ThreadDirector": "dword:3"
+          },
+          "keys": {}
+        },
+        "FortniteClient-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "ThreadDirector": "dword:1",
+            "GpuPriority": "dword:4",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "FortniteClient-Win64-Shipping_EAC_EOS.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "ThreadDirector": "dword:3"
+          },
+          "keys": {}
+        },
+        "FortniteLauncher.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "ThreadDirector": "dword:3"
+          },
+          "keys": {}
+        },
+        "FPSAimTrainer-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "ThreadDirector": "dword:1",
+            "GpuPriority": "dword:4",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {
+            "Threads": {
+              "values": {},
+              "keys": {
+                "0": {
+                  "values": {
+                    "MatchDescription": "sz:RenderThread*",
+                    "Priority": "dword:2"
+                  },
+                  "keys": {}
+                }
+              }
+            }
+          }
+        },
+        "GameInputRedistService.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "GameInputSvc.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "gamingservices.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "gamingservicesnet.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "low_audio_latency.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "MoUsoCoreWorker.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "msedgewebview2.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "MSIAfterburner.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "NVDisplay.Container.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "NVIDIA Overlay.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "OpenConsole.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "osu!.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "ThreadDirector": "dword:1",
+            "GpuPriority": "dword:4",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "PerfWatson2.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "resmatch.exe": {
+          "values": {
+            "PriorityClass": "dword:16384",
+            "GpuPriority": "dword:1",
+            "MemoryPriority": "dword:2",
+            "EcoQoS": "dword:1",
+            "BoostEnabled": "dword:0",
+            "ThreadDirector": "dword:3",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "Ripcord.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {
+            "Threads": {
+              "values": {},
+              "keys": {
+                "0": {
+                  "values": {
+                    "Priority": "dword:1",
+                    "MatchModule": "sz:winmm.dll"
+                  },
+                  "keys": {}
+                }
+              }
+            }
+          }
+        },
+        "RuntimeBroker.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "SearchFilterHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "SearchHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "SearchIndexer.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "SearchProtocolHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "ShellExperienceHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "ShellHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "sihost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "smartscreen.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "steam.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "steamservice.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "taskhostw.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "TextInputHost.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "TimerSet.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "TiWorker.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "TrustedInstaller.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "UnrealCEFSubProcess.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "UserOOBEBroker.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "Vain Governor.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "Vain Start.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "Vain Tools.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "window-switcher.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "winws.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "WMIADAP.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "WmiPrvSE.exe": {
+          "values": {
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "xmplay.exe": {
+          "values": {
+            "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "Zed.exe": {
+          "values": {
+            "BoostEnabled": "dword:0",
+            "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        }
+      }
+    },
+    "masks": {
+      "values": {},
+      "keys": {}
+    },
+    "director": {
+      "values": {
+        "HeavyThreads": "dword:2",
+        "Enabled": "dword:1",
+        "NormalizePriorities": "dword:1"
+      },
+      "keys": {}
+    }
+  }
+}
