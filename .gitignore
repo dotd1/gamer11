@@ -1,0 +1,7 @@
+*.iso
+*.log
+_extracted/
+_work/
+tools/
+vain/
+*.zip

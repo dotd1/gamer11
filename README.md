@@ -1,0 +1,147 @@
+# gamer11 builder
+
+Builds a debloated, privacy-hardened **Windows 11 gaming ISO** that fits on an **8 GB USB stick**, with toggles
+for **Gaming** (Microsoft Store / Xbox / Game Pass titles such as Forza Horizon and Halo keep working) and **Updates**.
+
+It improves on `tiny11maker.ps1` and `nano11builder.ps1` (in `_extracted\`) and takes its tweaks from the
+**win-config** docs. Every catalog entry names the doc it came from.
+
+## Quick start
+
+```powershell
+# elevated PowerShell (Windows PowerShell 5.1 or PowerShell 7)
+cd <folder with gamer11.ps1>
+.\gamer11.ps1                                   # interactive menu
+.\gamer11.ps1 -Iso .\Windows11.iso -Gaming On -NoMenu            # defaults for everything else
+.\gamer11.ps1 -PlanOnly -Gaming Off -Updates Off                 # show exactly what would change, touch nothing
+.\gamer11.ps1 -SelfTest                                          # check all 1024 toggle combinations
+```
+
+The build needs about 30 GB of free space for the work folder (`-WorkDir D:\g11work` to put it elsewhere) and
+takes about an hour. The ISO is written next to the script, along with a full log (`gamer11_<time>.log`).
+Flash it with Rufus.
+
+## Toggles
+
+| Option | Values (first = default) | What it does |
+| --- | --- | --- |
+| `-Gaming` | **On**, Off | On keeps the Store, Xbox app, Xbox sign-in, Game Bar, WebView2 and every service Game Pass needs. Tweaks that would break them are refused (see below). Off removes the Xbox apps and services and turns off Game DVR. |
+| `-Updates` | **SecurityOnly**, On, Manual, Off | See the next table. |
+| `-Defender` | **Configured**, Removed | Configured keeps the antivirus on and turns off cloud reporting, sample submission and Defender telemetry. Removed is **only allowed with Gaming Off**. |
+| `-VBS` | **On**, Off | Off disables virtualization-based security / memory integrity. You gain a few FPS but lose kernel exploit protection. |
+| `-Power` | **Desktop**, Laptop | Desktop: "gamer11 Performance" plan (core parking, USB suspend and PCIe ASPM off), hibernation and Fast Startup off, NIC power saving off. Laptop: Windows defaults. |
+| `-Edge` | **Remove**, Keep | Removes the Edge browser only. WebView2 (needed by the Xbox app) and EdgeUpdate (keeps WebView2 patched) stay. |
+| `-Location` | **Off**, On | Location service and policies. |
+| `-DeviceEncryption` | **Allow**, Prevent | Prevent stops automatic BitLocker device encryption. EFS is never disabled because Xbox installs need it. |
+| `-Account` | **Local**, Microsoft | Local hides the online-account screens during setup. You can still sign in to the Xbox app and Store with your Microsoft account later. |
+| `-PostInstall` | **On**, Off | After the first logon, downloads your tools and their settings in the background (see below). Off: nothing extra. |
+
+### Post-install (`-PostInstall On`)
+
+None of these programs are on the ISO. `C:\Windows\Setup\Scripts\PostInstall.ps1` downloads them after the first
+logon, the way the Vain Playbook installs Vain Tools:
+
+| Tool | Where it comes from | Your settings |
+| --- | --- | --- |
+| Vain Tools (Toolbox, Governor, Start, Shell) | official `VainUpdater.exe` from flashhez/VainTools, pinned commit + SHA-256 | Vain Governor rules (`postinstall/vain/VainGovernor.reg`, profile vainv3) |
+| TimerSet | OtaK/timertool-rs v0.4.0, SHA-256 | starts at logon with `-t 5065` (your best sweep value) |
+| Timer sweep | `postinstall/timer-res` | copied to `C:\Tools\timer-res`, never run automatically |
+| window-switcher | sigoden/window-switcher v1.19.0, SHA-256 | your `window-switcher.ini`, starts at logon |
+| RivaTuner Statistics Server | winget `Guru3D.RTSS` | your Global + per-game profiles, starts at logon |
+| resmatch | dotd1/resmatch v0.1.0 release, SHA-256 | autostart via `resmatch --install` |
+| SkyKakapo | `Update-SkyKakapo.ps1` (hash-checks the browser itself), update check at logon | desktop shortcut "Apply SkyKakapo customizations" runs `install.ps1` from dotd1/firefox-profile. Start the browser once first, so a profile exists. |
+| LGHUB Toggle | gitlab.com/9dotd1/lghubdisable, pinned commit + SHA-256 | Start-menu shortcut, run as admin |
+
+- Log: `C:\Windows\Setup\Scripts\PostInstall.log`.
+- If the first logon was offline, run **gamer11 post-install** from Start. Every step can safely run again.
+- Vain's own README says Vain Tools is made for systems set up by the Vain Playbook. gamer11 installs only Vain Tools
+  and your Governor rules. It does **not** run the playbook, which turns off UAC, VBS and CPU mitigations and removes
+  Defender.
+
+### Updates
+
+| Mode | Behaviour |
+| --- | --- |
+| `SecurityOnly` | Pins the release to the one in the ISO (read from the image, e.g. `26H2`), so feature updates are blocked. Monthly security and quality updates still install. No drivers, optional updates, feature rollouts (CFR), previews or MRT through Windows Update. |
+| `On` | Stock Windows Update. |
+| `Manual` | SecurityOnly + nothing installs automatically. "Check for updates" and the Store still work because the services are left on Manual. |
+| `Off` | Manual + hard block (WU access policies, services disabled). **Only allowed with Gaming Off**, because blocking WU can break Store and Gaming Services downloads. |
+
+No mode deletes Windows Update services. That is what makes nano11 unserviceable.
+
+### What Gaming=On protects (build fails if anything would touch it)
+
+`catalog\00-gaming-protected.psd1` lists what's protected, and `-SelfTest` proves no profile touches it:
+- **Apps:** Microsoft Store, StorePurchaseApp, App Installer, Xbox app, Xbox Identity Provider, Xbox TCUI, Game Bar, Windows Security UI.
+- **Components:** WebView2 (`System32\Microsoft-Edge-WebView`, `EdgeWebView`) and `SystemApps`.
+- **Services:**
+  - wuauserv, BITS, DoSvc and InstallService (Store downloads)
+  - ClipSVC and LicenseManager (licences)
+  - wlidsvc and TokenBroker (Microsoft account)
+  - the Xbl/Xbox services, GameInput, and iphlpsvc + Tcpip6 (Teredo for Xbox networking)
+  - mpssvc, BFE, IKEEXT and KeyIso, which `XboxNetApiSvc` depends on
+  - W32Time
+- **Settings never applied:**
+  - `NtfsDisableEncryption=1`: Xbox installs fail with 0x8007177E
+  - Microsoft account blocking
+  - Game Mode off
+  - Store auto-update off
+  - background apps force-denied
+  - WU hard block
+
+## What's removed and changed (default profile)
+
+- **Apps:** Clipchamp, Bing News/Search/Weather, Get Help, Office hub, Solitaire, Sticky Notes, new Outlook,
+  Power Automate, To Do, Dev Home, Alarms, Feedback Hub, Sound Recorder, Phone Link, Cross Device, Quick Assist,
+  Teams, Widgets. Copilot too, where an image ships it.
+  - **Kept:** codecs, Paint, Notepad, Photos, Camera, Calculator, Terminal, Snipping Tool, Media Player.
+- **Features on demand:** Steps Recorder, Internet Explorer mode, Math Input, PowerShell ISE, legacy Windows Media
+  Player, extra wallpapers, handwriting and speech recognition, Print Management, OneSync, VBScript.
+- **Files:** OneDrive setup and the Edge browser.
+- **Privacy:**
+  - telemetry policies, CEIP, advertising ID, inking/typing collection, OneSettings, WER
+  - suggestions/ads/Spotlight, cloud and web search in Start
+  - Copilot, Recall and Click to Do, activity history, cross-device and Phone Link, Find My Device, location
+  - DiagTrack and dmwappushservice off
+  - 16 telemetry scheduled tasks disabled at first boot
+  - Pro can only go down to "Required" diagnostic data; level 0 is honoured only on Enterprise/Education.
+- **Hardening:**
+  - LLMNR, NetBIOS and WPAD off; Remote Assistance and Remote Desktop off; AutoRun/AutoPlay off
+  - password-reveal button off, SMB insecure guest logons off, Delivery Optimization peer-to-peer off
+  - Guest account disabled, RemoteRegistry off
+  - UAC, firewall, Defender AV, VBS and SmartScreen stay on.
+- **Setup:**
+  - TPM/Secure Boot/RAM/CPU checks bypassed
+  - Generic edition key (no activation bypass)
+  - **disk selection stays interactive**
+  - you create your own account and password; nano11's blank-password Administrator autologon is gone
+- **Deliberately untouched:** Game Mode and HAGS (already on), fullscreen optimizations, MMCSS, timer, kernel and
+  scheduler "tweaks". The win-config research shows no gain over Windows 11 defaults.
+
+## ISO / USB
+
+- Only the chosen edition is kept, exported as `install.esd` with recovery compression.
+- If the ISO is over 7.0 GiB, the build keeps it but exits with code 6.
+- **Rufus:** handles `install.esd` > 4 GiB automatically (NTFS + UEFI:NTFS). Other tools that format FAT32 need
+  `-SplitWim`, which writes `install.swm` parts under 4 GiB.
+- **Boot:**
+  - The originals download `oscdimg.exe` from Microsoft's symbol server. That copy is **not digitally signed**, so
+    gamer11 never runs it.
+  - With the Windows ADK Deployment Tools installed (or `-Oscdimg <signed copy>`), the ISO boots on BIOS + UEFI.
+  - Otherwise the ISO is written with Windows' built-in IMAPI2 and boots **UEFI only**, which Windows 11 PCs use anyway.
+
+## Logs after install
+
+- `C:\Windows\Setup\Scripts\Specialize.log`: scheduled tasks, power plan, hibernation.
+- `C:\Windows\Setup\Scripts\FirstLogon.log`: NIC power, Gaming Services + Xbox app via winget (best effort, needs internet).
+- `C:\Windows\Setup\Scripts\gamer11-build.json`: the exact profile and every applied entry id.
+
+## Layout
+
+```
+gamer11.ps1          entry point (menu, -PlanOnly, -SelfTest, build)
+lib\Catalog.psm1     profile schema, catalog loader, plan resolver, gaming safety check
+lib\Image.psm1       hives, registry (with ownership handling), file removal, ISO writers
+lib\Setup.psm1       first-boot scripts + answer file generator
+catalog\*.psd1       all tweaks as data, each with its win-config source
+```

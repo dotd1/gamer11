@@ -1,0 +1,114 @@
+# Post-install (PostInstall=On): personal tools and their settings. Nothing here is on the ISO.
+# At first logon, C:\Windows\Setup\Scripts\PostInstall.ps1 runs. It downloads:
+#   - third-party binaries from their own upstream release, pinned to a version and checked against a SHA-256
+#     (gamer11 never re-hosts other people's software)
+#   - configs from this repo's postinstall\ folder, pinned to a commit
+# Every step can be run again, and a Start-menu shortcut "gamer11 post-install" re-runs the whole script,
+# for example when the first logon was offline. Log: C:\Windows\Setup\Scripts\PostInstall.log
+@{
+PostInstall = @(
+    @{ Id='pi.settings'; When=@{ PostInstall='On' }; Note='settings, re-run shortcut, wait for internet'; Source='gamer11'
+       Script=@'
+$script:Base     = 'https://raw.githubusercontent.com/dotd1/gamer11/__G11REF__/postinstall'
+$script:TimerRes = 5065   # 100 ns units (0.5065 ms). Best value from timer_latency_sweep.ps1 on the build PC; re-measure on new hardware.
+$script:Tools    = 'C:\Tools'
+$script:Startup  = [Environment]::GetFolderPath('Startup')
+$script:Programs = [Environment]::GetFolderPath('Programs')
+New-Item -ItemType Directory -Force -Path $Tools | Out-Null
+New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments '-NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\PostInstall.ps1' -RunAsAdmin
+if (-not (Wait-G11Online)) { throw 'no internet: the download steps below will fail. Run "gamer11 post-install" from Start once online.' }
+'@ }
+
+    @{ Id='pi.vain'; When=@{ PostInstall='On' }; Source='Vain-Playbook 12-finalize.yml'
+       Note='Vain Tools via the official VainUpdater (flashhez/VainTools, pinned commit) + your Vain Governor rules (profile vainv3)'
+       Script=@'
+Get-G11File -Url "$Base/vain/VainGovernor.reg" -OutFile "$env:TEMP\VainGovernor.reg"
+reg.exe import "$env:TEMP\VainGovernor.reg" 2>&1
+$exe = "$env:TEMP\VainUpdater.exe"
+Get-G11File -Url 'https://raw.githubusercontent.com/flashhez/VainTools/9f63f864e092b46ad802d89e65f1481af483a069/VainUpdater.exe' -OutFile $exe -Sha256 '14A9A61F0AB9E1A438D1B17488FF96772ED591D4993E383F1751FD8EA28982D5'
+$p = Start-Process -FilePath $exe -ArgumentList '/silent' -PassThru
+if (-not $p.WaitForExit(900000)) { $p.Kill(); throw 'VainUpdater did not finish within 15 minutes' }
+"VainUpdater exit code $($p.ExitCode)"
+$vt = "$env:ProgramFiles\vain\Vain Tools.exe"
+if (-not (Test-Path -LiteralPath $vt)) { throw "Vain Tools.exe not found after install ($vt)" }
+New-G11Shortcut -Path "$Startup\Vain Tools.lnk" -Target $vt
+'@ }
+
+    @{ Id='pi.timerset'; When=@{ PostInstall='On' }; Source='OtaK/timertool-rs v0.4.0'
+       Note='TimerSet at logon with your measured timer resolution'
+       Script=@'
+$dir = "$env:LOCALAPPDATA\Programs\TimerTool"
+Get-G11File -Url 'https://github.com/OtaK/timertool-rs/releases/download/v0.4.0/timerset_windows_v0.4.0.exe' -OutFile "$dir\TimerSet.exe" -Sha256 'B8076E2F1979F44D29B90C27F9E87D3AD004F21ED0DE90D8E1C1117C7241C6CC'
+New-G11Shortcut -Path "$Startup\TimerSet.lnk" -Target "$dir\TimerSet.exe" -Arguments "-t $TimerRes"
+'@ }
+
+    @{ Id='pi.timerres'; When=@{ PostInstall='On' }; Source='timer res for kirby'
+       Note='timer resolution sweep script + your results to C:\Tools\timer-res (never run automatically)'
+       Script=@'
+foreach ($f in 'README.md', 'timer_latency_sweep.ps1', 'timer_latency_results.csv') { Get-G11File -Url "$Base/timer-res/$f" -OutFile "$Tools\timer-res\$f" }
+'@ }
+
+    @{ Id='pi.windowswitcher'; When=@{ PostInstall='On' }; Source='sigoden/window-switcher v1.19.0'
+       Note='window-switcher (Alt+Tab per app, Ctrl+` per window) with your window-switcher.ini, starts at logon'
+       Script=@'
+$dir = "$env:LOCALAPPDATA\Programs\window-switcher"; $zip = "$env:TEMP\window-switcher.zip"
+Get-G11File -Url 'https://github.com/sigoden/window-switcher/releases/download/v1.19.0/window-switcher-v1.19.0-windows-64.zip' -OutFile $zip -Sha256 'E9C122B14AC0F81C557C9866E9913439CDA245E4410901E0CFE04C85A0119CE7'
+Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
+Get-G11File -Url "$Base/window-switcher/window-switcher.ini" -OutFile "$dir\window-switcher.ini"
+New-G11Shortcut -Path "$Startup\window-switcher.lnk" -Target "$dir\window-switcher.exe"
+'@ }
+
+    @{ Id='pi.rtss'; When=@{ PostInstall='On' }; Source='winget Guru3D.RTSS'
+       Note='RivaTuner Statistics Server from winget (Guru3D does not allow re-hosting) + your Global and per-game profiles, starts at logon'
+       Script=@'
+$wg = Get-G11Winget
+if (-not $wg) { throw 'winget is not available' }
+& $wg install --id Guru3D.RTSS --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-String
+$rt = "${env:ProgramFiles(x86)}\RivaTuner Statistics Server"
+if (-not (Test-Path -LiteralPath "$rt\RTSS.exe")) { throw 'RTSS.exe not found after winget install' }
+Get-Process RTSS -ErrorAction SilentlyContinue | Stop-Process -Force   # RTSS rewrites its profiles on exit
+foreach ($f in 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTrainer-Win64-Shipping.exe.cfg', 'FPSAimTrainer.exe.cfg') {
+    Get-G11File -Url "$Base/rtss/Profiles/$f" -OutFile "$rt\Profiles\$f"
+}
+$action = New-ScheduledTaskAction -Execute "$rt\RTSS.exe" -Argument '/s'
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)
+$principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Highest
+Register-ScheduledTask -TaskName 'RTSS' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
+'@ }
+
+    @{ Id='pi.resmatch'; When=@{ PostInstall='On' }; Source='dotd1/resmatch v0.1.0'
+       Note='resmatch (keeps a fullscreen game''s display mode until it exits), starts at logon'
+       Script=@'
+$dir = "$env:LOCALAPPDATA\Programs\resmatch"
+Get-G11File -Url 'https://github.com/dotd1/resmatch/releases/download/v0.1.0/resmatch.exe' -OutFile "$dir\resmatch.exe" -Sha256 '0D0E9EF466C2EE9F81AF479C18507F5D209DE643A1BE7C4AC36B5FC97276A14F'
+Start-Process -FilePath "$dir\resmatch.exe" -ArgumentList '--install' -Wait
+if (-not (Get-Process resmatch -ErrorAction SilentlyContinue)) { Start-Process -FilePath "$dir\resmatch.exe" }
+'@ }
+
+    @{ Id='pi.skykakapo'; When=@{ PostInstall='On' }; Source='Update-SkyKakapo.ps1 + dotd1/firefox-profile'
+       Note='SkyKakapo browser (latest stable, hash-checked by the updater), update check at logon, your customizations ready to apply'
+       Script=@'
+Get-G11File -Url "$Base/skykakapo/Update-SkyKakapo.ps1" -OutFile "$Tools\Update-SkyKakapo.ps1"
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Tools\Update-SkyKakapo.ps1" -Unattended -NoPrerelease 2>&1
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Tools\Update-SkyKakapo.ps1" -InstallAutostart 2>&1
+# The customizations need a browser profile, which exists only after SkyKakapo has been started once.
+# So they are unpacked here and applied from a desktop shortcut (install.ps1 asks for the profile folder).
+$ref = 'ce6a809add713ca133fa82191d56ba3c7c326bd7'
+$zip = "$env:TEMP\firefox-profile.zip"
+Get-G11File -Url "https://github.com/dotd1/firefox-profile/archive/$ref.zip" -OutFile $zip
+$dest = "$Tools\skykakapo-customizations"
+if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
+Expand-Archive -LiteralPath $zip -DestinationPath "$env:TEMP\firefox-profile" -Force
+Move-Item -LiteralPath "$env:TEMP\firefox-profile\firefox-profile-$ref" -Destination $dest
+Remove-Item -LiteralPath "$env:TEMP\firefox-profile" -Recurse -Force
+New-G11Shortcut -Path "$([Environment]::GetFolderPath('Desktop'))\Apply SkyKakapo customizations.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -NoExit -ExecutionPolicy Bypass -File `"$dest\install.ps1`"" -WorkDir $dest
+'@ }
+
+    @{ Id='pi.lghub'; When=@{ PostInstall='On' }; Source='gitlab.com/9dotd1/lghubdisable'
+       Note='LGHUB Toggle menu script to C:\Tools + Start-menu shortcut (run as admin); never run automatically'
+       Script=@'
+Get-G11File -Url 'https://gitlab.com/9dotd1/lghubdisable/-/raw/f463552b85cd7157d0bb720ac2b7d0844890104a/LGHUB-Toggle.ps1' -OutFile "$Tools\LGHUB-Toggle.ps1" -Sha256 '84FE808F84CFA076A0F261F799DECC34DCBE6784CC8AA7613804725E41B76A0D'
+New-G11Shortcut -Path "$Programs\LGHUB Toggle.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$Tools\LGHUB-Toggle.ps1`"" -WorkDir $Tools -RunAsAdmin
+'@ }
+)
+}
