@@ -9,7 +9,7 @@
 PostInstall = @(
     @{ Id='pi.settings'; When=@{ PostInstall='On' }; Note='settings, re-run shortcut, wait for internet'; Source='gamer11'
        Script=@'
-$script:Base     = 'https://raw.githubusercontent.com/dotd1/gamer11/__G11REF__/postinstall'
+$script:Base     = 'https://raw.githubusercontent.com/dotd1/gamer11/ff8f8968bff10b842ad6ec5e0c882be8db595269/postinstall'
 $script:TimerRes = 5065   # 100 ns units (0.5065 ms). Best value from timer_latency_sweep.ps1 on the build PC; re-measure on new hardware.
 $script:Tools    = 'C:\Tools'
 $script:Startup  = [Environment]::GetFolderPath('Startup')
