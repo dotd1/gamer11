@@ -1,2 +1,8 @@
+# Headphones: Moondrop RAA
+Device: CX31993
 # Preamp: 15 dB
 Include: RL_Moondrop_RAA.txt
+
+# Mic: Fifine K670 correction
+Device: USB PnP Audio Device
+Include: k670.txt
