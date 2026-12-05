@@ -73,18 +73,15 @@ start D:\blit\Kill_Steam_WebHelper.bat >nul 2>&1
 start D:\short\niche\memdrain.bat >nul 2>&1
 taskkill /im pg_ctl.exe /f >nul 2>&1
 taskkill /im postgres.exe /f >nul 2>&1
+:: Everything in option 5 is STOP ONLY: start types are never changed, so all services are back after a reboot
 for %%S in (GraphicsPerfSvc LanmanServer iphlpsvc seclogon StorSvc) do (
     net stop %%S /y >nul 2>&1
-    sc config %%S start= disabled >nul 2>&1
 )
-reg add "HKLM\SYSTEM\CurrentControlSet\Services\NPSMSvc" /v Start /t REG_DWORD /d 4 /f >nul 2>&1
 powershell -NoProfile -Command "Get-Service -Name 'NPSMSvc_*' -ErrorAction SilentlyContinue | Stop-Service -Force"
-:: VM / Hyper-V / container services: stop AND disable (VMs not used anymore)
-:: To restore later: sc config <name> start= demand  (vmms/CoworkVMService: start= auto)
+:: VM / Hyper-V / container services (HvHost only reports VM perf counters, VBS for FACEIT keeps working)
 :: EasyAntiCheat_EOS and FACEITService are intentionally NOT touched
 for %%S in (vmms vmcompute HNS nvagent HvHost CoworkVMService SharedAccess) do (
     net stop %%S /y >nul 2>&1
-    sc config %%S start= disabled >nul 2>&1
 )
 :: Background services useless during CS2: stop only (Windows restarts them on demand)
 ::  AppMgmt=GPO app installs, AppXSvc/ClipSVC/LicenseManager=Store installs/licensing,
