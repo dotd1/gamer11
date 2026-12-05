@@ -14,7 +14,7 @@ cd <folder with gamer11.ps1>
 .\gamer11.ps1                                   # interactive menu
 .\gamer11.ps1 -Iso .\Windows11.iso -Gaming On -NoMenu            # defaults for everything else
 .\gamer11.ps1 -PlanOnly -Gaming Off -Updates Off                 # show exactly what would change, touch nothing
-.\gamer11.ps1 -SelfTest                                          # check all 1024 toggle combinations
+.\gamer11.ps1 -SelfTest                                          # check all 2048 toggle combinations
 ```
 
 The build needs about 30 GB of free space for the work folder (`-WorkDir D:\g11work` to put it elsewhere) and
@@ -125,8 +125,28 @@ No mode deletes Windows Update services. That is what makes nano11 unserviceable
   - Generic edition key (no activation bypass)
   - **disk selection stays interactive**
   - you create your own account and password; nano11's blank-password Administrator autologon is gone
-- **Deliberately untouched:** Game Mode and HAGS (already on), fullscreen optimizations, MMCSS, timer, kernel and
-  scheduler "tweaks". The win-config research shows no gain over Windows 11 defaults.
+- **Vain Playbook picks** (`catalog\45-vain-picks.psd1`):
+  - Game DVR off (Game Bar itself stays)
+  - mouse acceleration off; raw mouse input to *background* windows throttled to every 20 ms
+  - HAGS on, flip-model upgrade for windowed games
+  - diagnostics, troubleshooting, File History, Insider, NFC payments and printing services disabled
+  - 20 telemetry/diagnostic scheduled tasks and 17 telemetry ETW autologgers off, Sleep Study channels off
+  - Desktop only: device idle / selective suspend / D3cold off, audio devices never idle, NIC power-saving
+    properties off (RSS, interrupt moderation and offloads untouched)
+  - Nothing that FACEIT AC checks is touched: TPM, Secure Boot, IOMMU / DMA protection, virtualization, VBS.
+- **Deliberately untouched:** Game Mode, fullscreen optimizations, MMCSS, timer, kernel and scheduler "tweaks".
+  The win-config research shows no gain over Windows 11 defaults.
+
+## Applying new catalog entries to an installed PC
+
+```powershell
+.\Apply-ToThisPC.ps1 -WhatIf     # list what catalog\45-vain-picks.psd1 would change here
+.\Apply-ToThisPC.ps1             # apply it (elevated); safe to run again, e.g. after new drivers
+```
+
+It reads the profile this PC was built with from `gamer11-build.json`, uses the same When rules and Gaming safety
+check as the build, and applies registry (NTUSER = current user), services, tasks and first-logon scripts.
+`-CatalogFile` picks another file, `-Override @{ Power = 'Laptop' }` changes a profile value.
 
 ## ISO / USB
 
@@ -153,5 +173,6 @@ gamer11.ps1          entry point (menu, -PlanOnly, -SelfTest, build)
 lib\Catalog.psm1     profile schema, catalog loader, plan resolver, gaming safety check
 lib\Image.psm1       hives, registry (with ownership handling), file removal, ISO writers
 lib\Setup.psm1       first-boot scripts + answer file generator
+Apply-ToThisPC.ps1   apply one catalog file to the running Windows
 catalog\*.psd1       all tweaks as data, each with its win-config source
 ```

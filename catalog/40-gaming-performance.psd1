@@ -1,5 +1,5 @@
 # Gaming toggle + evidence-backed performance settings.
-# Deliberately untouched (docs show Win11 defaults already favour games): Game Mode, HAGS (HwSchMode),
+# Deliberately untouched (docs show Win11 defaults already favour games): Game Mode, HAGS (set in 45-vain-picks),
 # fullscreen optimizations (FSO), Win32PrioritySeparation, MMCSS, timer/kernel/DWM/DXG values, svchost splitting.
 @{
 Registry = @(
