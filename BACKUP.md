@@ -28,6 +28,7 @@ Everything else is restored by hand: copy each folder back to the place in the t
 | `kovaaks/stats/` | every challenge result (.csv) | `...\FPSAimTrainer\FPSAimTrainer\stats` |
 | `kovaaks/aimmod/settings.json` | AimMod settings (upload token blanked; real one on D:) | `%APPDATA%\com.verycrunchy.kovaaks` |
 | `kovaaks/aimmod/KovaaksNative/`, `UE4SS-settings.ini` | AimMod overlay, scenes, multiplayer settings | `%LOCALAPPDATA%\AimMod\KovaaksNative`, `%LOCALAPPDATA%\AimMod\ue4ss` |
+| `fortnite/WindowsClient/` | video settings: GameUserSettings.ini (Epic account id blanked; real file on D:) and Engine.ini. Set the files read-only afterwards if Fortnite keeps resetting them | `%LOCALAPPDATA%\FortniteGame\Saved\Config\WindowsClient` |
 | `pinned/shortcuts/` | the `Desktop\pinned` shortcuts (+ `reschange-targets` from `D:\reschange`) | `Desktop\pinned` |
 | `pinned/scripts/` | the .bat files the shortcuts open (Kill Steam, lite-steam, d1dash) | already on D: (`D:\blit`, `D:\short\niche`); copies here |
 | `pinned/targets.md` | what each shortcut opens | - |
@@ -51,5 +52,6 @@ Everything else is restored by hand: copy each folder back to the place in the t
 | `games\kovaaks\aimmod\stats.sqlite3` | AimMod results database (about 1.2 GB) -> `%APPDATA%\com.verycrunchy.kovaaks` |
 | `games\kovaaks\aimmod\replays\` | AimMod replay videos -> `%APPDATA%\com.verycrunchy.kovaaks\replays` |
 | `games\kovaaks\aimmod\settings.json`, `KovaaksNative\obs-binding.json` | the AimMod files with their real tokens |
+| `games\fortnite\` | real `GameUserSettings.ini` and `ClientSettings.Sav` (binds and game settings, binary) |
 | `games\kovaaks\sounds\` | KovaaK's sounds folder |
 | `build\` | gamer11 ISO, its .7z parts and the source Windows ISO |

@@ -1,7 +1,7 @@
 # Backup-Configs.ps1 - copy this PC's game and app settings into the repo (public) and D:\gamer11-private (private).
 # Safe to run again: it overwrites the copies with the current files. Run it right before reinstalling Windows.
 #
-#   repo  games\    CS2, Deadlock, KovaaK's + AimMod settings and results, pinned taskbar items
+#   repo  games\    CS2, Deadlock, Fortnite video settings, KovaaK's + AimMod settings and results, pinned taskbar items
 #   repo  apps\     OBS (stream key and websocket password blanked), Equalizer APO, Zed, mpv, Vain Tools
 #   repo  postinstall\power\, postinstall\rtss\   power plan and RivaTuner profiles (post-install applies them)
 #   D:\gamer11-private   real secrets (OBS stream key, AimMod upload token) and anything too big for git
@@ -32,6 +32,7 @@ function Copy-G11 {
     } else {
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $To) | Out-Null
         Copy-Item -LiteralPath $From -Destination $To -Force
+        (Get-Item -LiteralPath $To).IsReadOnly = $false   # e.g. Fortnite's GameUserSettings.ini is kept read-only
     }
     "  $From"
 }
@@ -125,6 +126,19 @@ Copy-G11 "$env:LOCALAPPDATA\AimMod\ue4ss\UE4SS-settings.ini" "$repo\games\kovaak
 if (Get-Process aimmod, AimMod -ErrorAction SilentlyContinue) { Write-Warning 'AimMod is running: close it and run again to back up stats.sqlite3' }
 else { Copy-G11 "$am\stats.sqlite3" "$Private\games\kovaaks\aimmod\stats.sqlite3" }
 Copy-G11 "$am\replays" "$Private\games\kovaaks\aimmod\replays"
+
+# ---------------------------------------------------------------- Fortnite (video settings)
+Write-Host 'Fortnite'
+$fn = "$env:LOCALAPPDATA\FortniteGame\Saved\Config\WindowsClient"
+foreach ($f in 'GameUserSettings.ini', 'Engine.ini') { Copy-G11 "$fn\$f" "$repo\games\fortnite\WindowsClient\$f" }
+# GameUserSettings.ini names the Epic account: blank it here, keep the real file on D:
+$gus = "$repo\games\fortnite\WindowsClient\GameUserSettings.ini"
+if (Test-Path -LiteralPath $gus) {
+    $text = [IO.File]::ReadAllText($gus) -replace '(?m)^((?:EulaAcceptedUserId|RecentSessionsAccountId)=).*$', '$1'
+    [IO.File]::WriteAllText($gus, $text, (New-Object System.Text.UTF8Encoding($false)))
+}
+Copy-G11 "$fn\GameUserSettings.ini" "$Private\games\fortnite\WindowsClient\GameUserSettings.ini"
+Copy-G11 "$env:LOCALAPPDATA\FortniteGame\Saved\Config\ClientSettings.Sav" "$Private\games\fortnite\ClientSettings.Sav"   # binds etc., binary, tied to the account
 
 # ---------------------------------------------------------------- pinned taskbar items
 Write-Host 'pinned'
