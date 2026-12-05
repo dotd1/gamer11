@@ -6,7 +6,6 @@ never stored here.
 
 | Folder | What | Goes to |
 | --- | --- | --- |
-| `power/Kirby-PowerPlan-v1.4.pow` | Kirby PowerPlan v1.4 | imported with `powercfg /import` and set active |
 | `vain/VainGovernor.reg` | Vain Governor rules (export of `HKCU\Software\VainGovernor`, profile `vainv3` selected) | imported before Vain Tools installs |
 | `vain/vainv3-export.json` | the same profile as exported by Vain Governor (reference) | not used by the script |
 | `window-switcher/window-switcher.ini` | Alt+Tab per app, Ctrl+` per window | `%LOCALAPPDATA%\Programs\window-switcher` |

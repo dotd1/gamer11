@@ -74,10 +74,6 @@ function Get-G11LaunchOptions([string]$AppId) {
 Write-Host "repo:    $repo"
 Write-Host "private: $Private"
 
-# ---------------------------------------------------------------- power plan (post-install imports + activates it)
-Write-Host 'power plan'
-Copy-G11 "$env:USERPROFILE\Documents\Kirby PowerPlan v1.4.pow" "$repo\postinstall\power\Kirby-PowerPlan-v1.4.pow"
-
 # ---------------------------------------------------------------- RivaTuner (post-install restores these)
 Write-Host 'RivaTuner'
 Copy-G11 "${env:ProgramFiles(x86)}\RivaTuner Statistics Server\Profiles" "$repo\postinstall\rtss\Profiles"

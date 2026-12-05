@@ -64,23 +64,6 @@ New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemR
 if (-not (Wait-G11Online)) { throw 'no internet: the download steps below will fail. Run "gamer11 post-install" from Start once online.' }
 }
 
-Step 'pi.powerplan' {
-$name = 'Kirby PowerPlan v1.4'
-$guidRe = '[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}'
-# Already imported (re-run)? Reuse it instead of adding a second copy.
-$guid = powercfg /list | ForEach-Object { if ($_ -match "($guidRe)\s+\($([regex]::Escape($name))\)") { $Matches[1] } } | Select-Object -First 1
-if (-not $guid) {
-    $pow = "$env:TEMP\Kirby-PowerPlan-v1.4.pow"
-    Get-G11File -Url "$Base/power/Kirby-PowerPlan-v1.4.pow" -OutFile $pow -Sha256 '6C467DB4F4A6007AB01C54CDB24665E995CAB2AB939C7581C68AFC7BC0728036'
-    $out = powercfg /import $pow 2>&1 | Out-String
-    if ($LASTEXITCODE -ne 0 -or $out -notmatch $guidRe) { throw "powercfg /import failed: $out" }
-    $guid = $Matches[0]
-}
-powercfg /setactive $guid
-if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $guid failed" }
-"active power plan: $name ($guid)"
-}
-
 Step 'pi.vainid' {
 # The playbook's machine markers: the "OEM Information" block of 11-system.yml (OEMInformation, EditionSubVersion,
 # RegisteredOrganization) and its power plan imported under a fixed GUID (01-setup.yml; the first groups spell
@@ -112,13 +95,10 @@ foreach ($verb in '/setacvalueindex','/setdcvalueindex') {
     if ($LASTEXITCODE -ne 0) { throw "powercfg $verb (Vain Target Load) failed" }
 }
 'Vain plan: interrupt steering Target Load 0 -> 100 (prevents a bugcheck when switching away from it)'
-# Like the playbook, make it the active plan - unless your Kirby plan is installed (pi.powerplan activates that one).
-if (powercfg /list | Select-String -SimpleMatch 'Kirby PowerPlan') { 'Kirby PowerPlan is installed and stays active' }
-else {
-    powercfg /setactive $vainGuid
-    if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $vainGuid failed" }
-    'Vain power plan active'
-}
+# Like the playbook, make it the active plan (replaces "gamer11 Performance" from setup).
+powercfg /setactive $vainGuid
+if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $vainGuid failed" }
+'Vain power plan active'
 }
 
 Step 'pi.vain' {
