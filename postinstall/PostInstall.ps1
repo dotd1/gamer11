@@ -2,6 +2,7 @@
 param([string]$Ref = 'main')   # commit (or branch) the configs are downloaded from
 $log = 'C:\Windows\Setup\Scripts\PostInstall.log'
 $ErrorActionPreference = 'Stop'
+$script:G11Failed = @()
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
@@ -49,7 +50,7 @@ function Get-G11Winget {
 function Step([string]$id, [scriptblock]$body) {
     $t = Get-Date; "[$($t.ToString('s'))] >> $id" | Out-File $log -Append -Encoding utf8
     try { & $body *>&1 | Out-File $log -Append -Encoding utf8; "   ok ($([int]((Get-Date) - $t).TotalMilliseconds) ms)" | Out-File $log -Append -Encoding utf8 }
-    catch { "   FAILED: $($_.Exception.Message)" | Out-File $log -Append -Encoding utf8 }
+    catch { $script:G11Failed += $id; "   FAILED: $($_.Exception.Message)" | Out-File $log -Append -Encoding utf8 }
 }
 
 Step 'pi.settings' {
@@ -59,7 +60,7 @@ $script:Tools    = 'C:\Tools'
 $script:Startup  = [Environment]::GetFolderPath('Startup')
 $script:Programs = [Environment]::GetFolderPath('Programs')
 New-Item -ItemType Directory -Force -Path $Tools | Out-Null
-New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments '-NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\PostInstall-Bootstrap.ps1' -RunAsAdmin
+New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments '-NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\PostInstall-Bootstrap.ps1 -Manual' -RunAsAdmin
 if (-not (Wait-G11Online)) { throw 'no internet: the download steps below will fail. Run "gamer11 post-install" from Start once online.' }
 }
 
@@ -82,7 +83,11 @@ if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $guid failed" }
 
 Step 'pi.vain' {
 Get-G11File -Url "$Base/vain/VainGovernor.reg" -OutFile "$env:TEMP\VainGovernor.reg"
-reg.exe import "$env:TEMP\VainGovernor.reg" 2>&1
+# Start-Process, not '& reg.exe ... 2>&1': reg.exe prints its success message on stderr, which Windows PowerShell
+# 5.1 turns into a terminating error under $ErrorActionPreference = 'Stop'.
+$r = Start-Process -FilePath reg.exe -ArgumentList "import `"$env:TEMP\VainGovernor.reg`"" -Wait -PassThru -WindowStyle Hidden
+if ($r.ExitCode -ne 0) { throw "reg import of VainGovernor.reg failed (exit $($r.ExitCode))" }
+'Vain Governor rules imported'
 $exe = "$env:TEMP\VainUpdater.exe"
 Get-G11File -Url 'https://raw.githubusercontent.com/flashhez/VainTools/9f63f864e092b46ad802d89e65f1481af483a069/VainUpdater.exe' -OutFile $exe -Sha256 '14A9A61F0AB9E1A438D1B17488FF96772ED591D4993E383F1751FD8EA28982D5'
 $p = Start-Process -FilePath $exe -ArgumentList '/silent' -PassThru
@@ -91,6 +96,22 @@ if (-not $p.WaitForExit(900000)) { $p.Kill(); throw 'VainUpdater did not finish 
 $vt = "$env:ProgramFiles\vain\Vain Tools.exe"
 if (-not (Test-Path -LiteralPath $vt)) { throw "Vain Tools.exe not found after install ($vt)" }
 New-G11Shortcut -Path "$Startup\Vain Tools.lnk" -Target $vt
+}
+
+Step 'pi.gamingservices' {
+# This script is shared by every ISO, so check what this PC was built with (written into the image by gamer11).
+$build = Get-Content -LiteralPath 'C:\Windows\Setup\Scripts\gamer11-build.json' -Raw -ErrorAction SilentlyContinue | ConvertFrom-Json
+if ($build -and $build.Profile.Gaming -ne 'On') { 'Gaming=Off build: skipping the Xbox app'; return }
+$want = [ordered]@{ '9MWPM2CQNLHN' = 'Microsoft.GamingServices'; '9MV0B5HZVK9Z' = 'Microsoft.GamingApp' }
+$missing = @($want.Keys | Where-Object { -not (Get-AppxPackage -Name $want[$_] -ErrorAction SilentlyContinue) })
+if (-not $missing) { 'Gaming Services and Xbox app already installed'; return }
+$wg = Get-G11Winget
+if (-not $wg) { throw 'winget is not available' }
+foreach ($id in $missing) {
+    & $wg install --id $id --source msstore --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-String
+}
+$still = @($want.Keys | Where-Object { -not (Get-AppxPackage -Name $want[$_] -ErrorAction SilentlyContinue) } | ForEach-Object { $want[$_] })
+if ($still) { throw "not installed yet: $($still -join ', ') (the Microsoft Store may need a sign-in or a moment after the first boot)" }
 }
 
 Step 'pi.timerset' {
@@ -114,9 +135,12 @@ New-G11Shortcut -Path "$Startup\window-switcher.lnk" -Target "$dir\window-switch
 Step 'pi.rtss' {
 $wg = Get-G11Winget
 if (-not $wg) { throw 'winget is not available' }
-& $wg install --id Guru3D.RTSS --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-String
 $rt = "${env:ProgramFiles(x86)}\RivaTuner Statistics Server"
-if (-not (Test-Path -LiteralPath "$rt\RTSS.exe")) { throw 'RTSS.exe not found after winget install' }
+if (-not (Test-Path -LiteralPath "$rt\RTSS.exe")) {
+    # --source winget: without it winget also asks the msstore source, and when that errors it refuses to pick one.
+    & $wg install --id Guru3D.RTSS --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-String
+    if (-not (Test-Path -LiteralPath "$rt\RTSS.exe")) { throw "RTSS.exe not found after winget install (winget exit $LASTEXITCODE)" }
+}
 Get-Process RTSS -ErrorAction SilentlyContinue | Stop-Process -Force   # RTSS rewrites its profiles on exit
 foreach ($f in 'Config', 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTrainer-Win64-Shipping.exe.cfg', 'FPSAimTrainer.exe.cfg') {
     Get-G11File -Url "$Base/rtss/Profiles/$f" -OutFile "$rt\Profiles\$f"
@@ -172,4 +196,5 @@ Get-G11File -Url 'https://gitlab.com/9dotd1/lghubdisable/-/raw/f463552b85cd7157d
 New-G11Shortcut -Path "$Programs\LGHUB Toggle.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$Tools\LGHUB-Toggle.ps1`"" -WorkDir $Tools -RunAsAdmin
 }
 
-"[$((Get-Date).ToString('s'))] done" | Out-File $log -Append -Encoding utf8
+"[$((Get-Date).ToString('s'))] done, failed steps: $(if ($script:G11Failed) { $script:G11Failed -join ', ' } else { 'none' })" | Out-File $log -Append -Encoding utf8
+$(if ($script:G11Failed) { 'failed: ' + ($script:G11Failed -join ', ') } else { 'ok' }) | Set-Content -LiteralPath 'C:\Windows\Setup\Scripts\PostInstall.status' -Encoding ascii
