@@ -11,22 +11,30 @@ ECHO.
 
 REM -- Check if WebHelper is running --
 tasklist /fi "imagename eq steamwebhelper.exe" 2>nul | find /i "steamwebhelper.exe" >nul
+IF ERRORLEVEL 1 GOTO :notrunning
 
-IF %ERRORLEVEL%==0 (
-    ECHO [*] steamwebhelper.exe found. Terminating...
-    taskkill /f /im steamwebhelper.exe >nul 2>&1
-    IF %ERRORLEVEL%==0 (
-        ECHO [+] Steam WebHelper successfully killed.
-        ECHO     Store, Community, and Library tabs will no
-        ECHO     longer load inside the Steam client.
-    ) ELSE (
-        ECHO [-] Failed to kill Steam WebHelper.
-        ECHO     Try running this script as Administrator.
-    )
+ECHO [*] steamwebhelper.exe found. Terminating...
+taskkill /f /t /im steamwebhelper.exe >nul 2>&1
+
+REM -- give Windows a moment, then verify --
+timeout /t 1 /nobreak >nul
+tasklist /fi "imagename eq steamwebhelper.exe" 2>nul | find /i "steamwebhelper.exe" >nul
+IF ERRORLEVEL 1 (
+    ECHO [+] Steam WebHelper successfully killed.
+    ECHO     Store, Community, and Library tabs will no
+    ECHO     longer load inside the Steam client.
+    ECHO     Note: Steam may relaunch it when you open its window.
 ) ELSE (
-    ECHO [!] Steam WebHelper is not currently running.
+    ECHO [-] steamwebhelper.exe is still running.
+    ECHO     Steam may have restarted it, or this script
+    ECHO     needs to be run as Administrator.
 )
+GOTO :end
 
+:notrunning
+ECHO [!] Steam WebHelper is not currently running.
+
+:end
 ECHO.
 timeout /t 4 /nobreak >nul
-exit
+exit /b

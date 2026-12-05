@@ -2,13 +2,23 @@
 
 " Steam_Minimal_Combined : SmallMode + no friends/shaders/GPU-comp + skip client update check "
 
-$STEAM = resolve-path (gp "HKCU:\SOFTWARE\Valve\Steam" -ea 0).SteamPath
-if (-not (test-path "$STEAM\steam.exe")) { write-host " Steam not found! "; sleep 5; return }
+## find steam: HKCU SteamPath is often missing, so try several places
+$STEAM = @(
+  (gp "HKCU:\SOFTWARE\Valve\Steam" -ea 0).SteamPath,
+  (gp "HKLM:\SOFTWARE\WOW6432Node\Valve\Steam" -ea 0).InstallPath,
+  (gp "HKLM:\SOFTWARE\Valve\Steam" -ea 0).InstallPath,
+  "C:\Program Files (x86)\Steam",
+  "$env:ProgramFiles\Steam"
+) | where { $_ -and (test-path -lit "$_\steam.exe") } | select -first 1
+if (-not $STEAM) { write-host " Steam not found! "; sleep 5; return }
+$STEAM = (resolve-path -lit $STEAM).Path
 
 ## close existing steam so the new launch flags actually take effect
 if ((gps -name steamwebhelper -ea 0) -or (gps -name steam -ea 0)) {
-  start "$STEAM\Steam.exe" -args '-ifrunning -silent -shutdown +quit now' -wait
-  while ((gps -name steamwebhelper -ea 0) -or (gps -name steam -ea 0)) {
+  $p = start "$STEAM\Steam.exe" -args '-ifrunning -silent -shutdown +quit now' -PassThru
+  [void]$p.WaitForExit(10000)
+  $deadline = (get-date).AddSeconds(15)
+  while (((gps -name steamwebhelper -ea 0) -or (gps -name steam -ea 0)) -and (get-date) -lt $deadline) {
     kill -name 'steamwebhelper','steam' -force -ea 0; sleep -m 250
   }
 }
@@ -74,4 +84,4 @@ $QUICK = "-silent -quicklogin -forceservice -vrdisable -oldtraymenu -nofriendsui
 $wsh = new-object -ComObject WScript.Shell
 [void]$wsh.Run("""$STEAM\Steam.exe"" $QUICK", 1, "false")
 
-} #_press_Enter_if_pasted_in_powershell
+} #_press_Enter_if_pasted_in_powershell
