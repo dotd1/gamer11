@@ -110,14 +110,23 @@ if (-not (Get-Process resmatch -ErrorAction SilentlyContinue)) { Start-Process -
 '@ }
 
     @{ Id='pi.skykakapo'; When=@{ PostInstall='On' }; Source='Update-SkyKakapo.ps1 + dotd1/firefox-profile'
-       Note='SkyKakapo browser (latest stable, hash-checked by the updater), update check at logon, your customizations ready to apply'
+       Note='SkyKakapo browser (latest stable, hash-checked by the updater) + desktop shortcut, update check at logon; uses your profile on D: and puts the fx-autoconfig loader back so your customizations keep working'
        Script=@'
+# Your profile lives on D: (bookmarks, extensions, userChrome customizations), so it survives a reinstall of C:.
+# Extensions collection: https://addons.mozilla.org/en-US/firefox/collections/20210016/base/
+$skyProfile = 'D:\profiles\SkyKakapo\k6lc21ui.default-release-1'
+$skyDir = "$env:LOCALAPPDATA\SkyKakapo\current"
+$pp = @()
+if (Test-Path -LiteralPath "$skyProfile\prefs.js") { $pp = @('-ProfilePath', $skyProfile) }
+else { "profile not found on D: ($skyProfile): SkyKakapo will start with a new profile" }
 Get-G11File -Url "$Base/skykakapo/Update-SkyKakapo.ps1" -OutFile "$Tools\Update-SkyKakapo.ps1"
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Tools\Update-SkyKakapo.ps1" -Unattended -NoPrerelease 2>&1
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Tools\Update-SkyKakapo.ps1" -InstallAutostart 2>&1
-# The customizations need a browser profile, which exists only after SkyKakapo has been started once.
-# So they are unpacked here and applied from a desktop shortcut (install.ps1 asks for the profile folder).
-$ref = 'ce6a809add713ca133fa82191d56ba3c7c326bd7'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Tools\Update-SkyKakapo.ps1" -Unattended -NoPrerelease @pp 2>&1
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Tools\Update-SkyKakapo.ps1" -InstallAutostart @pp 2>&1
+if (-not (Test-Path -LiteralPath "$skyDir\skykakapo.exe")) { throw "SkyKakapo is not installed ($skyDir\skykakapo.exe missing). Run C:\Tools\Update-SkyKakapo.ps1 by hand; it also runs at every logon." }
+$lnk = "$([Environment]::GetFolderPath('Desktop'))\SkyKakapo.lnk"
+if (-not (Test-Path -LiteralPath $lnk)) { New-G11Shortcut -Path $lnk -Target "$skyDir\skykakapo.exe" }   # the updater normally makes it
+# Customizations (dotd1/firefox-profile). fx-autoconfig's loader (config.js) must sit in the browser folder.
+$ref = 'e25ecf6f4e9eaad2ccf47453638e9ad2e7e83f9c'
 $zip = "$env:TEMP\firefox-profile.zip"
 Get-G11File -Url "https://github.com/dotd1/firefox-profile/archive/$ref.zip" -OutFile $zip
 $dest = "$Tools\skykakapo-customizations"
@@ -125,7 +134,14 @@ if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -For
 Expand-Archive -LiteralPath $zip -DestinationPath "$env:TEMP\firefox-profile" -Force
 Move-Item -LiteralPath "$env:TEMP\firefox-profile\firefox-profile-$ref" -Destination $dest
 Remove-Item -LiteralPath "$env:TEMP\firefox-profile" -Recurse -Force
-New-G11Shortcut -Path "$([Environment]::GetFolderPath('Desktop'))\Apply SkyKakapo customizations.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -NoExit -ExecutionPolicy Bypass -File `"$dest\install.ps1`"" -WorkDir $dest
+if ($pp) {
+    # The profile on D: already has the customizations: only the browser-folder loader is missing.
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$dest\install.ps1" -BrowserOnly -BrowserPath $skyDir 2>&1
+    if (-not (Test-Path -LiteralPath "$skyDir\config.js")) { throw "fx-autoconfig loader was not installed into $skyDir" }
+} else {
+    # A new profile exists only after SkyKakapo has been started once, so the full install is a desktop shortcut.
+    New-G11Shortcut -Path "$([Environment]::GetFolderPath('Desktop'))\Apply SkyKakapo customizations.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -NoExit -ExecutionPolicy Bypass -File `"$dest\install.ps1`"" -WorkDir $dest
+}
 '@ }
 
     @{ Id='pi.lghub'; When=@{ PostInstall='On' }; Source='gitlab.com/9dotd1/lghubdisable'

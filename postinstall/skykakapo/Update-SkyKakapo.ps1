@@ -10,7 +10,8 @@ What it does:
      Stable builds: SHA256 from the developer page.  Pre-release builds: MD5 from the SourceForge feed
      (the developer page doesn't list pre-releases, so that's the only hash available).
   5. Keeps the previous version in "previous" so you can roll back.
-  6. Carries over tmemutil.ini and the default PortableData folder.
+  6. Carries over tmemutil.ini, the default PortableData folder and fx-autoconfig's config.js +
+     defaults\pref\config-prefs.js (so userChrome scripts keep working after an update).
 
 Layout under $InstallRoot:
   current\   the browser you run
@@ -459,6 +460,16 @@ try {
         Move-Item $Current $Previous
         $ini = Join-Path $Previous 'tmemutil.ini'
         if (Test-Path $ini) { Copy-Item $ini $src -Force }
+        # fx-autoconfig's loader lives in the browser folder; without it the profile's .uc.js scripts stop running
+        foreach ($f in 'config.js', 'defaults\pref\config-prefs.js') {
+            $old = Join-Path $Previous $f
+            if (Test-Path $old) {
+                $new = Join-Path $src $f
+                New-Item -ItemType Directory -Force -Path (Split-Path -Parent $new) | Out-Null
+                Copy-Item $old $new -Force
+                Log "Carried over $f"
+            }
+        }
         $pd = Join-Path $Previous 'PortableData'
         if (Test-Path $pd) {
             robocopy $pd (Join-Path $src 'PortableData') /E /NFL /NDL /NJH /NJS /NP | Out-Null

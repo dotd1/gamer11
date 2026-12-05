@@ -11,7 +11,7 @@ never stored here.
 | `vain/vainv3-export.json` | the same profile as exported by Vain Governor (reference) | not used by the script |
 | `window-switcher/window-switcher.ini` | Alt+Tab per app, Ctrl+` per window | `%LOCALAPPDATA%\Programs\window-switcher` |
 | `rtss/Profiles/*` | RTSS settings (`Config`), global profile + CS2, Deadlock, KovaaK's profiles | `RivaTuner Statistics Server\Profiles` |
-| `skykakapo/Update-SkyKakapo.ps1` | installs / updates the SkyKakapo browser | `C:\Tools` |
+| `skykakapo/Update-SkyKakapo.ps1` | installs / updates the SkyKakapo browser (desktop shortcut, profile on D: pinned, fx-autoconfig loader carried over on updates). Extensions: [collection](https://addons.mozilla.org/en-US/firefox/collections/20210016/base/) | `C:\Tools` |
 | `timer-res/*` | timer resolution sweep + results | `C:\Tools\timer-res` |
 
 Updating a config: change it here, commit, then put the new commit id in `$script:Base` in `catalog/60-postinstall.psd1`.

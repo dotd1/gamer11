@@ -33,6 +33,15 @@ Everything else is restored by hand: copy each folder back to the place in the t
 | `pinned/scripts/` | the .bat files the shortcuts open (Kill Steam, lite-steam, d1dash) | already on D: (`D:\blit`, `D:\short\niche`); copies here |
 | `pinned/targets.md` | what each shortcut opens | - |
 
+## SkyKakapo
+
+The browser profile (bookmarks, extensions, userChrome customizations) is on D: at
+`D:\profiles\SkyKakapo\k6lc21ui.default-release-1`, so it survives a reinstall. Post-install installs SkyKakapo,
+puts a shortcut on the desktop, points it at that profile and installs the fx-autoconfig loader. If the profile is
+ever lost, reinstall the extensions from the
+[collection](https://addons.mozilla.org/en-US/firefox/collections/20210016/base/) and run
+`C:\Tools\skykakapo-customizations\install.ps1`.
+
 ## apps/
 
 | Folder | What | Goes back to |
