@@ -43,6 +43,34 @@ if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $guid failed" }
 "active power plan: $name ($guid)"
 '@ }
 
+    @{ Id='pi.vainid'; When=@{ PostInstall='On' }; Source='Vain-Playbook v2.0.0 01-setup.yml + 11-system.yml'
+       Note='marks this PC as a Vain machine the way the Vain Playbook does: OEM info (Model VAIN) + the Vain power plan under its fixed GUID. The playbook itself is not run'
+       Script=@'
+# The playbook's only machine markers: OEMInformation (11-system.yml) and its power plan imported under a fixed
+# GUID (01-setup.yml; the first groups spell "Vain" in binary). Unlike the playbook, other power plans are kept.
+$oem = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation'
+if (-not (Test-Path -LiteralPath $oem)) { New-Item -Path $oem -Force | Out-Null }
+Set-ItemProperty -LiteralPath $oem -Name 'Model' -Value 'VAIN'
+Set-ItemProperty -LiteralPath $oem -Name 'Manufacturer' -Value 'Flashhez'
+Set-ItemProperty -LiteralPath $oem -Name 'SupportURL' -Value 'https://vain.zone'
+'OEM information set (Model VAIN)'
+$vainGuid = '01010110-0110-0001-0110-100101101110'
+if (-not (powercfg /list | Select-String -SimpleMatch $vainGuid)) {
+    $pow = "$env:TEMP\vain.pow"
+    Get-G11File -Url 'https://raw.githubusercontent.com/flashhez/Vain-Playbook/df70492bafc522c6adbfa1f077ec2e26d43cb038/Executables/vain.pow' -OutFile $pow -Sha256 '7DD65EE0FE9CBA3895AE3E0CC5EDCAA07CC6455D5E5330B3B2FD8215B261A593'
+    $p = Start-Process -FilePath powercfg.exe -ArgumentList "/import `"$pow`" $vainGuid" -Wait -PassThru -WindowStyle Hidden
+    if ($p.ExitCode -ne 0) { throw "powercfg /import vain.pow failed (exit $($p.ExitCode))" }
+    'Vain power plan imported'
+}
+# Like the playbook, make it the active plan - unless your Kirby plan is installed (pi.powerplan activates that one).
+if (powercfg /list | Select-String -SimpleMatch 'Kirby PowerPlan') { 'Kirby PowerPlan is installed and stays active' }
+else {
+    powercfg /setactive $vainGuid
+    if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $vainGuid failed" }
+    'Vain power plan active'
+}
+'@ }
+
     @{ Id='pi.vain'; When=@{ PostInstall='On' }; Source='Vain-Playbook 12-finalize.yml'
        Note='Vain Tools via the official VainUpdater (flashhez/VainTools, pinned commit) + your Vain Governor rules (profile vainv3)'
        Script=@'
