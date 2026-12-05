@@ -26,8 +26,13 @@ if '%errorlevel%' NEQ '0' (
 cls
 echo =====================================================================
 echo [1] no [2] yes [3] Browser [4] Files [5](bloat) [6]22 sec [7]30 min [8]xmplay [9]killmusic
+echo [c] crash checks off  [r] crash checks back on  [f] file sharing off  [s] file sharing on
 echo =====================================================================
 set /p input=^>
+if /i %input% == c goto CrashChecksOff
+if /i %input% == r goto CrashChecksOn
+if /i %input% == f goto SharingOff
+if /i %input% == s goto SharingOn
 if /i %input% == 1 goto DISABLE
 if /i %input% == 2 goto ENABLE
 if /i %input% == 3 goto Helium
@@ -113,6 +118,58 @@ taskkill /im EpicGamesLauncher.exe /t /f >nul 2>&1
 taskkill /im msedgewebview2.exe /f >nul 2>&1
 taskkill /im CrashReportClient.exe /f >nul 2>&1
 taskkill /im WmiPrvSE.exe /f >nul 2>&1
+goto :menu
+
+:: Crash checks (watchdogs + bugcheck recovery). NOT stop-only: these are registry values Windows reads at boot,
+:: so they stay set and take effect after the next reboot. A hung driver then freezes the PC instead of
+:: blue-screening with a crash dump. [r] puts back this PC's original values (most were absent; the two
+:: Session Manager\Power timeouts were 120 and 300) and also needs a reboot.
+:CrashChecksOff
+set "PWR=HKLM\SYSTEM\CurrentControlSet\Control\Power"
+set "SMP=HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power"
+set "NDIS=HKLM\SYSTEM\CurrentControlSet\Services\NDIS\Parameters"
+for %%V in (PowerWatchdogRequestQueueTimeoutMsec PowerWatchdogPoCalloutTimeoutMsec PowerWatchdogPowerOnGdiTimeoutMsec PowerWatchdogDwmSyncFlushTimeoutMsec PowerWatchdogDrvSetMonitorTimeoutMsec) do (
+    reg add "%PWR%" /v %%V /t REG_DWORD /d 0 /f >nul
+)
+for %%V in (WatchdogResumeTimeout WatchdogSleepTimeout Win32CalloutWatchdogBugcheckEnabled) do (
+    reg add "%SMP%" /v %%V /t REG_DWORD /d 0 /f >nul
+)
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v ForceBugcheckForDpcWatchdog /t REG_DWORD /d 0 /f >nul
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager" /v BugcheckRecoveryEnabled /t REG_DWORD /d 0 /f >nul
+for %%V in (DisableNDISWatchDog DisableWDIWatchdogForceBugcheck DisableReenumerationTimeoutBugcheck) do (
+    reg add "%NDIS%" /v %%V /t REG_DWORD /d 1 /f >nul
+)
+echo Crash checks off. Reboot for it to take effect. & pause
+goto :menu
+
+:CrashChecksOn
+set "PWR=HKLM\SYSTEM\CurrentControlSet\Control\Power"
+set "SMP=HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power"
+set "NDIS=HKLM\SYSTEM\CurrentControlSet\Services\NDIS\Parameters"
+for %%V in (PowerWatchdogRequestQueueTimeoutMsec PowerWatchdogPoCalloutTimeoutMsec PowerWatchdogPowerOnGdiTimeoutMsec PowerWatchdogDwmSyncFlushTimeoutMsec PowerWatchdogDrvSetMonitorTimeoutMsec) do (
+    reg delete "%PWR%" /v %%V /f >nul 2>&1
+)
+reg add "%SMP%" /v WatchdogResumeTimeout /t REG_DWORD /d 120 /f >nul
+reg add "%SMP%" /v WatchdogSleepTimeout /t REG_DWORD /d 300 /f >nul
+reg delete "%SMP%" /v Win32CalloutWatchdogBugcheckEnabled /f >nul 2>&1
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v ForceBugcheckForDpcWatchdog /f >nul 2>&1
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager" /v BugcheckRecoveryEnabled /f >nul 2>&1
+for %%V in (DisableNDISWatchDog DisableWDIWatchdogForceBugcheck DisableReenumerationTimeoutBugcheck) do (
+    reg delete "%NDIS%" /v %%V /f >nul 2>&1
+)
+echo Crash checks back to the original values. Reboot for it to take effect. & pause
+goto :menu
+
+:: File sharing: unbinds the SMB client and server from every network adapter. Stays off across reboots until [s].
+:: Option 5 still only stops LanmanServer/LanmanWorkstation for the session.
+:SharingOff
+powershell -NoProfile -Command "Disable-NetAdapterBinding -Name '*' -ComponentID ms_server,ms_msclient -ErrorAction SilentlyContinue"
+echo File sharing off (SMB client and server unbound). & pause
+goto :menu
+
+:SharingOn
+powershell -NoProfile -Command "Enable-NetAdapterBinding -Name '*' -ComponentID ms_server,ms_msclient -ErrorAction SilentlyContinue"
+echo File sharing back on. & pause
 goto :menu
 
 :Timer
