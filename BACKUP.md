@@ -54,4 +54,5 @@ Everything else is restored by hand: copy each folder back to the place in the t
 | `games\kovaaks\aimmod\settings.json`, `KovaaksNative\obs-binding.json` | the AimMod files with their real tokens |
 | `games\fortnite\` | real `GameUserSettings.ini` and `ClientSettings.Sav` (binds and game settings, binary) |
 | `games\kovaaks\sounds\` | KovaaK's sounds folder |
+| `git\` | `git bundle --all` of kovaaks-playlist-downloader, cs2-frametime-lab, aimmod-pr, aimmod-release-please (restore: `git clone x.bundle`); cs2-frametime-lab's uncommitted results; aimmod-kovaaks-in-game's uncommitted `release-keys.json` change as a patch |
 | `build\` | gamer11 ISO, its .7z parts and the source Windows ISO |
