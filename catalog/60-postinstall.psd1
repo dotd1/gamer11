@@ -44,16 +44,21 @@ if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $guid failed" }
 '@ }
 
     @{ Id='pi.vainid'; When=@{ PostInstall='On' }; Source='Vain-Playbook v2.0.0 01-setup.yml + 11-system.yml'
-       Note='marks this PC as a Vain machine the way the Vain Playbook does: OEM info (Model VAIN) + the Vain power plan under its fixed GUID. The playbook itself is not run'
+       Note='marks this PC as a Vain machine the way the Vain Playbook does: OEM info, EditionSubVersion + RegisteredOrganization VAIN, and the Vain power plan under its fixed GUID. The playbook itself is not run'
        Script=@'
-# The playbook's only machine markers: OEMInformation (11-system.yml) and its power plan imported under a fixed
-# GUID (01-setup.yml; the first groups spell "Vain" in binary). Unlike the playbook, other power plans are kept.
+# The playbook's machine markers: the "OEM Information" block of 11-system.yml (OEMInformation, EditionSubVersion,
+# RegisteredOrganization) and its power plan imported under a fixed GUID (01-setup.yml; the first groups spell
+# "Vain" in binary). Unlike the playbook, other power plans are kept.
 $oem = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation'
 if (-not (Test-Path -LiteralPath $oem)) { New-Item -Path $oem -Force | Out-Null }
 Set-ItemProperty -LiteralPath $oem -Name 'Model' -Value 'VAIN'
 Set-ItemProperty -LiteralPath $oem -Name 'Manufacturer' -Value 'Flashhez'
 Set-ItemProperty -LiteralPath $oem -Name 'SupportURL' -Value 'https://vain.zone'
-'OEM information set (Model VAIN)'
+# Vain Tools refuses to start ("designed for vain only") without these two (11-system.yml, "OEM Information").
+$nt = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+Set-ItemProperty -LiteralPath $nt -Name 'EditionSubVersion' -Value 'VAIN'
+Set-ItemProperty -LiteralPath $nt -Name 'RegisteredOrganization' -Value 'VAIN'
+'OEM information, EditionSubVersion and RegisteredOrganization set to VAIN'
 $vainGuid = '01010110-0110-0001-0110-100101101110'
 if (-not (powercfg /list | Select-String -SimpleMatch $vainGuid)) {
     $pow = "$env:TEMP\vain.pow"
