@@ -47,7 +47,7 @@ ever lost, reinstall the extensions from the
 | Folder | What | Goes back to |
 | --- | --- | --- |
 | `obs/` | scene collections, profile, global/user settings. Stream key and websocket password are blank: use the files in `D:\gamer11-private\apps\obs` | `%APPDATA%\obs-studio` |
-| `equalizerapo/config/config.txt` | EQ curve | `C:\Program Files\EqualizerAPO\config` (after installing Equalizer APO and picking the device) |
+| `equalizerapo/config/` | `config.txt` (preamp, Includes `RL_Moondrop_RAA.txt`), the Moondrop RAA curve, `k670.txt` (Fifine K670 mic correction) | `C:\Program Files\EqualizerAPO\config` (after installing Equalizer APO and picking the device) |
 | `zed/` | settings, keymap, tasks, AGENTS.md | `%APPDATA%\Zed` |
 | `mpv/` | mpv.conf, input.conf, mix-all-audio script | `%APPDATA%\mpv` |
 | `vaintools/` | Vain Tools GPU profiles | `%APPDATA%\VainTools` |

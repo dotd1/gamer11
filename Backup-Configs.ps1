@@ -167,7 +167,8 @@ Copy-G11 "$obs\plugin_config\obs-websocket\config.json" "$Private\apps\obs\plugi
 
 # ---------------------------------------------------------------- Equalizer APO
 Write-Host 'Equalizer APO'
-Copy-G11 "$env:ProgramFiles\EqualizerAPO\config\config.txt" "$repo\apps\equalizerapo\config\config.txt"
+# Whole folder, since config.txt Includes other files (RL_Moondrop_RAA.txt); skip the stock sample files
+Copy-G11 "$env:ProgramFiles\EqualizerAPO\config" "$repo\apps\equalizerapo\config" -Include '*.txt' -Exclude 'demo.txt', 'example.txt', 'iir_lowpass.txt', 'multichannel.txt', 'selective_delay.txt'
 
 # ---------------------------------------------------------------- Zed, mpv, Vain Tools
 Write-Host 'Zed, mpv, Vain Tools'
