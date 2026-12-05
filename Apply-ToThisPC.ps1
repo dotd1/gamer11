@@ -6,18 +6,26 @@
 .DESCRIPTION
     The profile comes from C:\Windows\Setup\Scripts\gamer11-build.json (what this PC was built with). Entries are
     picked with the same When rules as the build, and the Gaming=On safety check runs first.
-    Registry (NTUSER = the current user), Services (start type; disabled services are also stopped), Tasks
-    (disabled) and Specialize / FirstLogon scripts are applied. Every step can safely run again.
+    Paths (deleted; programs running from them are stopped first), Registry (NTUSER = the current user), Services
+    (start type; disabled services are also stopped), Tasks (disabled), Specialize / FirstLogon scripts and
+    PostInstall steps are applied, in that order. Every step can safely run again.
+    PostInstall steps get the helpers of postinstall\PostInstall.ps1 (Get-G11File, New-G11Shortcut, ...); steps
+    that download configs also need pi.settings in the same run.
 
 .EXAMPLE
     .\Apply-ToThisPC.ps1                                   # catalog\45-vain-picks.psd1
 .EXAMPLE
     .\Apply-ToThisPC.ps1 -WhatIf                           # list what would change, change nothing
+.EXAMPLE
+    .\Apply-ToThisPC.ps1 -Override @{ WebView2 = 'Remove' } -Only wv2.*      # only the WebView2 removal
+.EXAMPLE
+    .\Apply-ToThisPC.ps1 -CatalogFile catalog\60-postinstall.psd1 -Only pi.vainstart
 #>
 [CmdletBinding()]
 param(
     [string]$CatalogFile,
     [hashtable]$Override = @{},
+    [string[]]$Only,          # entry Ids to apply (wildcards allowed); default: every entry of the file
     [switch]$WhatIf
 )
 
@@ -45,8 +53,15 @@ $g11Profile = New-G11Profile -Values $values
 $full = Import-G11Catalog -Path (Join-Path $PSScriptRoot 'catalog')
 $data = Import-PowerShellDataFile -Path $CatalogFile
 $one = @{ GamingProtected = $full.GamingProtected }
-foreach ($section in $data.Keys) { $one[$section] = @($data[$section]) }
+function Test-Picked([hashtable]$Entry) {
+    if (-not $Only) { return $true }
+    foreach ($o in $Only) { if ($Entry.Id -like $o) { return $true } }
+    $false
+}
+foreach ($section in $data.Keys) { $one[$section] = @($data[$section] | Where-Object { Test-Picked $_ }) }
 $plan = Resolve-G11Plan -Catalog $one -Profile $g11Profile
+$count = 0; foreach ($k in $plan.Included.Keys) { $count += @($plan.Included[$k]).Count }
+if ($count -eq 0) { Write-Warning "Nothing to apply: no entry of $CatalogFile matches this profile$(if ($Only) { " and -Only $($Only -join ',')" })"; return }
 $violations = @(Test-G11GamingSafety -Catalog $one -Plan $plan -Profile $g11Profile)
 if ($violations) { $violations | ForEach-Object { Write-Host "Gaming safety: $_" -ForegroundColor Red }; exit 3 }
 
@@ -57,6 +72,21 @@ function Invoke-Entry([string]$Id, [string]$What, [scriptblock]$Body) {
     if ($WhatIf) { "  [$Id] $What"; return }
     try { $out = & $Body; "  [$Id] $What$(if ($out) { " - $($out -join '; ')" })" }
     catch { $script:failed += $Id; Write-Host "  [$Id] FAILED: $($_.Exception.Message)" -ForegroundColor Red }
+}
+
+foreach ($e in $plan.Included.Paths) {
+    $target = Join-Path "$env:SystemDrive\" $e.Path
+    Invoke-Entry $e.Id "delete $target" {
+        if (-not (Test-Path -LiteralPath $target)) { return 'not present, skipped' }
+        # Programs running from the folder keep its files locked.
+        $procs = @(Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith("$target\", [StringComparison]::OrdinalIgnoreCase) })
+        $procs | Stop-Process -Force -ErrorAction SilentlyContinue
+        if ($procs) { Start-Sleep -Seconds 1 }
+        & takeown.exe /F $target /R /A /D Y 2>&1 | Out-Null
+        & icacls.exe $target /grant '*S-1-5-32-544:F' /T /C /Q 2>&1 | Out-Null
+        Remove-Item -LiteralPath $target -Recurse -Force -ErrorAction Stop
+        if ($procs) { "stopped $(($procs | Select-Object -ExpandProperty ProcessName -Unique) -join ', ') first" }
+    }
 }
 
 $hiveRoot = @{ SOFTWARE = 'HKLM:\SOFTWARE'; SYSTEM = 'HKLM:\SYSTEM'; NTUSER = 'HKCU:'; DEFAULT = 'Registry::HKEY_USERS\.DEFAULT' }
@@ -112,6 +142,18 @@ foreach ($e in $plan.Included.Tasks) {
 
 foreach ($e in @($plan.Included.Specialize) + @($plan.Included.FirstLogon)) {
     Invoke-Entry $e.Id $(if ($e.ContainsKey('Note')) { $e.Note } else { 'script' }) { & ([scriptblock]::Create($e.Script)) }
+}
+
+if (@($plan.Included.PostInstall).Count) {
+    # The helper functions of the post-install script, without running its steps.
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'postinstall\PostInstall.ps1'), [ref]$null, [ref]$null)
+    foreach ($f in $ast.EndBlock.Statements | Where-Object { $_ -is [System.Management.Automation.Language.FunctionDefinitionAst] }) {
+        . ([scriptblock]::Create($f.Extent.Text))
+    }
+    $Ref = 'main'
+}
+foreach ($e in $plan.Included.PostInstall) {
+    Invoke-Entry $e.Id $(if ($e.ContainsKey('Note')) { $e.Note } else { 'post-install step' }) { & ([scriptblock]::Create($e.Script)) }
 }
 
 if ($WhatIf) { return }

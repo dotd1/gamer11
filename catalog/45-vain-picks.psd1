@@ -51,6 +51,10 @@ Registry = @(
     @{ Id='vp.log.tilestore';  Hive='SYSTEM'; Key='CurrentControlSet\Control\WMI\Autologger\TileStore'; Name='Start'; Type='DWord'; Data=0; Source='Vain-Playbook 08-tweaks.yml' }
     @{ Id='vp.log.wdicontext'; Hive='SYSTEM'; Key='CurrentControlSet\Control\WMI\Autologger\WdiContextLog'; Name='Start'; Type='DWord'; Data=0; Source='Vain-Playbook 08-tweaks.yml' }
     @{ Id='vp.log.wifi';       Hive='SYSTEM'; Key='CurrentControlSet\Control\WMI\Autologger\WiFiSession'; Name='Start'; Type='DWord'; Data=0; Source='Vain-Playbook 08-tweaks.yml' }
+
+    # --- WebView2=Remove: EdgeUpdate policy that blocks installing the WebView2 runtime again ({F3017226-...} is
+    #     the runtime's app id). Apps that need WebView2 must bring a fixed-version runtime.
+    @{ Id='wv2.noinstall';     Hive='SOFTWARE'; Key='Policies\Microsoft\EdgeUpdate'; Name='Install{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'; Type='DWord'; Data=0; When=@{ WebView2='Remove' }; Source='Microsoft Edge Update policies (Install{AppID})' }
 )
 
 Services = @(
@@ -75,6 +79,18 @@ Services = @(
     #     AMD's AOD interface for Ryzen Master) talk to the firmware. Desktop only: laptops need it for hotkeys,
     #     brightness and battery features. Needs a reboot.
     @{ Id='vp.svc.wmiacpi';    Name='WmiAcpi'; Start=4; When=@{ Power='Desktop' }; Source='Vain-Playbook 11-system.yml (desktop: Microsoft Windows Management Interface for ACPI)' }
+    # --- WebView2=Remove: EdgeUpdate off, so nothing reinstalls the runtime.
+    @{ Id='wv2.svc.edgeupdate';  Name='edgeupdate';  Start=4; When=@{ WebView2='Remove' }; Source='Vain-Playbook 04-debloat.yml (Microsoft Edge)' }
+    @{ Id='wv2.svc.edgeupdatem'; Name='edgeupdatem'; Start=4; When=@{ WebView2='Remove' }; Source='Vain-Playbook 04-debloat.yml (Microsoft Edge)' }
+    @{ Id='wv2.svc.elevation';   Name='MicrosoftEdgeElevationService'; Start=4; When=@{ WebView2='Remove' }; Source='Vain-Playbook 04-debloat.yml (Microsoft Edge)' }
+)
+
+Paths = @(
+    # --- WebView2=Remove (needs Edge=Remove). The System32 copy is a Windows component: a cumulative update can put it
+    #     back; run Apply-ToThisPC.ps1 -Override @{ WebView2 = 'Remove' } again after one.
+    @{ Id='wv2.files.runtime';  Path='Program Files (x86)\Microsoft\EdgeWebView'; When=@{ WebView2='Remove' }; Source='Vain-Playbook 04-debloat.yml (Microsoft Edge)' }
+    @{ Id='wv2.files.update';   Path='Program Files (x86)\Microsoft\EdgeUpdate'; When=@{ WebView2='Remove' }; Source='Vain-Playbook 04-debloat.yml (Microsoft Edge)' }
+    @{ Id='wv2.files.system';   Path='Windows\System32\Microsoft-Edge-Webview'; When=@{ WebView2='Remove' }; Source='gamer11 (inbox WebView2 copy)' }
 )
 
 Tasks = @(
@@ -102,6 +118,12 @@ Tasks = @(
 )
 
 FirstLogon = @(
+    @{ Id='wv2.tasks'; When=@{ WebView2='Remove' }; Source='Vain-Playbook 07-scheduled-tasks.yml (MicrosoftEdgeUpdateTaskMachine*)'
+       Note='EdgeUpdate scheduled tasks disabled (their names end in a per-PC GUID)'
+       Script=@'
+Get-ScheduledTask -TaskPath '\' -TaskName 'MicrosoftEdgeUpdate*' -ErrorAction SilentlyContinue | Disable-ScheduledTask | ForEach-Object { "disabled $($_.TaskName)" }
+'@ }
+
     @{ Id='vp.log.sleepstudy'; Source='Vain-Playbook 08-tweaks.yml (Disable Sleep Study)'; Note='Sleep Study and power diagnostic event channels off'
        Script=@'
 foreach ($ch in 'Microsoft-Windows-SleepStudy/Diagnostic', 'Microsoft-Windows-Kernel-Processor-Power/Diagnostic', 'Microsoft-Windows-UserModePowerService/Diagnostic') {

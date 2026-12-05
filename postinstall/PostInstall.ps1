@@ -118,6 +118,48 @@ if (-not (Test-Path -LiteralPath $vt)) { throw "Vain Tools.exe not found after i
 New-G11Shortcut -Path "$Startup\Vain Tools.lnk" -Target $vt
 }
 
+Step 'pi.vainstart' {
+# The playbook removes the Start menu package. Here only the two programs are renamed (*.exe.g11off), so the package
+# stays registered and it can be undone by renaming them back. (An Image File Execution Options "Debugger" does not
+# work: Windows starts both through app activation, which ignores it.) A cumulative update that replaces the files
+# turns them on again; run this step again after one. Only done when Vain Start is there to take over the Win key.
+$vs = "$env:ProgramFiles\vain\Vain Start.exe"
+if (-not (Test-Path -LiteralPath $vs)) { throw "Vain Start not found ($vs): leaving the Windows Start menu on. Run pi.vain first." }
+$vk = 'HKCU:\Software\VainTools'
+if (-not (Test-Path -LiteralPath $vk)) { New-Item -Path $vk -Force | Out-Null }
+Set-ItemProperty -LiteralPath $vk -Name 'Start Enabled' -Value 1 -Type DWord
+# Windows Search indexer: nothing uses the index once SearchHost is gone.
+Set-Service -Name WSearch -StartupType Disabled
+Stop-Service -Name WSearch -Force -ErrorAction SilentlyContinue
+$sk = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'
+if (-not (Test-Path -LiteralPath $sk)) { New-Item -Path $sk -Force | Out-Null }
+Set-ItemProperty -LiteralPath $sk -Name 'SearchboxTaskbarMode' -Value 0 -Type DWord
+'Windows Search service disabled, taskbar search box hidden'
+# Earlier versions of this step set the IFEO Debugger; it did nothing, so take it away again.
+$ifeo = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options'
+foreach ($exe in 'StartMenuExperienceHost.exe', 'SearchHost.exe') { Remove-Item -LiteralPath "$ifeo\$exe" -Force -ErrorAction SilentlyContinue }
+foreach ($exe in "$env:SystemRoot\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe",
+                 "$env:SystemRoot\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe") {
+    $name = Split-Path $exe -Leaf
+    if (-not (Test-Path -LiteralPath $exe)) {
+        if (Test-Path -LiteralPath "$exe.g11off") { "$name already off" } else { "$name not found, skipped" }
+        continue
+    }
+    if (Test-Path -LiteralPath "$exe.g11off") { Remove-Item -LiteralPath "$exe.g11off" -Force }   # an update put a new copy back
+    # Owned by TrustedInstaller: Administrators take ownership of this one file to rename it.
+    & takeown.exe /F $exe /A 2>&1 | Out-Null
+    & icacls.exe $exe /grant '*S-1-5-32-544:F' /Q 2>&1 | Out-Null
+    # Windows starts them again within moments, so stop and rename in a short retry loop.
+    $done = $false
+    for ($i = 0; $i -lt 20 -and -not $done; $i++) {
+        Get-Process ([IO.Path]::GetFileNameWithoutExtension($name)) -ErrorAction SilentlyContinue | Stop-Process -Force
+        try { Rename-Item -LiteralPath $exe -NewName "$name.g11off" -ErrorAction Stop; $done = $true } catch { Start-Sleep -Milliseconds 250 }
+    }
+    if (-not $done) { throw "could not rename $exe (still in use)" }
+    "$name renamed to $name.g11off"
+}
+}
+
 Step 'pi.gamingservices' {
 # This script is shared by every ISO, so check what this PC was built with (written into the image by gamer11).
 $build = Get-Content -LiteralPath 'C:\Windows\Setup\Scripts\gamer11-build.json' -Raw -ErrorAction SilentlyContinue | ConvertFrom-Json

@@ -28,6 +28,7 @@ param(
     [ValidateSet('On', 'Off')][string]$VBS,
     [ValidateSet('Desktop', 'Laptop')][string]$Power,
     [ValidateSet('Remove', 'Keep')][string]$Edge,
+    [ValidateSet('Keep', 'Remove')][string]$WebView2,
     [ValidateSet('Off', 'On')][string]$Location,
     [ValidateSet('Allow', 'Prevent')][string]$DeviceEncryption,
     [ValidateSet('Local', 'Microsoft')][string]$Account,
@@ -105,6 +106,9 @@ if ($SelfTest) {
         @{ Name = 'Gaming=On never disables XboxNetApiSvc'; Pass = -not ($on.Included.Services | Where-Object { $_.Name -eq 'XboxNetApiSvc' }) }
         @{ Name = 'Updates=Off rejected with Gaming=On';   Pass = [bool](Test-G11Profile -Profile (New-G11Profile @{ Gaming = 'On'; Updates = 'Off' })) }
         @{ Name = 'Defender=Removed rejected with Gaming=On'; Pass = [bool](Test-G11Profile -Profile (New-G11Profile @{ Gaming = 'On'; Defender = 'Removed' })) }
+        @{ Name = 'WebView2=Keep never deletes WebView2'; Pass = -not ($on.Included.Paths | Where-Object { $_.Path -match 'WebView' }) }
+        @{ Name = 'WebView2=Remove deletes WebView2 (also with Gaming=On)'; Pass = [bool]((Resolve-G11Plan -Catalog $catalog -Profile (New-G11Profile @{ Gaming = 'On'; WebView2 = 'Remove' })).Included.Paths | Where-Object { $_.Path -match 'EdgeWebView' }) }
+        @{ Name = 'WebView2=Remove rejected with Edge=Keep'; Pass = [bool](Test-G11Profile -Profile (New-G11Profile @{ WebView2 = 'Remove'; Edge = 'Keep' })) }
         @{ Name = 'PostInstall=Off adds no post-install script'; Pass = -not (New-G11SetupScripts -Plan (Resolve-G11Plan -Catalog $catalog -Profile (New-G11Profile @{ PostInstall = 'Off' }))).PostInstall }
         @{ Name = 'Post-install configs come from the same commit as the script ($Ref)'; Pass = [bool](($catalog.PostInstall | Where-Object { $_.Id -eq 'pi.settings' }).Script -match '/\$Ref/postinstall') }
         @{ Name = 'postinstall\PostInstall.ps1 is up to date (else run -ExportPostInstall)'; Pass = (Test-Path -LiteralPath $postInstallFile) -and (([IO.File]::ReadAllText($postInstallFile) -replace "`r`n", "`n") -eq ((Get-G11PostInstallText) -replace "`r`n", "`n")) }
@@ -129,6 +133,7 @@ function Show-G11Menu {
         Gaming = 'On keeps Store/Xbox/Game Pass working'; Updates = 'SecurityOnly: monthly security fixes only'
         Defender = 'Removed only with Gaming=Off'; VBS = 'Off = more FPS, less kernel protection'
         Power = 'Desktop = performance plan, no hibernate'; Edge = 'Remove browser (WebView2 stays)'
+        WebView2 = 'Remove = runtime + EdgeUpdate gone (needs Edge=Remove)'
         Location = 'Off disables location service'; DeviceEncryption = 'Prevent = no automatic BitLocker'
         Account = 'Local = local account at setup'
     }
@@ -331,6 +336,9 @@ try {
         if ($cfg.Account -eq 'Local') { Set-G11RegValue -Hive 'SOFTWARE' -Key 'Microsoft\Windows\CurrentVersion\OOBE' -Name 'BypassNRO' -Type DWord -Data 1 }
         if ($cfg.Edge -eq 'Remove') {
             foreach ($k in 'Microsoft Edge', 'Microsoft Edge Update') { [void](Remove-G11RegKey -Hive 'SOFTWARE' -Key "WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\$k") }
+        }
+        if ($cfg.WebView2 -eq 'Remove') {
+            [void](Remove-G11RegKey -Hive 'SOFTWARE' -Key 'WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft EdgeWebView')
         }
 
         $stats.Registry = 0
