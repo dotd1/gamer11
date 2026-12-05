@@ -96,6 +96,21 @@ for %%S in (AppMgmt AppXSvc ClipSVC LicenseManager UsoSvc sppsvc midisrv ShellHW
 )
 :: Per-user services: Connected Devices (phone link/sync), push notifications, SmartScreen web-threat
 powershell -NoProfile -Command "Get-Service -Name 'CDPUserSvc_*','WpnUserService_*','webthreatdefusersvc_*' -ErrorAction SilentlyContinue | Stop-Service -Force -ErrorAction SilentlyContinue"
+:: Optional / non-gaming services: STOP ONLY, start type untouched, so they are all back after a reboot
+::  Diagnostics/telemetry: DPS WdiSystemHost WdiServiceHost diagsvc TroubleshootingSvc InventorySvc PcaSvc whesvc wuqisvc
+::  Updates/Store/Edge:    wuauserv BITS WaaSMedicSvc InstallService PushToInstall edgeupdate edgeupdatem MicrosoftEdgeElevationService
+::  Search/indexing/AI:    WSearch WSAIFabricSvc TrkWks
+::  Connected devices:     CDPSvc NcbService DeviceAssociationService wlidsvc RmSvc
+::  Network discovery:     lmhosts SSDPSRV fdPHost FDResPub upnphost lltdsvc
+::  Printing/backup:       Spooler PrintNotify VSS swprv SDRSVC
+::  Camera/scanner:        StiSvc FrameServer FrameServerMonitor
+::  NOT touched on purpose: network core, audio, NVIDIA, FACEIT/anti-cheat, Defender, GameInputSvc,
+::  Xbox controller (XboxGipSvc), camsvc (mic permissions for Discord), Themes, SysMain (memory compression)
+for %%S in (DPS WdiSystemHost WdiServiceHost diagsvc TroubleshootingSvc InventorySvc PcaSvc whesvc wuqisvc wuauserv BITS WaaSMedicSvc InstallService PushToInstall edgeupdate edgeupdatem MicrosoftEdgeElevationService WSearch WSAIFabricSvc TrkWks CDPSvc NcbService DeviceAssociationService wlidsvc RmSvc lmhosts SSDPSRV fdPHost FDResPub upnphost lltdsvc Spooler PrintNotify VSS swprv SDRSVC StiSvc FrameServer FrameServerMonitor) do (
+    net stop %%S /y >nul 2>&1
+)
+:: Per-user optional services: clipboard history, sync/contacts/messages, capture, printing, pen
+powershell -NoProfile -Command "Get-Service -Name 'cbdhsvc_*','UnistoreSvc_*','UserDataSvc_*','PimIndexMaintenanceSvc_*','MessagingService_*','CaptureService_*','BcastDVRUserService_*','PrintWorkflowUserSvc_*','DevicesFlowUserSvc_*','DevicePickerUserSvc_*','CloudBackupRestoreSvc_*','PenService_*','P9RdrService_*' -ErrorAction SilentlyContinue | Stop-Service -Force -ErrorAction SilentlyContinue"
 :: Epic launcher + its WebView2 + Fortnite crash reporter (not needed while playing CS2)
 taskkill /im EpicGamesLauncher.exe /t /f >nul 2>&1
 taskkill /im msedgewebview2.exe /f >nul 2>&1
