@@ -1,5 +1,6 @@
-# Picks from the Vain Playbook v2.0.0 (05-services, 06-performance, 07-scheduled-tasks, 08-tweaks): background
-# clutter, desktop power saving, input and Game DVR. Nothing here touches what FACEIT AC needs: TPM, Secure Boot,
+# Picks from the Vain Playbook v2.0.0 (05-services, 06-performance, 07-scheduled-tasks, 08-tweaks, 11-system):
+# background clutter, desktop power saving, input, Game DVR, merged service hosts and (desktops) the ACPI WMI driver
+# that RGB / motherboard tools use. Nothing here touches what FACEIT AC needs: TPM, Secure Boot,
 # IOMMU / DMA protection (DmaRemappingCompatible), virtualization, VBS or Hyper-V.
 # Also left alone on purpose: anything on the Gaming=On protected list, SysMain, Themes, audio, Windows Update.
 # .\Apply-ToThisPC.ps1 applies this file to a PC that is already installed.
@@ -25,6 +26,11 @@ Registry = @(
     # --- Smaller items: HAGS on, flip-model upgrade for windowed / borderless games.
     @{ Id='vp.hags';           Hive='SYSTEM'; Key='CurrentControlSet\Control\GraphicsDrivers'; Name='HwSchMode'; Type='DWord'; Data=2; Source='Vain-Playbook 08-tweaks.yml (Enable HAGS)' }
     @{ Id='vp.windowedopt';    Hive='NTUSER'; Key='Software\Microsoft\DirectX\UserGpuPreferences'; Name='DirectXUserGlobalSettings'; Type='String'; Data='SwapEffectUpgradeEnable=1;'; Source='Vain-Playbook 08-tweaks.yml (Optimizations for Windowed Games)' }
+
+    # --- Service hosts merged: above this much RAM Windows gives most services their own svchost.exe. Max value =
+    #     never split, so services share a few svchost processes again (fewer processes; a crash in one service
+    #     can take the others in its host down with it). Needs a reboot.
+    @{ Id='vp.svchostmerge';   Hive='SYSTEM'; Key='CurrentControlSet\Control'; Name='SvcHostSplitThresholdInKB'; Type='DWord'; Data=0xFFFFFFFF; Source='Vain-Playbook 08-tweaks.yml (Disable Service Host Split)' }
 
     # --- Logger trimming: telemetry / diagnostic ETW autologgers off at boot. Kept: Defender, TPM, kernel
     #     context, ReadyBoot, NTFS, UBPM and the event logs.
@@ -65,6 +71,10 @@ Services = @(
     @{ Id='vp.svc.semgr';      Name='SEMgrSvc';           Start=4; Source='Vain-Playbook 05-services.yml (Payments and NFC)' }
     @{ Id='vp.svc.spooler';    Name='Spooler';            Start=4; Source='Vain-Playbook 05-services.yml (Printing)'; Note='printing off; set Spooler back to Automatic to print' }
     @{ Id='vp.svc.printnotify'; Name='PrintNotify';       Start=4; Source='Vain-Playbook 05-services.yml (Printing)' }
+    # --- RGB / motherboard utilities off: the ACPI WMI driver is how vendor tools (RGB, fan, OC utilities such as
+    #     AMD's AOD interface for Ryzen Master) talk to the firmware. Desktop only: laptops need it for hotkeys,
+    #     brightness and battery features. Needs a reboot.
+    @{ Id='vp.svc.wmiacpi';    Name='WmiAcpi'; Start=4; When=@{ Power='Desktop' }; Source='Vain-Playbook 11-system.yml (desktop: Microsoft Windows Management Interface for ACPI)' }
 )
 
 Tasks = @(

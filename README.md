@@ -133,6 +133,9 @@ No mode deletes Windows Update services. That is what makes nano11 unserviceable
   - 20 telemetry/diagnostic scheduled tasks and 17 telemetry ETW autologgers off, Sleep Study channels off
   - Desktop only: device idle / selective suspend / D3cold off, audio devices never idle, NIC power-saving
     properties off (RSS, interrupt moderation and offloads untouched)
+  - services share a few svchost processes again instead of one each (`SvcHostSplitThresholdInKB` max)
+  - Desktop only: the ACPI WMI driver (`WmiAcpi`) off, so RGB, fan and overclocking utilities (e.g. Ryzen Master)
+    can no longer talk to the motherboard firmware
   - Nothing that FACEIT AC checks is touched: TPM, Secure Boot, IOMMU / DMA protection, virtualization, VBS.
 - **Deliberately untouched:** Game Mode, fullscreen optimizations, MMCSS, timer, kernel and scheduler "tweaks".
   The win-config research shows no gain over Windows 11 defaults.
