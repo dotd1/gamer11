@@ -244,5 +244,33 @@ if ($pp) {
 Get-G11File -Url 'https://gitlab.com/9dotd1/lghubdisable/-/raw/f463552b85cd7157d0bb720ac2b7d0844890104a/LGHUB-Toggle.ps1' -OutFile "$Tools\LGHUB-Toggle.ps1" -Sha256 '84FE808F84CFA076A0F261F799DECC34DCBE6784CC8AA7613804725E41B76A0D'
 New-G11Shortcut -Path "$Programs\LGHUB Toggle.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$Tools\LGHUB-Toggle.ps1`"" -WorkDir $Tools -RunAsAdmin
 '@ }
+
+    @{ Id='pi.fluentcleaner'; When=@{ PostInstall='On' }; Source='builtbybel/FluentCleaner Classic 26.12.04'
+       Note='FluentCleaner Classic to C:\Tools\FluentCleaner with your cleaner selection and exclusions, and a daily 3:00 task that updates the Winapp2 database and then cleans'
+       Script=@'
+$dir = "$Tools\FluentCleaner"; $zip = "$env:TEMP\FluentCleaner-Classic.zip"
+Get-G11File -Url 'https://github.com/builtbybel/FluentCleaner/releases/download/26.12.04/FluentCleaner-Classic-net48.zip' -OutFile $zip -Sha256 '8EF539FA12EB1670B9AA554B6E2659A2CEF43ED4A7BE59DA69D79F45FB0599DA'
+Expand-Archive -LiteralPath $zip -DestinationPath "$env:TEMP\FluentCleaner-Classic" -Force
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+# Copy over an existing install, but keep its Winapp2.ini: the daily task keeps that one newer than the zip's.
+Get-ChildItem -LiteralPath "$env:TEMP\FluentCleaner-Classic\FluentCleaner-Classic-net48" | Where-Object { -not ($_.Name -eq 'Winapp2.ini' -and (Test-Path -LiteralPath "$dir\Winapp2.ini")) } | Copy-Item -Destination $dir -Recurse -Force
+Remove-Item -LiteralPath "$env:TEMP\FluentCleaner-Classic" -Recurse -Force
+Get-G11File -Url "$Base/fluentcleaner/Update-And-Clean.ps1" -OutFile "$dir\Update-And-Clean.ps1"
+# Cleaner selection (Claude Code Sessions, saved passwords, logins, cookies and browser sessions unticked) and
+# exclusions (shader caches, browser Service Workers, Claude's temp folder). Never overwrites settings you changed.
+$settings = "$env:APPDATA\FluentCleaner\settings.json"
+if (Test-Path -LiteralPath $settings) { "kept your existing $settings" }
+else { Get-G11File -Url "$Base/fluentcleaner/settings.json" -OutFile $settings }
+# Same name as the app's own Scheduler, so Classic's Scheduler page shows and edits it. Runs as admin, so Windows'
+# own cleanup handlers (old updates and so on) are included; a run missed while the PC was off starts at logon.
+$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+$action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dir\Update-And-Clean.ps1`"" -WorkingDirectory $dir
+$trigger = New-ScheduledTaskTrigger -Daily -At 3:00am
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
+$set = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 1) -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName 'FluentCleaner AutoClean' -Action $action -Trigger $trigger -Principal $principal -Settings $set -Force | Out-Null
+New-G11Shortcut -Path "$Programs\FluentCleaner.lnk" -Target "$dir\FluentCleaner.Classic.exe" -RunAsAdmin
+'FluentCleaner installed, daily clean at 3:00 scheduled'
+'@ }
 )
 }
