@@ -67,6 +67,15 @@ if (-not (powercfg /list | Select-String -SimpleMatch $vainGuid)) {
     if ($p.ExitCode -ne 0) { throw "powercfg /import vain.pow failed (exit $($p.ExitCode))" }
     'Vain power plan imported'
 }
+# vain.pow sets Interrupt Steering "Target Load" to 0. Its own mode (4, Lock Interrupt Routing) never reads it, but
+# switching from Vain to any plan with another steering mode runs nt!PpmParkSteerInterrupts with that 0 as the
+# divisor: bugcheck 0x7E c0000094 (seen on 26300). A non-zero value changes nothing while Vain is active.
+# Set while the plan is not yet active, so no steering callback fires on the edit.
+foreach ($verb in '/setacvalueindex','/setdcvalueindex') {
+    powercfg $verb $vainGuid 48672f38-7a9a-4bb2-8bf8-3d85be19de4e 73cde64d-d720-4bb2-a860-c755afe77ef2 100
+    if ($LASTEXITCODE -ne 0) { throw "powercfg $verb (Vain Target Load) failed" }
+}
+'Vain plan: interrupt steering Target Load 0 -> 100 (prevents a bugcheck when switching away from it)'
 # Like the playbook, make it the active plan - unless your Kirby plan is installed (pi.powerplan activates that one).
 if (powercfg /list | Select-String -SimpleMatch 'Kirby PowerPlan') { 'Kirby PowerPlan is installed and stays active' }
 else {
