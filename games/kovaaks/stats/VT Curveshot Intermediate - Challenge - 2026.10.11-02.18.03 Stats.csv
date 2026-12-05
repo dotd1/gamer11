@@ -1,0 +1,75 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,02:17:04.807,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+2,02:17:05.541,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+3,02:17:08.976,Curvebot,pistol,2.511000s,4,1,0.250000,1.000000,4.000000,0.250000,0,0
+4,02:17:10.697,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+5,02:17:12.146,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+6,02:17:12.864,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+7,02:17:15.378,Curvebot,pistol,0.284000s,2,1,0.500000,1.000000,2.000000,0.500000,0,0
+8,02:17:17.034,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+9,02:17:18.733,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+10,02:17:20.166,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+11,02:17:21.004,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+12,02:17:22.253,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+13,02:17:23.839,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+14,02:17:27.667,Curvebot,pistol,2.900000s,4,1,0.250000,1.000000,4.000000,0.250000,0,0
+15,02:17:30.776,Curvebot,pistol,1.601000s,3,1,0.333333,1.000000,3.000000,0.333333,0,0
+16,02:17:31.912,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+17,02:17:33.907,Curvebot,pistol,0.001000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+18,02:17:34.994,Curvebot,pistol,0.001000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+19,02:17:36.573,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+20,02:17:38.464,Curvebot,pistol,1.324000s,2,1,0.500000,1.000000,2.000000,0.500000,0,0
+21,02:17:40.259,Curvebot,pistol,0.373000s,2,1,0.500000,1.000000,2.000000,0.500000,0,0
+22,02:17:43.688,Curvebot,pistol,1.791000s,3,1,0.333333,1.000000,3.000000,0.333333,0,0
+23,02:17:47.392,Curvebot,pistol,1.989000s,3,1,0.333333,1.000000,3.000000,0.333333,0,0
+24,02:17:49.008,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+25,02:17:49.957,Curvebot,pistol,0.000000s,1,1,1.000000,1.000000,1.000000,1.000000,0,0
+26,02:17:54.204,Curvebot,pistol,3.294000s,4,1,0.250000,1.000000,4.000000,0.250000,0,0
+27,02:18:02.930,Curvebot,pistol,7.487000s,11,1,0.090909,1.000000,11.000000,0.090909,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+pistol,55,27,27.0,55.0,
+
+Kills:,27
+Deaths:,0
+Fight Time:,23.556
+Time Remaining:,0.0
+Avg TTK:,2.221011
+Damage Done:,27.0
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,27
+Miss Count:,28
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,2
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,270.0
+Scenario:,VT Curveshot Intermediate
+Hash:,c151e2cf4c5bf0d3995b63e2c4b089ef
+Game Version:,3.9.10.2026-09-28-11-58-12-6935f347dcca
+Challenge Start:,02:17:03.571
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,1000.0
+Sens Scale:,cm/360
+Sens Increment:,0.078503
+Horiz Sens:,52.0
+Vert Sens:,52.0
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,0_snowi_sharpdotx_Inverted.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1066x800
+Avg FPS:,631.127319
+Resolution Scale:,100.0

@@ -1,0 +1,73 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,02:59:23.188,Pigeon4,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+2,02:59:24.426,Pigeon2,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+3,02:59:26.386,Pigeon3,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+4,02:59:29.470,Pigeon4,pistol,1.895000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+5,02:59:32.079,Pigeon5,pistol,1.636000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+6,02:59:33.874,Pigeon5,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+7,02:59:35.879,Pigeon,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+8,02:59:37.154,Pigeon2,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+9,02:59:38.142,Pigeon5,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+10,02:59:39.657,Pigeon3,pistol,0.373000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+11,02:59:41.614,Pigeon3,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+12,02:59:43.194,Pigeon4,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+13,02:59:47.006,Pigeon4,pistol,2.180000s,3,1,0.333333,100.000000,600.000000,0.166667,0,0
+14,02:59:50.594,Pigeon5,pistol,2.168000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+15,02:59:51.719,Pigeon,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+16,02:59:54.368,Pigeon,pistol,1.016000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+17,02:59:59.825,Pigeon2,pistol,4.158000s,4,1,0.250000,100.000000,800.000000,0.125000,0,0
+18,03:00:04.445,Pigeon3,pistol,3.173000s,3,1,0.333333,100.000000,600.000000,0.166667,0,0
+19,03:00:06.845,Pigeon5,pistol,1.530000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+20,03:00:11.279,Pigeon,pistol,2.719000s,3,1,0.333333,100.000000,600.000000,0.166667,0,0
+21,03:00:12.956,Pigeon2,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+22,03:00:13.774,Pigeon4,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+23,03:00:17.664,Pigeon3,pistol,3.686000s,3,1,0.333333,100.000000,600.000000,0.166667,0,0
+24,03:00:19.799,Pigeon,pistol,0.957000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+25,03:00:20.968,Pigeon2,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+pistol,43,25,2500.0,8600.0,
+
+Kills:,25
+Deaths:,0
+Fight Time:,25.490999
+Time Remaining:,0.0
+Avg TTK:,2.399384
+Damage Done:,2500.0
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,25
+Miss Count:,18
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,2
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,250.0
+Scenario:,Popcorn MV Medium
+Hash:,fdff1668875f64125310b82de2f83114
+Game Version:,3.9.13.2026-11-02-12-13-02-d55a490aabf9
+Challenge Start:,02:59:21.814
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,445.0
+Sens Scale:,cm/360
+Sens Increment:,0.078503
+Horiz Sens:,52.0
+Vert Sens:,52.0
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,0_snowi_sharpdotx_Inverted.png
+Crosshair Scale:,1.2
+Crosshair Color:,010101FF
+Resolution:,1920x1080
+Avg FPS:,446.314484
+Resolution Scale:,75.0

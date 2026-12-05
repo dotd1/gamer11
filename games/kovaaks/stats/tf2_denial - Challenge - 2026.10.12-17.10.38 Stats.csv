@@ -1,0 +1,59 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,17:09:42.788,june pinguefied,Track Master 100,3.401000s,69,50,0.724638,99.900002,138.000000,0.723913,0,0
+2,17:09:46.969,june pinguefied,Track Master 100,4.131000s,73,50,0.684932,99.900002,146.000000,0.684247,0,0
+3,17:09:52.496,june pinguefied,Track Master 100,5.477000s,89,50,0.561798,99.800003,178.000000,0.560674,0,0
+4,17:09:59.259,june pinguefied,Track Master 100,6.714000s,119,50,0.420168,99.900002,238.000000,0.419748,0,0
+5,17:10:06.383,june pinguefied,Track Master 100,7.074000s,103,50,0.485437,100.000000,206.000000,0.485437,0,0
+6,17:10:11.857,june pinguefied,Track Master 100,5.424000s,79,50,0.632911,99.800003,158.000000,0.631646,0,0
+7,17:10:15.906,june pinguefied,Track Master 100,3.998000s,70,50,0.714286,99.800003,140.000000,0.712857,0,0
+8,17:10:22.899,june pinguefied,Track Master 100,6.943000s,122,50,0.409836,99.900002,244.000000,0.409426,0,0
+9,17:10:27.684,june pinguefied,Track Master 100,4.737000s,78,50,0.641026,99.800003,156.000000,0.639744,0,0
+10,17:10:33.149,june pinguefied,Track Master 100,5.415000s,98,50,0.510204,99.900002,196.000000,0.509694,0,0
+11,17:10:37.434,june pinguefied,Track Master 100,4.234000s,77,50,0.649351,100.000000,154.000000,0.649351,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+Track Master 100,986,550,1098.699951,1972.0,
+
+Kills:,11
+Deaths:,0
+Fight Time:,57.548
+Time Remaining:,0.0
+Avg TTK:,5.453299
+Damage Done:,1098.699951
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,550
+Miss Count:,436
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,1
+Reloads:,0
+Distance Traveled:,59574.847656
+MBS Points:,0.0
+Score:,199.869995
+Scenario:,tf2_denial
+Hash:,ecbf69b40378b9ea9fbdefbfff25cdea
+Game Version:,3.9.10.2026-09-28-11-58-12-6935f347dcca
+Challenge Start:,17:09:38.464
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,1000.0
+Sens Scale:,cm/360
+Sens Increment:,0.078503
+Horiz Sens:,52.0
+Vert Sens:,52.0
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,0_snowi_sharpdotx_Inverted.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1066x800
+Avg FPS:,645.781006
+Resolution Scale:,100.0

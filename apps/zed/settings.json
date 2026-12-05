@@ -1,0 +1,102 @@
+// Zed settings - migrated. Only non-default values kept; Zed fills the rest.
+{
+  "project_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "theme": "Gruvbox Dark Soft",
+  "cli_default_open_behavior": "existing_window",
+
+  // Fonts / UI
+  "buffer_font_family": ".ZedMono",
+  "buffer_line_height": "comfortable",
+  "ui_font_family": ".ZedSans",
+  "ui_font_features": { "calt": false },
+  "collaboration_panel": { "button": false },
+
+  // Editing
+  "autosave": { "after_delay": { "milliseconds": 800 } },
+  "formatter": "prettier",
+  "confirm_quit": false,
+
+  // Terminal (last duplicate wins in old file: PowerShell)
+  "terminal": {
+    "shell": {
+      "program": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    }
+  },
+
+  // AI
+  // NOTE: disable_ai true turns off agent AND edit predictions below.
+  // Set false (or delete) to use ollama.
+  "disable_ai": true,
+  "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "default_model": {
+      "provider": "ollama",
+      "model": "qwen2.5-coder:14b",
+      "enable_thinking": false
+    },
+    "dock": "right"
+  },
+  "edit_predictions": {
+    "provider": "ollama",
+    "ollama": {
+      "api_url": "http://localhost:11434",
+      "model": "qwen2.5-coder:14b",
+      "max_output_tokens": 16384
+    }
+  },
+  "language_models": {
+    "ollama": {
+      "api_url": "http://localhost:11434",
+      "available_models": [
+        {
+          "name": "qwen3:14b",
+          "display_name": "Qwen3 14B (local)",
+          "max_tokens": 16384,
+          "supports_tools": true,
+          "supports_thinking": true
+        },
+        {
+          "name": "qwen2.5-coder:14b",
+          "display_name": "Qwen2.5 Coder 14B (chat only)",
+          "max_tokens": 16384,
+          "supports_tools": false
+        }
+      ]
+    }
+  },
+  "agent_servers": {
+    "grok-build": { "type": "registry" },
+    "antigravity-acp": { "type": "registry" },
+    "github-copilot-cli": { "type": "registry" },
+    "gemini": { "type": "registry" },
+    "claude-acp": { "type": "registry" }
+  },
+
+  // Debugger
+  "debugger": {
+    "log_dap_communications": true,
+    "format_dap_log_messages": true
+  },
+
+  // Telemetry
+  "telemetry": { "diagnostics": true, "metrics": true },
+
+  // Languages (duplicate "HTML" merged)
+  "languages": {
+    "HTML": {
+      "format_on_save": "on",
+      "prettier": { "allowed": true }
+    },
+    "CSS": {
+      "format_on_save": "modifications",
+      "prettier": { "allowed": true }
+    }
+  }
+}

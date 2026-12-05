@@ -1,0 +1,82 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,00:05:03.475,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+2,00:05:04.567,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+3,00:05:05.232,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+4,00:05:05.931,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+5,00:05:06.985,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+6,00:05:08.567,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+7,00:05:09.073,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+8,00:05:12.137,window_flick,Blade Storm,1.611000s,3,1,0.333333,150.000000,450.000000,0.333333,0,0
+9,00:05:14.183,window_flick,Blade Storm,1.534000s,2,1,0.500000,150.000000,300.000000,0.500000,0,0
+10,00:05:15.300,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+11,00:05:18.367,window_flick,Blade Storm,1.886000s,4,1,0.250000,150.000000,600.000000,0.250000,0,0
+12,00:05:20.018,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+13,00:05:21.122,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+14,00:05:22.470,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+15,00:05:23.918,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+16,00:05:27.516,window_flick,Blade Storm,2.556000s,3,1,0.333333,150.000000,450.000000,0.333333,0,0
+17,00:05:29.074,window_flick,Blade Storm,0.943000s,2,1,0.500000,150.000000,300.000000,0.500000,0,0
+18,00:05:31.078,window_flick,Blade Storm,0.672000s,2,1,0.500000,150.000000,300.000000,0.500000,0,0
+19,00:05:31.813,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+20,00:05:33.697,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+21,00:05:36.950,window_flick,Blade Storm,2.227000s,3,1,0.333333,150.000000,450.000000,0.333333,0,0
+22,00:05:39.512,window_flick,Blade Storm,1.683000s,2,1,0.500000,150.000000,300.000000,0.500000,0,0
+23,00:05:43.481,window_flick,Blade Storm,3.063000s,3,1,0.333333,150.000000,450.000000,0.333333,0,0
+24,00:05:44.604,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+25,00:05:46.673,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+26,00:05:48.432,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+27,00:05:49.822,window_flick,Blade Storm,0.880000s,2,1,0.500000,150.000000,300.000000,0.500000,0,0
+28,00:05:50.505,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+29,00:05:51.278,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+30,00:05:52.500,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+31,00:05:57.562,window_flick,Blade Storm,4.510000s,5,1,0.200000,150.000000,750.000000,0.200000,0,0
+32,00:05:58.946,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+33,00:05:59.585,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+34,00:06:00.467,window_flick,Blade Storm,0.000000s,1,1,1.000000,150.000000,150.000000,1.000000,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+Blade Storm,55,34,5100.0,8250.0,
+
+Kills:,34
+Deaths:,0
+Fight Time:,21.565001
+Time Remaining:,0.0
+Avg TTK:,1.763746
+Damage Done:,5100.0
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,34
+Miss Count:,21
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,34.0
+Scenario:,Window Flick -BladeStorm-
+Hash:,6d24f5ca75aba915d0f41d09e15b2c8e
+Game Version:,3.9.5.2026-07-06-16-10-18-f12d73508953
+Challenge Start:,00:05:02.351
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Horizontal (4:3)
+Hide Gun:,false
+Crosshair:,lmbDot.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,465.519836
+Resolution Scale:,100.0

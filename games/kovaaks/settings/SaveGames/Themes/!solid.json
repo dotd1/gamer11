@@ -1,0 +1,123 @@
+{
+	"themeName": "!solid",
+	"wallMaterial": "PURE COLOR",
+	"wallRoughness": 1,
+	"wallMetallic": 1,
+	"wallFullBright": 0.45103093981742859,
+	"wallTint":
+	{
+		"x": 0.0065120905637741089,
+		"y": 0.0074990317225456238,
+		"z": 0.0097212167456746101
+	},
+	"wallTextureScale": 1,
+	"wallTextureSaturation": 1,
+	"floorMaterial": "PURE COLOR",
+	"floorRoughness": 1,
+	"floorMetallic": 1,
+	"floorFullBright": 1,
+	"floorTint":
+	{
+		"x": 0.038204371929168701,
+		"y": 0.038204371929168701,
+		"z": 0.038204371929168701
+	},
+	"floorTextureScale": 1,
+	"floorTextureSaturation": 1,
+	"ceilingMaterial": "PURE COLOR",
+	"ceilingRoughness": 1,
+	"ceilingMetallic": 1,
+	"ceilingFullBright": 1,
+	"ceilingTint":
+	{
+		"x": 0.038204371929168701,
+		"y": 0.038204371929168701,
+		"z": 0.038204371929168701
+	},
+	"ceilingTextureScale": 1,
+	"ceilingTextureSaturation": 1,
+	"rampMaterial": "PURE COLOR",
+	"rampRoughness": 1,
+	"rampMetallic": 1,
+	"rampFullBright": 1,
+	"rampTint":
+	{
+		"x": 0.038204371929168701,
+		"y": 0.038204371929168701,
+		"z": 0.038204371929168701
+	},
+	"rampTextureScale": 1,
+	"rampTextureSaturation": 1,
+	"overrideEnemyHeadColor": false,
+	"overrideEnemyBodyColor": true,
+	"setEnemyBodyColorAsAttackColor": false,
+	"enemyColorRoughness": 0.6600000262260437,
+	"enemyColorMetallic": 0,
+	"enemyColorFullBright": 1,
+	"enemyHeadColor":
+	{
+		"x": 0.57758045196533203,
+		"y": 0.57758045196533203,
+		"z": 0.57758045196533203
+	},
+	"enemyHeadColorOnHit":
+	{
+		"x": 1,
+		"y": 1,
+		"z": 1
+	},
+	"enemyHeadColorOnLookAt":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"enemyBodyColor":
+	{
+		"x": 0.25015828013420105,
+		"y": 0.79910272359848022,
+		"z": 0.022173885256052017
+	},
+	"enemyBodyColorOnHit":
+	{
+		"x": 1,
+		"y": 1,
+		"z": 1
+	},
+	"enemyBodyColorOnLookAt":
+	{
+		"x": 0,
+		"y": 0,
+		"z": 0
+	},
+	"changeEnemyColorOnHit": false,
+	"changeEnemyColorOnLookAt": false,
+	"teamGlowUpHead": 0,
+	"teamGlowUpBody": 0,
+	"enemyGlowUpHead": 0,
+	"enemyGlowUpBody": 1,
+	"enemyGlowUpHeadOnHit": 0,
+	"enemyGlowUpBodyOnHit": 0,
+	"enemyGlowUpHeadOnLookAt": 0,
+	"enemyGlowUpBodyOnLookAt": 0,
+	"enemyOutlineWidth": 0,
+	"enemyOutlineSizeThreshold": 1,
+	"enemyOutlineGlow": 1,
+	"enemyOutlineColor":
+	{
+		"x": 1,
+		"y": 0.18782077729701996,
+		"z": 0
+	},
+	"skyPresetId": 0,
+	"cloudCoverId": 5,
+	"solidSkyColor": true,
+	"sunVisible": false,
+	"skyColor":
+	{
+		"b": 77,
+		"g": 77,
+		"r": 77,
+		"a": 255
+	}
+}

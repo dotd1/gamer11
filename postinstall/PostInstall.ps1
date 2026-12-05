@@ -63,6 +63,23 @@ New-G11Shortcut -Path "$Programs\gamer11 post-install.lnk" -Target "$env:SystemR
 if (-not (Wait-G11Online)) { throw 'no internet: the download steps below will fail. Run "gamer11 post-install" from Start once online.' }
 }
 
+Step 'pi.powerplan' {
+$name = 'Kirby PowerPlan v1.4'
+$guidRe = '[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}'
+# Already imported (re-run)? Reuse it instead of adding a second copy.
+$guid = powercfg /list | ForEach-Object { if ($_ -match "($guidRe)\s+\($([regex]::Escape($name))\)") { $Matches[1] } } | Select-Object -First 1
+if (-not $guid) {
+    $pow = "$env:TEMP\Kirby-PowerPlan-v1.4.pow"
+    Get-G11File -Url "$Base/power/Kirby-PowerPlan-v1.4.pow" -OutFile $pow -Sha256 '6C467DB4F4A6007AB01C54CDB24665E995CAB2AB939C7581C68AFC7BC0728036'
+    $out = powercfg /import $pow 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0 -or $out -notmatch $guidRe) { throw "powercfg /import failed: $out" }
+    $guid = $Matches[0]
+}
+powercfg /setactive $guid
+if ($LASTEXITCODE -ne 0) { throw "powercfg /setactive $guid failed" }
+"active power plan: $name ($guid)"
+}
+
 Step 'pi.vain' {
 Get-G11File -Url "$Base/vain/VainGovernor.reg" -OutFile "$env:TEMP\VainGovernor.reg"
 reg.exe import "$env:TEMP\VainGovernor.reg" 2>&1
@@ -101,7 +118,7 @@ if (-not $wg) { throw 'winget is not available' }
 $rt = "${env:ProgramFiles(x86)}\RivaTuner Statistics Server"
 if (-not (Test-Path -LiteralPath "$rt\RTSS.exe")) { throw 'RTSS.exe not found after winget install' }
 Get-Process RTSS -ErrorAction SilentlyContinue | Stop-Process -Force   # RTSS rewrites its profiles on exit
-foreach ($f in 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTrainer-Win64-Shipping.exe.cfg', 'FPSAimTrainer.exe.cfg') {
+foreach ($f in 'Config', 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTrainer-Win64-Shipping.exe.cfg', 'FPSAimTrainer.exe.cfg') {
     Get-G11File -Url "$Base/rtss/Profiles/$f" -OutFile "$rt\Profiles\$f"
 }
 $action = New-ScheduledTaskAction -Execute "$rt\RTSS.exe" -Argument '/s'

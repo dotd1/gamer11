@@ -1,0 +1,98 @@
+{
+	"windowPositionSettings": [
+		{
+			"windowName": "SessionStats",
+			"position":
+			{
+				"x": 1761.499755859375,
+				"y": 0
+			}
+		},
+		{
+			"windowName": "Clock",
+			"position":
+			{
+				"x": 1852.999755859375,
+				"y": 109.24997711181641
+			}
+		},
+		{
+			"windowName": "FPS",
+			"position":
+			{
+				"x": 1727.749755859375,
+				"y": 110.24997711181641
+			}
+		},
+		{
+			"windowName": "MovementScorer",
+			"position":
+			{
+				"x": 1324.249755859375,
+				"y": 950.4998779296875
+			}
+		},
+		{
+			"windowName": "ScoreProgressBar",
+			"position":
+			{
+				"x": 796.49993896484375,
+				"y": 757.49993896484375
+			}
+		},
+		{
+			"windowName": "AdaptiveSettings",
+			"position":
+			{
+				"x": 1491.2491455078125,
+				"y": 3.75
+			}
+		},
+		{
+			"windowName": "SensitivityRandomizer",
+			"position":
+			{
+				"x": 308,
+				"y": 32
+			}
+		},
+		{
+			"windowName": "Weapon",
+			"position":
+			{
+				"x": 1414.499755859375,
+				"y": 1023.9998168945312
+			}
+		},
+		{
+			"windowName": "KillStats",
+			"position":
+			{
+				"x": 1647.4996337890625,
+				"y": 0
+			}
+		}
+	],
+	"windowScaleSettings": [
+		{
+			"windowName": "SessionStats",
+			"scale": 0.57653051614761353
+		},
+		{
+			"windowName": "Clock",
+			"scale": 0.70000040531158447
+		},
+		{
+			"windowName": "Weapon",
+			"scale": 0.53750038146972656
+		},
+		{
+			"windowName": "KillStats",
+			"scale": 0.56998884677886963
+		},
+		{
+			"windowName": "FPS",
+			"scale": 0.953125
+		}
+	]
+}

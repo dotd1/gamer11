@@ -1,0 +1,91 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,02:38:45.670,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+2,02:38:46.778,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+3,02:38:47.632,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+4,02:38:48.400,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+5,02:38:49.219,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+6,02:38:52.257,Reflex Strafing Target L,pistol,2.057000s,3,1,0.333333,25.000000,150.000000,0.166667,0,0
+7,02:38:53.196,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+8,02:38:57.160,Reflex Strafing Target R,pistol,3.034000s,4,1,0.250000,25.000000,200.000000,0.125000,0,0
+9,02:38:58.103,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+10,02:38:59.059,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+11,02:39:01.034,Reflex Strafing Target L,pistol,1.107000s,3,1,0.333333,25.000000,150.000000,0.166667,0,0
+12,02:39:02.027,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+13,02:39:03.875,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+14,02:39:05.904,Reflex Strafing Target L,pistol,0.948000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+15,02:39:08.103,Reflex Strafing Target R,pistol,1.198000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+16,02:39:09.901,Reflex Strafing Target L,pistol,0.801000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+17,02:39:10.718,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+18,02:39:11.712,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+19,02:39:12.570,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+20,02:39:13.466,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+21,02:39:14.519,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+22,02:39:15.552,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+23,02:39:16.424,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+24,02:39:17.348,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+25,02:39:18.262,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+26,02:39:19.043,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+27,02:39:19.929,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+28,02:39:20.909,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+29,02:39:21.862,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+30,02:39:22.795,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+31,02:39:24.557,Reflex Strafing Target L,pistol,0.868000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+32,02:39:26.663,Reflex Strafing Target R,pistol,1.102000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+33,02:39:27.530,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+34,02:39:29.520,Reflex Strafing Target L,pistol,1.144000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+35,02:39:30.445,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+36,02:39:32.486,Reflex Strafing Target L,pistol,1.061000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+37,02:39:35.541,Reflex Strafing Target R,pistol,2.052000s,3,1,0.333333,25.000000,150.000000,0.166667,0,0
+38,02:39:36.499,Reflex Strafing Target R,pistol,0.001000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+39,02:39:37.312,Reflex Strafing Target R,pistol,0.001000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+40,02:39:40.223,Reflex Strafing Target L,pistol,1.777000s,3,1,0.333333,25.000000,150.000000,0.166667,0,0
+41,02:39:42.306,Reflex Strafing Target L,pistol,1.023000s,2,1,0.500000,25.000000,100.000000,0.250000,0,0
+42,02:39:43.271,Reflex Strafing Target L,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+43,02:39:44.256,Reflex Strafing Target R,pistol,0.000000s,1,1,1.000000,25.000000,50.000000,0.500000,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+pistol,62,43,1075.0,3100.0,
+
+Kills:,43
+Deaths:,0
+Fight Time:,18.174
+Time Remaining:,0.0
+Avg TTK:,1.391944
+Damage Done:,1075.0
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,43
+Miss Count:,19
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,43.0
+Scenario:,Valorant Reflex Flick Strafing
+Hash:,3dc9976006bebf70c2aee2f86cb93c5e
+Game Version:,3.9.5.2026-07-06-16-10-18-f12d73508953
+Challenge Start:,02:38:44.620
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Horizontal (4:3)
+Hide Gun:,false
+Crosshair:,lmbDot.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,847.434753
+Resolution Scale:,100.0

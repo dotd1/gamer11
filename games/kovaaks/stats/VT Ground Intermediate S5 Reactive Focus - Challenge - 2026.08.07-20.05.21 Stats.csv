@@ -1,0 +1,51 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,20:04:40.984,Ground 1 Bot,Track Master 100,18.920000s,1893,873,0.461173,0.872992,1.893032,0.461161,0,0
+2,20:05:01.384,Ground 2 Bot,Track Master 100,20.390001s,1971,790,0.400812,0.789993,1.971036,0.400801,0,0
+3,20:05:21.786,Ground 3 Bot,Track Master 100,20.393002s,1924,738,0.383576,0.737994,1.924034,0.383566,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+Track Master 100,5809,2401,2.401008,5.808762,
+
+Kills:,3
+Deaths:,0
+Fight Time:,59.702999
+Time Remaining:,0.0
+Avg TTK:,19.995234
+Damage Done:,2.401008
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,2401
+Miss Count:,3408
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,2401.0
+Scenario:,VT Ground Intermediate S5 Reactive Focus
+Hash:,bab08784b544ba7ffe705230eca26499
+Game Version:,3.9.6.2026-07-31-12-50-24-a7b77b8ec22f
+Challenge Start:,20:04:21.996
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,546.81366
+Resolution Scale:,100.0

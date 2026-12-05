@@ -1,0 +1,1413 @@
+{
+  "version": 1,
+  "activeProfileId": "16797859",
+  "startupProfileId": "16797859",
+  "profiles": [
+    {
+      "id": "16797859",
+      "name": "Profile1",
+      "vendor": 2,
+      "global": {
+        "graphics": {},
+        "multimedia": {},
+        "tuning": {
+          "gpuMaxFreqMHz": 0,
+          "memMaxFreqMHz": 0,
+          "powerLimitPct": 100,
+          "fanFixedPct": 73,
+          "nvXbarClockOffsetMHz": 0,
+          "nvSysClockOffsetMHz": 0,
+          "nvVoltageBoostPct": 0,
+          "nvThermalLimitC": 83,
+          "nvDynamicPstates": false,
+          "nvThermalSlowdown": true,
+          "nvFanAuto": true,
+          "nvHueAngle": 0,
+          "nvDigitalVibrance": 60,
+          "nvVfLockUV": 0,
+          "nvPowerLimitW": 170,
+          "nvFanCurveEnabled": true,
+          "nvFanTargetId": -1,
+          "nvFanUpdateMs": 2000,
+          "nvFanSmoothing": true,
+          "nvFanRamp": 0.7,
+          "nvVfCurve": [
+            {
+              "index": 0,
+              "voltageMv": 450,
+              "offsetMHz": 0
+            },
+            {
+              "index": 1,
+              "voltageMv": 456,
+              "offsetMHz": 0
+            },
+            {
+              "index": 2,
+              "voltageMv": 463,
+              "offsetMHz": 0
+            },
+            {
+              "index": 3,
+              "voltageMv": 469,
+              "offsetMHz": 0
+            },
+            {
+              "index": 4,
+              "voltageMv": 475,
+              "offsetMHz": 0
+            },
+            {
+              "index": 5,
+              "voltageMv": 481,
+              "offsetMHz": 0
+            },
+            {
+              "index": 6,
+              "voltageMv": 488,
+              "offsetMHz": 0
+            },
+            {
+              "index": 7,
+              "voltageMv": 494,
+              "offsetMHz": 0
+            },
+            {
+              "index": 8,
+              "voltageMv": 500,
+              "offsetMHz": 0
+            },
+            {
+              "index": 9,
+              "voltageMv": 506,
+              "offsetMHz": 0
+            },
+            {
+              "index": 10,
+              "voltageMv": 513,
+              "offsetMHz": 0
+            },
+            {
+              "index": 11,
+              "voltageMv": 519,
+              "offsetMHz": 0
+            },
+            {
+              "index": 12,
+              "voltageMv": 525,
+              "offsetMHz": 0
+            },
+            {
+              "index": 13,
+              "voltageMv": 531,
+              "offsetMHz": 0
+            },
+            {
+              "index": 14,
+              "voltageMv": 538,
+              "offsetMHz": 0
+            },
+            {
+              "index": 15,
+              "voltageMv": 544,
+              "offsetMHz": 0
+            },
+            {
+              "index": 16,
+              "voltageMv": 550,
+              "offsetMHz": 0
+            },
+            {
+              "index": 17,
+              "voltageMv": 556,
+              "offsetMHz": 0
+            },
+            {
+              "index": 18,
+              "voltageMv": 563,
+              "offsetMHz": 0
+            },
+            {
+              "index": 19,
+              "voltageMv": 569,
+              "offsetMHz": 0
+            },
+            {
+              "index": 20,
+              "voltageMv": 575,
+              "offsetMHz": 0
+            },
+            {
+              "index": 21,
+              "voltageMv": 581,
+              "offsetMHz": 0
+            },
+            {
+              "index": 22,
+              "voltageMv": 588,
+              "offsetMHz": 0
+            },
+            {
+              "index": 23,
+              "voltageMv": 594,
+              "offsetMHz": 0
+            },
+            {
+              "index": 24,
+              "voltageMv": 600,
+              "offsetMHz": 0
+            },
+            {
+              "index": 25,
+              "voltageMv": 606,
+              "offsetMHz": 0
+            },
+            {
+              "index": 26,
+              "voltageMv": 613,
+              "offsetMHz": 0
+            },
+            {
+              "index": 27,
+              "voltageMv": 619,
+              "offsetMHz": 0
+            },
+            {
+              "index": 28,
+              "voltageMv": 625,
+              "offsetMHz": 0
+            },
+            {
+              "index": 29,
+              "voltageMv": 631,
+              "offsetMHz": 0
+            },
+            {
+              "index": 30,
+              "voltageMv": 638,
+              "offsetMHz": 0
+            },
+            {
+              "index": 31,
+              "voltageMv": 644,
+              "offsetMHz": 0
+            },
+            {
+              "index": 32,
+              "voltageMv": 650,
+              "offsetMHz": 0
+            },
+            {
+              "index": 33,
+              "voltageMv": 656,
+              "offsetMHz": 0
+            },
+            {
+              "index": 34,
+              "voltageMv": 663,
+              "offsetMHz": 0
+            },
+            {
+              "index": 35,
+              "voltageMv": 669,
+              "offsetMHz": 0
+            },
+            {
+              "index": 36,
+              "voltageMv": 675,
+              "offsetMHz": 0
+            },
+            {
+              "index": 37,
+              "voltageMv": 681,
+              "offsetMHz": 0
+            },
+            {
+              "index": 38,
+              "voltageMv": 688,
+              "offsetMHz": 0
+            },
+            {
+              "index": 39,
+              "voltageMv": 694,
+              "offsetMHz": 0
+            },
+            {
+              "index": 40,
+              "voltageMv": 700,
+              "offsetMHz": 0
+            },
+            {
+              "index": 41,
+              "voltageMv": 706,
+              "offsetMHz": 0
+            },
+            {
+              "index": 42,
+              "voltageMv": 713,
+              "offsetMHz": 0
+            },
+            {
+              "index": 43,
+              "voltageMv": 719,
+              "offsetMHz": 0
+            },
+            {
+              "index": 44,
+              "voltageMv": 725,
+              "offsetMHz": 0
+            },
+            {
+              "index": 45,
+              "voltageMv": 731,
+              "offsetMHz": 0
+            },
+            {
+              "index": 46,
+              "voltageMv": 738,
+              "offsetMHz": 0
+            },
+            {
+              "index": 47,
+              "voltageMv": 744,
+              "offsetMHz": 0
+            },
+            {
+              "index": 48,
+              "voltageMv": 750,
+              "offsetMHz": 0
+            },
+            {
+              "index": 49,
+              "voltageMv": 756,
+              "offsetMHz": 0
+            },
+            {
+              "index": 50,
+              "voltageMv": 763,
+              "offsetMHz": 0
+            },
+            {
+              "index": 51,
+              "voltageMv": 769,
+              "offsetMHz": 0
+            },
+            {
+              "index": 52,
+              "voltageMv": 775,
+              "offsetMHz": 0
+            },
+            {
+              "index": 53,
+              "voltageMv": 781,
+              "offsetMHz": 0
+            },
+            {
+              "index": 54,
+              "voltageMv": 788,
+              "offsetMHz": 0
+            },
+            {
+              "index": 55,
+              "voltageMv": 794,
+              "offsetMHz": 0
+            },
+            {
+              "index": 56,
+              "voltageMv": 800,
+              "offsetMHz": 0
+            },
+            {
+              "index": 57,
+              "voltageMv": 806,
+              "offsetMHz": 0
+            },
+            {
+              "index": 58,
+              "voltageMv": 813,
+              "offsetMHz": 0
+            },
+            {
+              "index": 59,
+              "voltageMv": 819,
+              "offsetMHz": 0
+            },
+            {
+              "index": 60,
+              "voltageMv": 825,
+              "offsetMHz": 0
+            },
+            {
+              "index": 61,
+              "voltageMv": 831,
+              "offsetMHz": 0
+            },
+            {
+              "index": 62,
+              "voltageMv": 838,
+              "offsetMHz": 0
+            },
+            {
+              "index": 63,
+              "voltageMv": 844,
+              "offsetMHz": 0
+            },
+            {
+              "index": 64,
+              "voltageMv": 850,
+              "offsetMHz": 0
+            },
+            {
+              "index": 65,
+              "voltageMv": 856,
+              "offsetMHz": 0
+            },
+            {
+              "index": 66,
+              "voltageMv": 863,
+              "offsetMHz": 0
+            },
+            {
+              "index": 67,
+              "voltageMv": 869,
+              "offsetMHz": 0
+            },
+            {
+              "index": 68,
+              "voltageMv": 875,
+              "offsetMHz": 0
+            },
+            {
+              "index": 69,
+              "voltageMv": 881,
+              "offsetMHz": 0
+            },
+            {
+              "index": 70,
+              "voltageMv": 888,
+              "offsetMHz": 0
+            },
+            {
+              "index": 71,
+              "voltageMv": 894,
+              "offsetMHz": 0
+            },
+            {
+              "index": 72,
+              "voltageMv": 900,
+              "offsetMHz": 0
+            },
+            {
+              "index": 73,
+              "voltageMv": 906,
+              "offsetMHz": 0
+            },
+            {
+              "index": 74,
+              "voltageMv": 913,
+              "offsetMHz": 0
+            },
+            {
+              "index": 75,
+              "voltageMv": 919,
+              "offsetMHz": 0
+            },
+            {
+              "index": 76,
+              "voltageMv": 925,
+              "offsetMHz": 0
+            },
+            {
+              "index": 77,
+              "voltageMv": 931,
+              "offsetMHz": 0
+            },
+            {
+              "index": 78,
+              "voltageMv": 938,
+              "offsetMHz": 0
+            },
+            {
+              "index": 79,
+              "voltageMv": 944,
+              "offsetMHz": 0
+            },
+            {
+              "index": 80,
+              "voltageMv": 950,
+              "offsetMHz": 0
+            },
+            {
+              "index": 81,
+              "voltageMv": 956,
+              "offsetMHz": 0
+            },
+            {
+              "index": 82,
+              "voltageMv": 963,
+              "offsetMHz": 0
+            },
+            {
+              "index": 83,
+              "voltageMv": 969,
+              "offsetMHz": 0
+            },
+            {
+              "index": 84,
+              "voltageMv": 975,
+              "offsetMHz": 0
+            },
+            {
+              "index": 85,
+              "voltageMv": 981,
+              "offsetMHz": 0
+            },
+            {
+              "index": 86,
+              "voltageMv": 988,
+              "offsetMHz": 0
+            },
+            {
+              "index": 87,
+              "voltageMv": 994,
+              "offsetMHz": 0
+            },
+            {
+              "index": 88,
+              "voltageMv": 1000,
+              "offsetMHz": 0
+            },
+            {
+              "index": 89,
+              "voltageMv": 1006,
+              "offsetMHz": 0
+            },
+            {
+              "index": 90,
+              "voltageMv": 1013,
+              "offsetMHz": 0
+            },
+            {
+              "index": 91,
+              "voltageMv": 1019,
+              "offsetMHz": 0
+            },
+            {
+              "index": 92,
+              "voltageMv": 1025,
+              "offsetMHz": 0
+            },
+            {
+              "index": 93,
+              "voltageMv": 1031,
+              "offsetMHz": 0
+            },
+            {
+              "index": 94,
+              "voltageMv": 1038,
+              "offsetMHz": 0
+            },
+            {
+              "index": 95,
+              "voltageMv": 1044,
+              "offsetMHz": 0
+            },
+            {
+              "index": 96,
+              "voltageMv": 1050,
+              "offsetMHz": 0
+            },
+            {
+              "index": 97,
+              "voltageMv": 1056,
+              "offsetMHz": 0
+            },
+            {
+              "index": 98,
+              "voltageMv": 1063,
+              "offsetMHz": 0
+            },
+            {
+              "index": 99,
+              "voltageMv": 1069,
+              "offsetMHz": 0
+            },
+            {
+              "index": 100,
+              "voltageMv": 1075,
+              "offsetMHz": 0
+            },
+            {
+              "index": 101,
+              "voltageMv": 1081,
+              "offsetMHz": 0
+            },
+            {
+              "index": 102,
+              "voltageMv": 1088,
+              "offsetMHz": 0
+            },
+            {
+              "index": 103,
+              "voltageMv": 1094,
+              "offsetMHz": 0
+            },
+            {
+              "index": 104,
+              "voltageMv": 1100,
+              "offsetMHz": 0
+            },
+            {
+              "index": 105,
+              "voltageMv": 1106,
+              "offsetMHz": 0
+            },
+            {
+              "index": 106,
+              "voltageMv": 1113,
+              "offsetMHz": 0
+            },
+            {
+              "index": 107,
+              "voltageMv": 1119,
+              "offsetMHz": 0
+            },
+            {
+              "index": 108,
+              "voltageMv": 1125,
+              "offsetMHz": 0
+            },
+            {
+              "index": 109,
+              "voltageMv": 1131,
+              "offsetMHz": 0
+            },
+            {
+              "index": 110,
+              "voltageMv": 1138,
+              "offsetMHz": 0
+            },
+            {
+              "index": 111,
+              "voltageMv": 1144,
+              "offsetMHz": 0
+            },
+            {
+              "index": 112,
+              "voltageMv": 1150,
+              "offsetMHz": 0
+            },
+            {
+              "index": 113,
+              "voltageMv": 1156,
+              "offsetMHz": 0
+            },
+            {
+              "index": 114,
+              "voltageMv": 1163,
+              "offsetMHz": 0
+            },
+            {
+              "index": 115,
+              "voltageMv": 1169,
+              "offsetMHz": 0
+            },
+            {
+              "index": 116,
+              "voltageMv": 1175,
+              "offsetMHz": 0
+            },
+            {
+              "index": 117,
+              "voltageMv": 1181,
+              "offsetMHz": 0
+            },
+            {
+              "index": 118,
+              "voltageMv": 1188,
+              "offsetMHz": 0
+            },
+            {
+              "index": 119,
+              "voltageMv": 1194,
+              "offsetMHz": 0
+            },
+            {
+              "index": 120,
+              "voltageMv": 1200,
+              "offsetMHz": 0
+            },
+            {
+              "index": 121,
+              "voltageMv": 1206,
+              "offsetMHz": 0
+            },
+            {
+              "index": 122,
+              "voltageMv": 1213,
+              "offsetMHz": 0
+            },
+            {
+              "index": 123,
+              "voltageMv": 1219,
+              "offsetMHz": 0
+            },
+            {
+              "index": 124,
+              "voltageMv": 1225,
+              "offsetMHz": 0
+            },
+            {
+              "index": 125,
+              "voltageMv": 1231,
+              "offsetMHz": 0
+            },
+            {
+              "index": 126,
+              "voltageMv": 1238,
+              "offsetMHz": 0
+            }
+          ],
+          "nvFanSettings": [
+            {
+              "coolerId": 1,
+              "mode": 0,
+              "dutyPct": 0
+            },
+            {
+              "coolerId": 2,
+              "mode": 0,
+              "dutyPct": 0
+            }
+          ],
+          "fanCurve": [
+            {
+              "tempC": 20,
+              "speedPct": 30
+            },
+            {
+              "tempC": 40,
+              "speedPct": 45
+            },
+            {
+              "tempC": 55,
+              "speedPct": 60
+            },
+            {
+              "tempC": 70,
+              "speedPct": 80
+            },
+            {
+              "tempC": 85,
+              "speedPct": 100
+            }
+          ]
+        }
+      },
+      "games": []
+    },
+    {
+      "id": "38109",
+      "name": "game",
+      "vendor": 2,
+      "global": {
+        "graphics": {},
+        "multimedia": {},
+        "tuning": {
+          "gpuMaxFreqMHz": -50,
+          "memMaxFreqMHz": 0,
+          "powerLimitPct": 100,
+          "fanFixedPct": 30,
+          "nvXbarClockOffsetMHz": 0,
+          "nvSysClockOffsetMHz": 0,
+          "nvVoltageBoostPct": 0,
+          "nvThermalLimitC": 83,
+          "nvDynamicPstates": false,
+          "nvThermalSlowdown": false,
+          "nvFanAuto": true,
+          "nvHueAngle": 0,
+          "nvDigitalVibrance": 60,
+          "nvVfLockUV": 0,
+          "nvPowerLimitW": 170,
+          "nvFanCurveEnabled": true,
+          "nvFanTargetId": -1,
+          "nvFanUpdateMs": 2000,
+          "nvFanSmoothing": true,
+          "nvFanRamp": 0.7,
+          "nvVfCurve": [
+            {
+              "index": 0,
+              "voltageMv": 450,
+              "offsetMHz": -50
+            },
+            {
+              "index": 1,
+              "voltageMv": 456,
+              "offsetMHz": -50
+            },
+            {
+              "index": 2,
+              "voltageMv": 463,
+              "offsetMHz": -50
+            },
+            {
+              "index": 3,
+              "voltageMv": 469,
+              "offsetMHz": -50
+            },
+            {
+              "index": 4,
+              "voltageMv": 475,
+              "offsetMHz": -50
+            },
+            {
+              "index": 5,
+              "voltageMv": 481,
+              "offsetMHz": -50
+            },
+            {
+              "index": 6,
+              "voltageMv": 488,
+              "offsetMHz": -50
+            },
+            {
+              "index": 7,
+              "voltageMv": 494,
+              "offsetMHz": -50
+            },
+            {
+              "index": 8,
+              "voltageMv": 500,
+              "offsetMHz": -50
+            },
+            {
+              "index": 9,
+              "voltageMv": 506,
+              "offsetMHz": -50
+            },
+            {
+              "index": 10,
+              "voltageMv": 513,
+              "offsetMHz": -50
+            },
+            {
+              "index": 11,
+              "voltageMv": 519,
+              "offsetMHz": -50
+            },
+            {
+              "index": 12,
+              "voltageMv": 525,
+              "offsetMHz": -50
+            },
+            {
+              "index": 13,
+              "voltageMv": 531,
+              "offsetMHz": -50
+            },
+            {
+              "index": 14,
+              "voltageMv": 538,
+              "offsetMHz": -50
+            },
+            {
+              "index": 15,
+              "voltageMv": 544,
+              "offsetMHz": -50
+            },
+            {
+              "index": 16,
+              "voltageMv": 550,
+              "offsetMHz": -50
+            },
+            {
+              "index": 17,
+              "voltageMv": 556,
+              "offsetMHz": -50
+            },
+            {
+              "index": 18,
+              "voltageMv": 563,
+              "offsetMHz": -50
+            },
+            {
+              "index": 19,
+              "voltageMv": 569,
+              "offsetMHz": -50
+            },
+            {
+              "index": 20,
+              "voltageMv": 575,
+              "offsetMHz": -50
+            },
+            {
+              "index": 21,
+              "voltageMv": 581,
+              "offsetMHz": -50
+            },
+            {
+              "index": 22,
+              "voltageMv": 588,
+              "offsetMHz": -50
+            },
+            {
+              "index": 23,
+              "voltageMv": 594,
+              "offsetMHz": -50
+            },
+            {
+              "index": 24,
+              "voltageMv": 600,
+              "offsetMHz": -50
+            },
+            {
+              "index": 25,
+              "voltageMv": 606,
+              "offsetMHz": -50
+            },
+            {
+              "index": 26,
+              "voltageMv": 613,
+              "offsetMHz": -50
+            },
+            {
+              "index": 27,
+              "voltageMv": 619,
+              "offsetMHz": -50
+            },
+            {
+              "index": 28,
+              "voltageMv": 625,
+              "offsetMHz": -50
+            },
+            {
+              "index": 29,
+              "voltageMv": 631,
+              "offsetMHz": -50
+            },
+            {
+              "index": 30,
+              "voltageMv": 638,
+              "offsetMHz": -50
+            },
+            {
+              "index": 31,
+              "voltageMv": 644,
+              "offsetMHz": -50
+            },
+            {
+              "index": 32,
+              "voltageMv": 650,
+              "offsetMHz": -50
+            },
+            {
+              "index": 33,
+              "voltageMv": 656,
+              "offsetMHz": -50
+            },
+            {
+              "index": 34,
+              "voltageMv": 663,
+              "offsetMHz": -50
+            },
+            {
+              "index": 35,
+              "voltageMv": 669,
+              "offsetMHz": -50
+            },
+            {
+              "index": 36,
+              "voltageMv": 675,
+              "offsetMHz": -50
+            },
+            {
+              "index": 37,
+              "voltageMv": 681,
+              "offsetMHz": -50
+            },
+            {
+              "index": 38,
+              "voltageMv": 688,
+              "offsetMHz": -50
+            },
+            {
+              "index": 39,
+              "voltageMv": 694,
+              "offsetMHz": -50
+            },
+            {
+              "index": 40,
+              "voltageMv": 700,
+              "offsetMHz": -50
+            },
+            {
+              "index": 41,
+              "voltageMv": 706,
+              "offsetMHz": -50
+            },
+            {
+              "index": 42,
+              "voltageMv": 713,
+              "offsetMHz": -50
+            },
+            {
+              "index": 43,
+              "voltageMv": 719,
+              "offsetMHz": -50
+            },
+            {
+              "index": 44,
+              "voltageMv": 725,
+              "offsetMHz": -50
+            },
+            {
+              "index": 45,
+              "voltageMv": 731,
+              "offsetMHz": -50
+            },
+            {
+              "index": 46,
+              "voltageMv": 738,
+              "offsetMHz": -50
+            },
+            {
+              "index": 47,
+              "voltageMv": 744,
+              "offsetMHz": -50
+            },
+            {
+              "index": 48,
+              "voltageMv": 750,
+              "offsetMHz": -50
+            },
+            {
+              "index": 49,
+              "voltageMv": 756,
+              "offsetMHz": -50
+            },
+            {
+              "index": 50,
+              "voltageMv": 763,
+              "offsetMHz": -50
+            },
+            {
+              "index": 51,
+              "voltageMv": 769,
+              "offsetMHz": -50
+            },
+            {
+              "index": 52,
+              "voltageMv": 775,
+              "offsetMHz": -50
+            },
+            {
+              "index": 53,
+              "voltageMv": 781,
+              "offsetMHz": -50
+            },
+            {
+              "index": 54,
+              "voltageMv": 788,
+              "offsetMHz": -50
+            },
+            {
+              "index": 55,
+              "voltageMv": 794,
+              "offsetMHz": -50
+            },
+            {
+              "index": 56,
+              "voltageMv": 800,
+              "offsetMHz": -50
+            },
+            {
+              "index": 57,
+              "voltageMv": 806,
+              "offsetMHz": -50
+            },
+            {
+              "index": 58,
+              "voltageMv": 813,
+              "offsetMHz": -50
+            },
+            {
+              "index": 59,
+              "voltageMv": 819,
+              "offsetMHz": -50
+            },
+            {
+              "index": 60,
+              "voltageMv": 825,
+              "offsetMHz": -50
+            },
+            {
+              "index": 61,
+              "voltageMv": 831,
+              "offsetMHz": -50
+            },
+            {
+              "index": 62,
+              "voltageMv": 838,
+              "offsetMHz": -50
+            },
+            {
+              "index": 63,
+              "voltageMv": 844,
+              "offsetMHz": -50
+            },
+            {
+              "index": 64,
+              "voltageMv": 850,
+              "offsetMHz": -50
+            },
+            {
+              "index": 65,
+              "voltageMv": 856,
+              "offsetMHz": -50
+            },
+            {
+              "index": 66,
+              "voltageMv": 863,
+              "offsetMHz": -50
+            },
+            {
+              "index": 67,
+              "voltageMv": 869,
+              "offsetMHz": -50
+            },
+            {
+              "index": 68,
+              "voltageMv": 875,
+              "offsetMHz": -50
+            },
+            {
+              "index": 69,
+              "voltageMv": 881,
+              "offsetMHz": -50
+            },
+            {
+              "index": 70,
+              "voltageMv": 888,
+              "offsetMHz": -50
+            },
+            {
+              "index": 71,
+              "voltageMv": 894,
+              "offsetMHz": -50
+            },
+            {
+              "index": 72,
+              "voltageMv": 900,
+              "offsetMHz": -50
+            },
+            {
+              "index": 73,
+              "voltageMv": 906,
+              "offsetMHz": -50
+            },
+            {
+              "index": 74,
+              "voltageMv": 913,
+              "offsetMHz": -50
+            },
+            {
+              "index": 75,
+              "voltageMv": 919,
+              "offsetMHz": -50
+            },
+            {
+              "index": 76,
+              "voltageMv": 925,
+              "offsetMHz": -50
+            },
+            {
+              "index": 77,
+              "voltageMv": 931,
+              "offsetMHz": -50
+            },
+            {
+              "index": 78,
+              "voltageMv": 938,
+              "offsetMHz": -50
+            },
+            {
+              "index": 79,
+              "voltageMv": 944,
+              "offsetMHz": -50
+            },
+            {
+              "index": 80,
+              "voltageMv": 950,
+              "offsetMHz": -50
+            },
+            {
+              "index": 81,
+              "voltageMv": 956,
+              "offsetMHz": -50
+            },
+            {
+              "index": 82,
+              "voltageMv": 963,
+              "offsetMHz": -50
+            },
+            {
+              "index": 83,
+              "voltageMv": 969,
+              "offsetMHz": -50
+            },
+            {
+              "index": 84,
+              "voltageMv": 975,
+              "offsetMHz": -50
+            },
+            {
+              "index": 85,
+              "voltageMv": 981,
+              "offsetMHz": -50
+            },
+            {
+              "index": 86,
+              "voltageMv": 988,
+              "offsetMHz": -50
+            },
+            {
+              "index": 87,
+              "voltageMv": 994,
+              "offsetMHz": -50
+            },
+            {
+              "index": 88,
+              "voltageMv": 1000,
+              "offsetMHz": -50
+            },
+            {
+              "index": 89,
+              "voltageMv": 1006,
+              "offsetMHz": -50
+            },
+            {
+              "index": 90,
+              "voltageMv": 1013,
+              "offsetMHz": -50
+            },
+            {
+              "index": 91,
+              "voltageMv": 1019,
+              "offsetMHz": -50
+            },
+            {
+              "index": 92,
+              "voltageMv": 1025,
+              "offsetMHz": -50
+            },
+            {
+              "index": 93,
+              "voltageMv": 1031,
+              "offsetMHz": -50
+            },
+            {
+              "index": 94,
+              "voltageMv": 1038,
+              "offsetMHz": -50
+            },
+            {
+              "index": 95,
+              "voltageMv": 1044,
+              "offsetMHz": -50
+            },
+            {
+              "index": 96,
+              "voltageMv": 1050,
+              "offsetMHz": -50
+            },
+            {
+              "index": 97,
+              "voltageMv": 1056,
+              "offsetMHz": -50
+            },
+            {
+              "index": 98,
+              "voltageMv": 1063,
+              "offsetMHz": -50
+            },
+            {
+              "index": 99,
+              "voltageMv": 1069,
+              "offsetMHz": -50
+            },
+            {
+              "index": 100,
+              "voltageMv": 1075,
+              "offsetMHz": -50
+            },
+            {
+              "index": 101,
+              "voltageMv": 1081,
+              "offsetMHz": -50
+            },
+            {
+              "index": 102,
+              "voltageMv": 1088,
+              "offsetMHz": -50
+            },
+            {
+              "index": 103,
+              "voltageMv": 1094,
+              "offsetMHz": -50
+            },
+            {
+              "index": 104,
+              "voltageMv": 1100,
+              "offsetMHz": -50
+            },
+            {
+              "index": 105,
+              "voltageMv": 1106,
+              "offsetMHz": -50
+            },
+            {
+              "index": 106,
+              "voltageMv": 1113,
+              "offsetMHz": -50
+            },
+            {
+              "index": 107,
+              "voltageMv": 1119,
+              "offsetMHz": -50
+            },
+            {
+              "index": 108,
+              "voltageMv": 1125,
+              "offsetMHz": -50
+            },
+            {
+              "index": 109,
+              "voltageMv": 1131,
+              "offsetMHz": -50
+            },
+            {
+              "index": 110,
+              "voltageMv": 1138,
+              "offsetMHz": -50
+            },
+            {
+              "index": 111,
+              "voltageMv": 1144,
+              "offsetMHz": -50
+            },
+            {
+              "index": 112,
+              "voltageMv": 1150,
+              "offsetMHz": -50
+            },
+            {
+              "index": 113,
+              "voltageMv": 1156,
+              "offsetMHz": -50
+            },
+            {
+              "index": 114,
+              "voltageMv": 1163,
+              "offsetMHz": -50
+            },
+            {
+              "index": 115,
+              "voltageMv": 1169,
+              "offsetMHz": -50
+            },
+            {
+              "index": 116,
+              "voltageMv": 1175,
+              "offsetMHz": -50
+            },
+            {
+              "index": 117,
+              "voltageMv": 1181,
+              "offsetMHz": -50
+            },
+            {
+              "index": 118,
+              "voltageMv": 1188,
+              "offsetMHz": -50
+            },
+            {
+              "index": 119,
+              "voltageMv": 1194,
+              "offsetMHz": -50
+            },
+            {
+              "index": 120,
+              "voltageMv": 1200,
+              "offsetMHz": -50
+            },
+            {
+              "index": 121,
+              "voltageMv": 1206,
+              "offsetMHz": -50
+            },
+            {
+              "index": 122,
+              "voltageMv": 1213,
+              "offsetMHz": -50
+            },
+            {
+              "index": 123,
+              "voltageMv": 1219,
+              "offsetMHz": -50
+            },
+            {
+              "index": 124,
+              "voltageMv": 1225,
+              "offsetMHz": -50
+            },
+            {
+              "index": 125,
+              "voltageMv": 1231,
+              "offsetMHz": -50
+            },
+            {
+              "index": 126,
+              "voltageMv": 1238,
+              "offsetMHz": -50
+            }
+          ],
+          "nvFanSettings": [
+            {
+              "coolerId": 1,
+              "mode": 0,
+              "dutyPct": 0
+            },
+            {
+              "coolerId": 2,
+              "mode": 0,
+              "dutyPct": 0
+            }
+          ],
+          "fanCurve": [
+            {
+              "tempC": 20,
+              "speedPct": 50
+            },
+            {
+              "tempC": 45,
+              "speedPct": 60
+            },
+            {
+              "tempC": 55,
+              "speedPct": 75
+            },
+            {
+              "tempC": 67,
+              "speedPct": 85
+            },
+            {
+              "tempC": 85,
+              "speedPct": 100
+            }
+          ]
+        }
+      },
+      "games": []
+    }
+  ]
+}

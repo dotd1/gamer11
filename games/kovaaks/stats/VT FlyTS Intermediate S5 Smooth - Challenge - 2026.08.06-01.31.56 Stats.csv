@@ -1,0 +1,74 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,01:30:57.972,Fly Bot,Track Master 100,1.260000s,127,75,0.590551,1.000000,1.695072,0.589945,0,0
+2,01:30:59.712,Fly Bot,Track Master 100,1.731000s,174,114,0.655172,1.520123,2.322379,0.654554,0,0
+3,01:31:00.963,Fly Bot,Track Master 100,1.242000s,125,78,0.624000,1.040041,1.668378,0.623385,0,0
+4,01:31:02.852,Fly Bot 2,Track Master 100,1.881000s,189,99,0.523810,1.320001,2.522583,0.523273,0,0
+5,01:31:04.551,Fly Bot,Track Master 100,1.689000s,170,88,0.517647,1.173347,2.268991,0.517123,0,0
+6,01:31:06.693,Fly Bot,Track Master 100,2.132000s,214,111,0.518692,1.480001,2.856256,0.518161,0,0
+7,01:31:08.663,Fly Bot 2,Track Master 100,1.961000s,197,100,0.507614,1.333676,2.629358,0.507225,0,0
+8,01:31:11.311,Fly Bot,Track Master 100,2.639000s,265,131,0.494340,1.747187,3.536948,0.493982,0,0
+9,01:31:16.892,Fly Bot 2,Track Master 100,5.571000s,558,241,0.431900,3.214448,7.447654,0.431605,0,0
+10,01:31:19.372,Fly Bot 2,Track Master 100,2.470000s,248,135,0.544355,1.800000,3.310050,0.543798,0,0
+11,01:31:22.052,Fly Bot,Track Master 100,2.670000s,268,127,0.473881,1.693553,3.576989,0.473458,0,0
+12,01:31:24.532,Fly Bot 2,Track Master 100,2.471000s,248,123,0.495968,1.640001,3.310050,0.495461,0,0
+13,01:31:27.321,Fly Bot,Track Master 100,2.779000s,279,108,0.387097,1.440041,3.723805,0.386712,0,0
+14,01:31:28.372,Fly Bot 2,Track Master 100,1.040000s,105,75,0.714286,1.000000,1.401437,0.713553,0,0
+15,01:31:30.832,Fly Bot 2,Track Master 100,2.449000s,246,111,0.451219,1.480001,3.283357,0.450758,0,0
+16,01:31:32.862,Fly Bot 2,Track Master 100,2.020000s,203,99,0.487685,1.320001,2.709440,0.487186,0,0
+17,01:31:34.761,Fly Bot,Track Master 100,1.889000s,190,105,0.552632,1.400000,2.535930,0.552066,0,0
+18,01:31:36.221,Fly Bot 2,Track Master 100,1.450000s,146,85,0.582192,1.133470,1.948665,0.581665,0,0
+19,01:31:39.371,Fly Bot,Track Master 100,3.140000s,315,159,0.504762,2.120001,4.204297,0.504246,0,0
+20,01:31:43.061,Fly Bot,Track Master 100,3.679000s,369,194,0.525745,2.587141,4.925043,0.525303,0,0
+21,01:31:44.822,Fly Bot 2,Track Master 100,1.750000s,176,109,0.619318,1.453388,2.349073,0.618707,0,0
+22,01:31:46.991,Fly Bot,Track Master 100,2.159000s,217,113,0.520737,1.506776,2.896296,0.520242,0,0
+23,01:31:49.771,Fly Bot,Track Master 100,2.770000s,278,134,0.482014,1.786818,3.710458,0.481563,0,0
+24,01:31:52.032,Fly Bot 2,Track Master 100,2.251000s,226,119,0.526549,1.586777,3.016418,0.526047,0,0
+25,01:31:54.332,Fly Bot 2,Track Master 100,2.290000s,230,105,0.456522,1.400083,3.069806,0.456082,0,0
+26,01:31:55.922,Fly Bot,Track Master 100,1.580000s,159,91,0.572327,1.213470,2.122175,0.571805,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+Track Master 100,5988,3038,40.511406,79.92012,
+
+Kills:,26
+Deaths:,0
+Fight Time:,58.963001
+Time Remaining:,0.0
+Avg TTK:,2.306791
+Damage Done:,40.511406
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,3038
+Miss Count:,2950
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,260.0
+Scenario:,VT FlyTS Intermediate S5 Smooth
+Hash:,dd5dbf5957ba4fdb359dbd27f76d6db4
+Game Version:,3.9.6.2026-07-31-12-50-24-a7b77b8ec22f
+Challenge Start:,01:30:56.598
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,518.90271
+Resolution Scale:,100.0

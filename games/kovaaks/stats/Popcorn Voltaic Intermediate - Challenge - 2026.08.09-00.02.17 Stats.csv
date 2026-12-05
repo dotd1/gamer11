@@ -1,0 +1,66 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,00:01:18.686,Pigeon3,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+2,00:01:19.835,Pigeon,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+3,00:01:20.993,Pigeon2,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+4,00:01:28.370,Pigeon4,pistol,5.082000s,4,1,0.250000,100.000000,800.000000,0.125000,0,0
+5,00:01:31.322,Pigeon2,pistol,1.587000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+6,00:01:33.428,Pigeon3,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+7,00:01:43.965,Pigeon4,pistol,8.912001s,6,1,0.166667,100.000000,1200.000000,0.083333,0,0
+8,00:01:45.280,Pigeon3,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+9,00:01:46.940,Pigeon5,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+10,00:01:51.862,Pigeon4,pistol,3.732000s,3,1,0.333333,100.000000,600.000000,0.166667,0,0
+11,00:01:53.327,Pigeon,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+12,00:01:55.393,Pigeon5,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+13,00:01:58.250,Pigeon5,pistol,1.880000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+14,00:02:01.104,Pigeon,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+15,00:02:02.255,Pigeon2,pistol,0.000000s,1,1,1.000000,100.000000,200.000000,0.500000,0,0
+16,00:02:05.085,Pigeon2,pistol,1.600000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+17,00:02:07.268,Pigeon4,pistol,1.362000s,2,1,0.500000,100.000000,400.000000,0.250000,0,0
+18,00:02:14.874,Pigeon5,pistol,6.262000s,4,1,0.250000,100.000000,800.000000,0.125000,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+pistol,36,18,1800.0,7200.0,
+
+Kills:,18
+Deaths:,0
+Fight Time:,30.417
+Time Remaining:,0.0
+Avg TTK:,3.331757
+Damage Done:,1800.0
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,18
+Miss Count:,18
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,18
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,180.0
+Scenario:,Popcorn Voltaic Intermediate
+Hash:,0cd2b6cc28ddd63ca2a1a1cb0d930856
+Game Version:,3.9.6.2026-07-31-12-50-24-a7b77b8ec22f
+Challenge Start:,00:01:17.659
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,486.730225
+Resolution Scale:,100.0

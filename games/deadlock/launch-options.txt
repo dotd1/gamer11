@@ -1,0 +1,1 @@
+-novid -high -nojoy -nosteamcontroller -nohltv -softparticlesdefaultoff -particle_disable_diffuse -forcenovsync -set_power_qos_disable -no_prewarm_panorama -nodashboard -noasyncmaterialload -no_prewarm_map -particles

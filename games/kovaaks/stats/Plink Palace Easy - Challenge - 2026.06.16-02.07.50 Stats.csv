@@ -1,0 +1,51 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,02:07:11.415,Palace 1,LG,18.929001s,1894,987,0.521119,0.009870,0.018940,0.521120,0,150
+2,02:07:31.915,Palace 2,LG,18.990002s,1900,951,0.500526,0.009510,0.019000,0.500527,0,150
+3,02:07:50.914,Palace 3,LG,18.892000s,1890,937,0.495767,0.009370,0.018900,0.495768,0,9
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+LG,5684,2875,0.02875,0.056837,
+
+Kills:,3
+Deaths:,0
+Fight Time:,56.811001
+Time Remaining:,0.0
+Avg TTK:,19.992029
+Damage Done:,0.02875
+Total Overshots:,309
+Damage Taken:,0.0
+Hit Count:,2875
+Miss Count:,2809
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,2875.0
+Scenario:,Plink Palace Easy
+Hash:,6782086fec04cb12a2b7abef8ab7c9ff
+Game Version:,3.9.2.2026-05-26-13-20-48-24ad9c8a7fe5
+Challenge Start:,02:06:50.927
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,691.592285
+Resolution Scale:,100.0

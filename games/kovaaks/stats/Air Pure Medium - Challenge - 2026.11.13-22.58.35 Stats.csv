@@ -1,0 +1,53 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,22:57:02.763,AIR1_Short_close,test1,19.468000s,1948,1000,0.513347,1000.000000,1948.000000,0.513347,0,25
+2,22:57:22.101,AIR1_Short_far,test1,19.077002s,1857,1000,0.538503,1000.000000,1857.000000,0.538503,0,25
+3,22:57:40.130,AIR2_Long3D_mid,test1,17.769001s,1761,1000,0.567859,1000.000000,1761.000000,0.567859,0,25
+4,22:58:06.552,AIR2_Short_close,test1,26.161001s,2552,1000,0.391850,1000.000000,2552.000000,0.391850,0,25
+5,22:58:35.900,AIR2_Mid_UFO,test1,29.340002s,2892,1000,0.345781,1000.000000,2892.000000,0.345781,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+test1,11010,5000,5000.0,11010.0,
+
+Kills:,5
+Deaths:,0
+Fight Time:,111.815002
+Time Remaining:,0.0
+Avg TTK:,22.576237
+Damage Done:,5000.0
+Total Overshots:,100
+Damage Taken:,0.0
+Hit Count:,5000
+Miss Count:,6010
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,887.108765
+Scenario:,Air Pure Medium
+Hash:,d852bc1c12b4bfd7cac1752067620ce2
+Game Version:,3.9.13.2026-11-02-12-13-02-d55a490aabf9
+Challenge Start:,22:56:43.013
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,445.0
+Sens Scale:,cm/360
+Sens Increment:,0.099564
+Horiz Sens:,41.0
+Vert Sens:,41.0
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,0_snowi_sharpdotx_Inverted.png
+Crosshair Scale:,1.2
+Crosshair Color:,010101FF
+Resolution:,1920x1080
+Avg FPS:,446.132812
+Resolution Scale:,95.0

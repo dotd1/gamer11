@@ -1,0 +1,68 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,03:13:28.208,Popcorn 3 Bot,BB Gun,1.036000s,4,3,0.750000,1.000000,1.360000,0.735294,0,0
+2,03:13:30.932,Popcorn 2 Bot,BB Gun,1.391000s,6,3,0.500000,1.000000,2.040000,0.490196,0,0
+3,03:13:33.705,Popcorn 3 Bot,BB Gun,1.969000s,4,3,0.750000,1.000000,1.360000,0.735294,0,0
+4,03:13:36.693,Popcorn 4 Bot,BB Gun,2.498000s,5,3,0.600000,1.000000,1.700000,0.588235,0,0
+5,03:13:38.175,Popcorn 3 Bot,BB Gun,0.537000s,3,3,1.000000,1.000000,1.020000,0.980392,0,0
+6,03:13:42.235,Popcorn 4 Bot,BB Gun,3.433000s,7,3,0.428571,1.000000,2.380000,0.420168,0,0
+7,03:13:45.309,Popcorn 4 Bot,BB Gun,2.193000s,5,3,0.600000,1.000000,1.700000,0.588235,0,0
+8,03:13:46.979,Popcorn 3 Bot,BB Gun,0.944000s,4,3,0.750000,1.000000,1.360000,0.735294,0,0
+9,03:13:50.736,Popcorn 1 Bot,BB Gun,2.547000s,6,3,0.500000,1.000000,2.040000,0.490196,0,0
+10,03:13:54.398,Popcorn 3 Bot,BB Gun,3.235000s,6,3,0.500000,1.000000,2.040000,0.490196,0,0
+11,03:13:57.191,Popcorn 2 Bot,BB Gun,1.921000s,5,3,0.600000,1.000000,1.700000,0.588235,0,0
+12,03:14:01.177,Popcorn 1 Bot,BB Gun,3.507000s,6,3,0.500000,1.000000,2.040000,0.490196,0,0
+13,03:14:02.496,Popcorn 1 Bot,BB Gun,0.498000s,3,3,1.000000,1.000000,1.020000,0.980392,0,0
+14,03:14:05.716,Popcorn 2 Bot,BB Gun,2.262000s,6,4,0.666667,1.340000,2.040000,0.656863,0,0
+15,03:14:08.739,Popcorn 1 Bot,BB Gun,2.117000s,5,3,0.600000,1.000000,1.700000,0.588235,0,0
+16,03:14:14.152,Popcorn 4 Bot,BB Gun,3.943000s,8,3,0.375000,1.000000,2.720000,0.367647,0,0
+17,03:14:15.373,Popcorn 2 Bot,BB Gun,0.519000s,3,3,1.000000,1.000000,1.020000,0.980392,0,0
+18,03:14:17.883,Popcorn 2 Bot,BB Gun,1.827000s,5,3,0.600000,1.000000,1.700000,0.588235,0,0
+19,03:14:20.882,Popcorn 1 Bot,BB Gun,2.239000s,6,3,0.500000,1.000000,2.040000,0.490196,0,0
+20,03:14:22.934,Popcorn 4 Bot,BB Gun,0.868000s,4,3,0.750000,1.000000,1.360000,0.735294,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+BB Gun,104,61,20.34,35.360012,
+
+Kills:,20
+Deaths:,0
+Fight Time:,39.485001
+Time Remaining:,0.0
+Avg TTK:,2.998773
+Damage Done:,20.34
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,61
+Miss Count:,43
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,1
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,405.0
+Scenario:,VT Popcorn Intermediate S5 Multi
+Hash:,7aeff2795ea65bb0b15df12c16683f53
+Game Version:,3.9.10.2026-09-28-11-58-12-6935f347dcca
+Challenge Start:,03:13:26.107
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,1000.0
+Sens Scale:,cm/360
+Sens Increment:,0.078503
+Horiz Sens:,52.0
+Vert Sens:,52.0
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,0_snowi_sharpdotx_Inverted.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1066x800
+Avg FPS:,714.559021
+Resolution Scale:,100.0

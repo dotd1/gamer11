@@ -1,0 +1,54 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,01:49:39.723,fast strafes blink,LG,20.438002s,2045,1000,0.488998,1000.000000,2045.000000,0.488998,0,25
+2,01:49:57.365,long strafe ufo blink,LG,17.380001s,1696,1000,0.589623,1000.000000,1696.000000,0.589623,0,25
+3,01:50:16.173,air1_UFO,LG,18.551001s,1856,1000,0.538793,1000.000000,1856.000000,0.538793,0,25
+4,01:50:41.334,ufo slow,LG,24.899002s,2491,1000,0.401445,1000.000000,2491.000000,0.401445,0,25
+5,01:50:57.214,air1F_far_long,LG,15.620001s,1563,1000,0.639795,1000.000000,1563.000000,0.639795,0,25
+6,01:51:14.050,air1F_close_long,LG,16.827002s,1653,1000,0.604961,1000.000000,1653.000000,0.604961,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+LG,11304,6000,6000.0,11304.0,
+
+Kills:,6
+Deaths:,0
+Fight Time:,113.714996
+Time Remaining:,0.0
+Avg TTK:,19.183548
+Damage Done:,6000.0
+Total Overshots:,125
+Damage Taken:,0.0
+Hit Count:,6000
+Miss Count:,5304
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,884.873291
+Scenario:,Ground Plaza Sparky V3
+Hash:,98ab96d66009c4e079f26e7e6c925ecd
+Game Version:,3.9.2.2026-05-26-13-20-48-24ad9c8a7fe5
+Challenge Start:,01:49:18.935
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,682.824707
+Resolution Scale:,100.0

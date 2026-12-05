@@ -1,0 +1,53 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,23:14:33.444,air1_mixed_short_dash,LG,24.910002s,2492,1200,0.481541,1200.000000,2492.000000,0.481541,0,25
+2,23:14:53.993,air_close_short,LG,20.289001s,1949,1200,0.615700,1200.000000,1949.000000,0.615700,0,25
+3,23:15:16.412,air1_far_short,LG,22.160002s,2141,1200,0.560486,1200.000000,2141.000000,0.560486,0,25
+4,23:15:38.616,air1F_close_short,LG,21.945002s,2138,1200,0.561272,1200.000000,2138.000000,0.561272,0,25
+5,23:15:59.647,air1F_far_short,LG,21.023001s,2050,1200,0.585366,1200.000000,2050.000000,0.585366,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+LG,10770,6000,6000.0,10770.0,
+
+Kills:,5
+Deaths:,0
+Fight Time:,110.327003
+Time Remaining:,0.0
+Avg TTK:,22.282412
+Damage Done:,6000.0
+Total Overshots:,100
+Damage Taken:,0.0
+Hit Count:,6000
+Miss Count:,4770
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,888.569946
+Scenario:,Ground Plaza Voltaic Easy
+Hash:,37f76fdaf6386692f35e76a90b4a5121
+Game Version:,3.9.6.2026-07-31-12-50-24-a7b77b8ec22f
+Challenge Start:,23:14:08.221
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,556.358093
+Resolution Scale:,100.0

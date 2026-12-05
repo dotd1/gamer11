@@ -1,0 +1,51 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,02:40:47.156,Aether 1 Bot,Track Master 100,18.950001s,1706,957,0.560961,0.956991,1.706024,0.560948,0,0
+2,02:41:07.601,Aether 1 Bot,Track Master 100,20.441002s,1808,954,0.527655,0.953991,1.808028,0.527642,0,0
+3,02:41:28.046,Aether 1 Bot,Track Master 100,20.435001s,1790,805,0.449721,0.804993,1.790028,0.449710,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+Track Master 100,5314,2716,2.715986,5.313797,
+
+Kills:,3
+Deaths:,0
+Fight Time:,59.826
+Time Remaining:,0.0
+Avg TTK:,19.992205
+Damage Done:,2.715986
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,2716
+Miss Count:,2598
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,2716.0
+Scenario:,VT Aether Novice S5 Hard Bot 1 90%
+Hash:,45e1242b0cd1010edfb0de27561a6123
+Game Version:,3.9.2.2026-05-26-13-20-48-24ad9c8a7fe5
+Challenge Start:,02:40:28.169
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,631.446106
+Resolution Scale:,100.0

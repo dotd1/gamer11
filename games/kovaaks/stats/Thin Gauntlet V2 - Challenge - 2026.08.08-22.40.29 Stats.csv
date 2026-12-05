@@ -1,0 +1,56 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,22:38:25.059,smooth_1,Track Master 100,7.549000s,756,600,0.793651,600.000000,756.000000,0.793651,0,25
+2,22:38:41.225,smooth_2,Track Master 100,15.906001s,1461,1000,0.684463,1000.000000,1461.000000,0.684463,0,25
+3,22:39:00.274,smooth_3,Track Master 100,18.788000s,1805,900,0.498615,900.000000,1805.000000,0.498615,0,25
+4,22:39:19.357,smooth_4,Track Master 100,18.824001s,1818,1000,0.550055,1000.000000,1818.000000,0.550055,0,25
+5,22:39:38.901,smooth_5,Track Master 100,19.284000s,1832,700,0.382096,700.000000,1832.000000,0.382096,0,25
+6,22:39:50.917,smooth_6,Track Master 100,11.757001s,1067,500,0.468604,500.000000,1067.000000,0.468604,0,25
+7,22:40:12.478,smooth_7,Track Master 100,21.301001s,2052,700,0.341131,700.000000,2052.000000,0.341131,0,25
+8,22:40:29.445,smooth_8,Track Master 100,16.957001s,1563,400,0.255918,400.000000,1563.000000,0.255918,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+Track Master 100,12354,5800,5800.0,12354.0,
+
+Kills:,8
+Deaths:,0
+Fight Time:,130.365997
+Time Remaining:,0.0
+Avg TTK:,16.527742
+Damage Done:,5800.0
+Total Overshots:,175
+Damage Taken:,0.0
+Hit Count:,5800
+Miss Count:,6554
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,867.754761
+Scenario:,Thin Gauntlet V2
+Hash:,679366e2e8063204fbd7e1bd150bf106
+Game Version:,3.9.6.2026-07-31-12-50-24-a7b77b8ec22f
+Challenge Start:,22:38:17.205
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,999.0
+Sens Scale:,cm/360
+Sens Increment:,0.098365
+Horiz Sens:,41.5
+Vert Sens:,41.5
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,clover_invertdotx.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,1280x960
+Avg FPS:,531.52301
+Resolution Scale:,100.0

@@ -1,0 +1,49 @@
+Kill #,Timestamp,Bot,Weapon,TTK,Shots,Hits,Accuracy,Damage Done,Damage Possible,Efficiency,Cheated,OverShots
+1,00:18:55.054,purrClick test,pistol,0.000000s,1,1,1.000000,1.000000,100000.000000,0.000010,0,0
+
+Weapon,Shots,Hits,Damage Done,Damage Possible,,Sens Scale,Horiz Sens,Vert Sens,FOV,Hide Gun,Crosshair,Crosshair Scale,Crosshair Color,ADS Sens,ADS Zoom Scale,Avg Target Scale,Avg Time Dilation
+pistol,2,1,1.0,200000.0,
+
+Kills:,1
+Deaths:,0
+Fight Time:,0.0
+Time Remaining:,0.0
+Avg TTK:,59.994179
+Damage Done:,1.0
+Total Overshots:,0
+Damage Taken:,0.0
+Hit Count:,1
+Miss Count:,1
+Midairs:,0
+Midaired:,0
+Directs:,0
+Directed:,0
+Reloads:,0
+Distance Traveled:,0.0
+MBS Points:,0.0
+Score:,7.0
+Scenario:,CG Adjust Click Micro 2T
+Hash:,1df5043a1a3860a4ba693bb4f4b954cf
+Game Version:,3.9.15.2026-11-23-20-56-55-4b9d6d3f7e31
+Challenge Start:,00:18:54.362
+Pause Count:,0
+Pause Duration:,0
+Avg Target Scale:,1.0
+Avg Time Dilation:,1.0
+
+Input Lag:,0
+Max FPS (config):,2000.0
+Sens Scale:,cm/360
+Sens Increment:,0.080042
+Horiz Sens:,51.0
+Vert Sens:,51.0
+DPI:,3200
+FOV:,103.0
+FOVScale:,Overwatch
+Hide Gun:,false
+Crosshair:,rxSmallCross.png
+Crosshair Scale:,1.0
+Crosshair Color:,010101FF
+Resolution:,2560x1440
+Avg FPS:,325.06488
+Resolution Scale:,75.0

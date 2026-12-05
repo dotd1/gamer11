@@ -1,0 +1,67 @@
+[
+  {
+    "scenario_name": "VT 1w2ts Horizontal Small",
+    "workshop_id": "3404234825",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "VT 1w2ts Vertical Small",
+    "workshop_id": "3404232164",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "6 Sphere Hipfire Small Easy",
+    "workshop_id": "3692048559",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "6 Sphere Hipfire Voltaic 30% smaller",
+    "workshop_id": "2518061970",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "cAt purrClick Normal",
+    "workshop_id": "3197518034",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "psalmTS angelic click 30% larger",
+    "workshop_id": "3261334579",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "VT Bounceshot Intermediate 20% smaller",
+    "workshop_id": "2819510893",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "Pasu Voltaic Reload Easy",
+    "workshop_id": "3645039165",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "1w3ts Pasu Perfected Micro Goated Larger",
+    "workshop_id": "3495889260",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "Popcorn MV Medium",
+    "workshop_id": "3712896243",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "VT Bounceshot Viscose Medium",
+    "workshop_id": "3714242776",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "CatClick Medium",
+    "workshop_id": "3712893586",
+    "confidence": 1.0
+  },
+  {
+    "scenario_name": "skyClick Goated Medium",
+    "workshop_id": "3714802892",
+    "confidence": 1.0
+  }
+]

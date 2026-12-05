@@ -1,0 +1,1 @@
+-high -disable_workshop_command_filtering -nojoy +mat_disable_fancy_blending 1 +mat_queue_mode 2 +engine_low_latency_sleep_after_client_tick true -mempool_per_frame_size 0 -allow_third_party_software -forcenovsync -limitvsconst 1  -noborder -nostyle
