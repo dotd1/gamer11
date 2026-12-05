@@ -11,6 +11,7 @@ $script:ProfileSchema = [ordered]@{
     VBS              = @('On', 'Off')
     Power            = @('Desktop', 'Laptop')
     Edge             = @('Remove', 'Keep')
+    WebView2         = @('Keep', 'Remove')
     Location         = @('Off', 'On')
     DeviceEncryption = @('Allow', 'Prevent')
     Account          = @('Local', 'Microsoft')
@@ -41,6 +42,9 @@ function Test-G11Profile {
     }
     if ($Profile.Gaming -eq 'On' -and $Profile.Defender -eq 'Removed') {
         $errors += "Defender=Removed is only offered with Gaming=Off (agreed design). Use Defender=Configured, which keeps AV on but turns off cloud reporting."
+    }
+    if ($Profile.WebView2 -eq 'Remove' -and $Profile.Edge -eq 'Keep') {
+        $errors += "WebView2=Remove needs Edge=Remove: it also removes EdgeUpdate, which the Edge browser needs for its updates (and which would reinstall WebView2)."
     }
     $errors
 }
@@ -106,6 +110,9 @@ function Test-G11GamingSafety {
     if ($Profile.Gaming -ne 'On') { return $violations }
     $prot = @{}
     foreach ($p in $Catalog.GamingProtected) { foreach ($k in $p.Keys) { $prot[$k] = @($p[$k]) } }
+    # WebView2=Remove is an explicit choice to drop WebView2 even with Gaming=On (the Xbox app and Game Bar
+    # widgets that need it stop working); every other protection still applies.
+    if ($Profile.Contains('WebView2') -and $Profile.WebView2 -eq 'Remove') { $prot.Paths = @($prot.Paths | Where-Object { $_ -notmatch 'WebView' }) }
 
     foreach ($e in $Plan.Included.Appx) {
         foreach ($name in $prot.Appx) { if ($e.Name -eq $name) { $violations += "Appx '$name' removed by $($e.Id)" } }

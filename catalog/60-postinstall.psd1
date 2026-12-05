@@ -82,6 +82,50 @@ if (-not (Test-Path -LiteralPath $vt)) { throw "Vain Tools.exe not found after i
 New-G11Shortcut -Path "$Startup\Vain Tools.lnk" -Target $vt
 '@ }
 
+    @{ Id='pi.vainstart'; When=@{ PostInstall='On' }; Source='Vain-Playbook 04-debloat.yml (removestartmenu) + 06-performance.yml (SearchHost)'
+       Note='Windows Start menu and Search off, Vain Start replaces them (undo: README "Start menu and Search")'
+       Script=@'
+# The playbook removes the Start menu package. Here only the two programs are renamed (*.exe.g11off), so the package
+# stays registered and it can be undone by renaming them back. (An Image File Execution Options "Debugger" does not
+# work: Windows starts both through app activation, which ignores it.) A cumulative update that replaces the files
+# turns them on again; run this step again after one. Only done when Vain Start is there to take over the Win key.
+$vs = "$env:ProgramFiles\vain\Vain Start.exe"
+if (-not (Test-Path -LiteralPath $vs)) { throw "Vain Start not found ($vs): leaving the Windows Start menu on. Run pi.vain first." }
+$vk = 'HKCU:\Software\VainTools'
+if (-not (Test-Path -LiteralPath $vk)) { New-Item -Path $vk -Force | Out-Null }
+Set-ItemProperty -LiteralPath $vk -Name 'Start Enabled' -Value 1 -Type DWord
+# Windows Search indexer: nothing uses the index once SearchHost is gone.
+Set-Service -Name WSearch -StartupType Disabled
+Stop-Service -Name WSearch -Force -ErrorAction SilentlyContinue
+$sk = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search'
+if (-not (Test-Path -LiteralPath $sk)) { New-Item -Path $sk -Force | Out-Null }
+Set-ItemProperty -LiteralPath $sk -Name 'SearchboxTaskbarMode' -Value 0 -Type DWord
+'Windows Search service disabled, taskbar search box hidden'
+# Earlier versions of this step set the IFEO Debugger; it did nothing, so take it away again.
+$ifeo = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options'
+foreach ($exe in 'StartMenuExperienceHost.exe', 'SearchHost.exe') { Remove-Item -LiteralPath "$ifeo\$exe" -Force -ErrorAction SilentlyContinue }
+foreach ($exe in "$env:SystemRoot\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe",
+                 "$env:SystemRoot\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe") {
+    $name = Split-Path $exe -Leaf
+    if (-not (Test-Path -LiteralPath $exe)) {
+        if (Test-Path -LiteralPath "$exe.g11off") { "$name already off" } else { "$name not found, skipped" }
+        continue
+    }
+    if (Test-Path -LiteralPath "$exe.g11off") { Remove-Item -LiteralPath "$exe.g11off" -Force }   # an update put a new copy back
+    # Owned by TrustedInstaller: Administrators take ownership of this one file to rename it.
+    & takeown.exe /F $exe /A 2>&1 | Out-Null
+    & icacls.exe $exe /grant '*S-1-5-32-544:F' /Q 2>&1 | Out-Null
+    # Windows starts them again within moments, so stop and rename in a short retry loop.
+    $done = $false
+    for ($i = 0; $i -lt 20 -and -not $done; $i++) {
+        Get-Process ([IO.Path]::GetFileNameWithoutExtension($name)) -ErrorAction SilentlyContinue | Stop-Process -Force
+        try { Rename-Item -LiteralPath $exe -NewName "$name.g11off" -ErrorAction Stop; $done = $true } catch { Start-Sleep -Milliseconds 250 }
+    }
+    if (-not $done) { throw "could not rename $exe (still in use)" }
+    "$name renamed to $name.g11off"
+}
+'@ }
+
     @{ Id='pi.gamingservices'; When=@{ PostInstall='On' }; Source='plan section 3'
        Note='Gaming Services + Xbox app from the Store (Gaming=On builds only). The first-logon attempt is skipped when offline; this one retries until both are installed'
        Script=@'
@@ -199,6 +243,34 @@ if ($pp) {
        Script=@'
 Get-G11File -Url 'https://gitlab.com/9dotd1/lghubdisable/-/raw/f463552b85cd7157d0bb720ac2b7d0844890104a/LGHUB-Toggle.ps1' -OutFile "$Tools\LGHUB-Toggle.ps1" -Sha256 '84FE808F84CFA076A0F261F799DECC34DCBE6784CC8AA7613804725E41B76A0D'
 New-G11Shortcut -Path "$Programs\LGHUB Toggle.lnk" -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$Tools\LGHUB-Toggle.ps1`"" -WorkDir $Tools -RunAsAdmin
+'@ }
+
+    @{ Id='pi.fluentcleaner'; When=@{ PostInstall='On' }; Source='builtbybel/FluentCleaner Classic 26.12.04'
+       Note='FluentCleaner Classic to C:\Tools\FluentCleaner with your cleaner selection and exclusions, and a daily 3:00 task that updates the Winapp2 database and then cleans'
+       Script=@'
+$dir = "$Tools\FluentCleaner"; $zip = "$env:TEMP\FluentCleaner-Classic.zip"
+Get-G11File -Url 'https://github.com/builtbybel/FluentCleaner/releases/download/26.12.04/FluentCleaner-Classic-net48.zip' -OutFile $zip -Sha256 '8EF539FA12EB1670B9AA554B6E2659A2CEF43ED4A7BE59DA69D79F45FB0599DA'
+Expand-Archive -LiteralPath $zip -DestinationPath "$env:TEMP\FluentCleaner-Classic" -Force
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+# Copy over an existing install, but keep its Winapp2.ini: the daily task keeps that one newer than the zip's.
+Get-ChildItem -LiteralPath "$env:TEMP\FluentCleaner-Classic\FluentCleaner-Classic-net48" | Where-Object { -not ($_.Name -eq 'Winapp2.ini' -and (Test-Path -LiteralPath "$dir\Winapp2.ini")) } | Copy-Item -Destination $dir -Recurse -Force
+Remove-Item -LiteralPath "$env:TEMP\FluentCleaner-Classic" -Recurse -Force
+Get-G11File -Url "$Base/fluentcleaner/Update-And-Clean.ps1" -OutFile "$dir\Update-And-Clean.ps1"
+# Cleaner selection (Claude Code Sessions, saved passwords, logins, cookies and browser sessions unticked) and
+# exclusions (shader caches, browser Service Workers, Claude's temp folder). Never overwrites settings you changed.
+$settings = "$env:APPDATA\FluentCleaner\settings.json"
+if (Test-Path -LiteralPath $settings) { "kept your existing $settings" }
+else { Get-G11File -Url "$Base/fluentcleaner/settings.json" -OutFile $settings }
+# Same name as the app's own Scheduler, so Classic's Scheduler page shows and edits it. Runs as admin, so Windows'
+# own cleanup handlers (old updates and so on) are included; a run missed while the PC was off starts at logon.
+$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+$action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dir\Update-And-Clean.ps1`"" -WorkingDirectory $dir
+$trigger = New-ScheduledTaskTrigger -Daily -At 3:00am
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
+$set = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 1) -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName 'FluentCleaner AutoClean' -Action $action -Trigger $trigger -Principal $principal -Settings $set -Force | Out-Null
+New-G11Shortcut -Path "$Programs\FluentCleaner.lnk" -Target "$dir\FluentCleaner.Classic.exe" -RunAsAdmin
+'FluentCleaner installed, daily clean at 3:00 scheduled'
 '@ }
 )
 }

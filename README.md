@@ -14,7 +14,7 @@ cd <folder with gamer11.ps1>
 .\gamer11.ps1                                   # interactive menu
 .\gamer11.ps1 -Iso .\Windows11.iso -Gaming On -NoMenu            # defaults for everything else
 .\gamer11.ps1 -PlanOnly -Gaming Off -Updates Off                 # show exactly what would change, touch nothing
-.\gamer11.ps1 -SelfTest                                          # check all 1024 toggle combinations
+.\gamer11.ps1 -SelfTest                                          # check all 4096 toggle combinations
 ```
 
 The build needs about 30 GB of free space for the work folder (`-WorkDir D:\g11work` to put it elsewhere) and
@@ -31,6 +31,7 @@ Flash it with Rufus.
 | `-VBS` | **On**, Off | Off disables virtualization-based security / memory integrity. You gain a few FPS but lose kernel exploit protection. |
 | `-Power` | **Desktop**, Laptop | Desktop: "gamer11 Performance" plan (core parking, USB suspend and PCIe ASPM off), hibernation and Fast Startup off, NIC power saving off. Laptop: Windows defaults. |
 | `-Edge` | **Remove**, Keep | Removes the Edge browser only. WebView2 (needed by the Xbox app) and EdgeUpdate (keeps WebView2 patched) stay. |
+| `-WebView2` | **Keep**, Remove | Remove deletes the WebView2 runtime and EdgeUpdate too, disables EdgeUpdate's services and tasks and blocks the runtime from being installed again. For apps that bring a fixed-version runtime. Needs `-Edge Remove`. Allowed with Gaming=On, but the Xbox app and Game Bar widgets that need WebView2 stop working. |
 | `-Location` | **Off**, On | Location service and policies. |
 | `-DeviceEncryption` | **Allow**, Prevent | Prevent stops automatic BitLocker device encryption. EFS is never disabled because Xbox installs need it. |
 | `-Account` | **Local**, Microsoft | Local hides the online-account screens during setup. You can still sign in to the Xbox app and Store with your Microsoft account later. |
@@ -53,7 +54,7 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 
 | Tool | Where it comes from | Your settings |
 | --- | --- | --- |
-| Vain Tools (Toolbox, Governor, Start, Shell) | official `VainUpdater.exe` from flashhez/VainTools, pinned commit + SHA-256 | Vain Governor rules (`postinstall/vain/VainGovernor.reg`, profile vainv3) |
+| Vain Tools (Toolbox, Governor, Start, Shell) | official `VainUpdater.exe` from flashhez/VainTools, pinned commit + SHA-256 | Vain Governor rules (`postinstall/vain/VainGovernor.reg`, profile vainv3); Vain Start replaces the Windows Start menu and Search (see below) |
 | TimerSet | OtaK/timertool-rs v0.4.0, SHA-256 | starts at logon with `-t 5065` (your best sweep value) |
 | Timer sweep | `postinstall/timer-res` | copied to `C:\Tools\timer-res`, never run automatically |
 | window-switcher | sigoden/window-switcher v1.19.0, SHA-256 | your `window-switcher.ini`, starts at logon |
@@ -67,6 +68,25 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 - Vain's own README says Vain Tools is made for systems set up by the Vain Playbook. gamer11 installs only Vain Tools
   and your Governor rules. It does **not** run the playbook, which turns off UAC, VBS and CPU mitigations and removes
   Defender.
+
+#### Start menu and Search (`pi.vainstart`)
+
+Once Vain Start is installed, the Windows Start menu (`StartMenuExperienceHost.exe`) and Search (`SearchHost.exe`)
+are renamed to `*.exe.g11off` in `C:\Windows\SystemApps`, so Windows can't start them. The packages stay registered
+and nothing is deleted. The Windows Search service is disabled and the taskbar search box hidden. Skipped if
+`Vain Start.exe` is missing. (An Image File Execution Options `Debugger` does not work for these two: Windows
+starts them through app activation, which ignores it.) Explorer tries to start them a few times after the rename,
+then stops.
+
+A cumulative update that replaces either file turns it on again: run the step again
+(`.\Apply-ToThisPC.ps1 -CatalogFile catalog\60-postinstall.psd1 -Only pi.vainstart`).
+
+To undo, in an elevated PowerShell, then sign out and back in:
+
+```powershell
+foreach ($e in "$env:SystemRoot\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe", "$env:SystemRoot\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe") { Rename-Item "$e.g11off" (Split-Path $e -Leaf); icacls $e /setowner 'NT SERVICE\TrustedInstaller' }
+Set-Service WSearch -StartupType AutomaticDelayedStart; Start-Service WSearch
+```
 
 ### Updates
 
@@ -83,7 +103,7 @@ No mode deletes Windows Update services. That is what makes nano11 unserviceable
 
 `catalog\00-gaming-protected.psd1` lists what's protected, and `-SelfTest` proves no profile touches it:
 - **Apps:** Microsoft Store, StorePurchaseApp, App Installer, Xbox app, Xbox Identity Provider, Xbox TCUI, Game Bar, Windows Security UI.
-- **Components:** WebView2 (`System32\Microsoft-Edge-WebView`, `EdgeWebView`) and `SystemApps`.
+- **Components:** WebView2 (`System32\Microsoft-Edge-WebView`, `EdgeWebView`; unless you pick `-WebView2 Remove`) and `SystemApps`.
 - **Services:**
   - wuauserv, BITS, DoSvc and InstallService (Store downloads)
   - ClipSVC and LicenseManager (licences)
@@ -125,8 +145,39 @@ No mode deletes Windows Update services. That is what makes nano11 unserviceable
   - Generic edition key (no activation bypass)
   - **disk selection stays interactive**
   - you create your own account and password; nano11's blank-password Administrator autologon is gone
-- **Deliberately untouched:** Game Mode and HAGS (already on), fullscreen optimizations, MMCSS, timer, kernel and
-  scheduler "tweaks". The win-config research shows no gain over Windows 11 defaults.
+- **Vain Playbook picks** (`catalog\45-vain-picks.psd1`):
+  - Game DVR off (Game Bar itself stays)
+  - mouse acceleration off; raw mouse input to *background* windows throttled to every 20 ms
+  - HAGS on, flip-model upgrade for windowed games
+  - diagnostics, troubleshooting, File History, Insider, NFC payments and printing services disabled
+  - 20 telemetry/diagnostic scheduled tasks and 17 telemetry ETW autologgers off, Sleep Study channels off
+  - Desktop only: device idle / selective suspend / D3cold off, audio devices never idle, NIC power-saving
+    properties off (RSS, interrupt moderation and offloads untouched)
+  - services share a few svchost processes again instead of one each (`SvcHostSplitThresholdInKB` max)
+  - Desktop only: the ACPI WMI driver (`WmiAcpi`) off, so RGB, fan and overclocking utilities (e.g. Ryzen Master)
+    can no longer talk to the motherboard firmware
+  - Nothing that FACEIT AC checks is touched: TPM, Secure Boot, IOMMU / DMA protection, virtualization, VBS.
+- **Deliberately untouched:** Game Mode, fullscreen optimizations, MMCSS, timer, kernel and scheduler "tweaks".
+  The win-config research shows no gain over Windows 11 defaults.
+
+## Applying new catalog entries to an installed PC
+
+```powershell
+.\Apply-ToThisPC.ps1 -WhatIf     # list what catalog\45-vain-picks.psd1 would change here
+.\Apply-ToThisPC.ps1             # apply it (elevated); safe to run again, e.g. after new drivers
+```
+
+It reads the profile this PC was built with from `gamer11-build.json`, uses the same When rules and Gaming safety
+check as the build, and applies paths (deleted), registry (NTUSER = current user), services, tasks, first-logon
+scripts and post-install steps. `-CatalogFile` picks another file, `-Override @{ Power = 'Laptop' }` changes a
+profile value, `-Only` limits it to some entry Ids (wildcards allowed):
+
+```powershell
+.\Apply-ToThisPC.ps1 -Override @{ WebView2 = 'Remove' } -Only wv2.*                  # remove WebView2 + EdgeUpdate
+.\Apply-ToThisPC.ps1 -CatalogFile catalog\60-postinstall.psd1 -Only pi.vainstart   # Start menu + Search off
+```
+
+A Windows update can put the inbox WebView2 copy (`System32\Microsoft-Edge-Webview`) back; run the first line again.
 
 ## ISO / USB
 
@@ -153,5 +204,6 @@ gamer11.ps1          entry point (menu, -PlanOnly, -SelfTest, build)
 lib\Catalog.psm1     profile schema, catalog loader, plan resolver, gaming safety check
 lib\Image.psm1       hives, registry (with ownership handling), file removal, ISO writers
 lib\Setup.psm1       first-boot scripts + answer file generator
+Apply-ToThisPC.ps1   apply one catalog file to the running Windows
 catalog\*.psd1       all tweaks as data, each with its win-config source
 ```
