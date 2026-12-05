@@ -147,9 +147,14 @@ foreach ($f in 'README.md', 'timer_latency_sweep.ps1', 'timer_latency_results.cs
 Step 'pi.windowswitcher' {
 $dir = "$env:LOCALAPPDATA\Programs\window-switcher"; $zip = "$env:TEMP\window-switcher.zip"
 Get-G11File -Url 'https://github.com/sigoden/window-switcher/releases/download/v1.19.0/window-switcher-v1.19.0-windows-64.zip' -OutFile $zip -Sha256 'E9C122B14AC0F81C557C9866E9913439CDA245E4410901E0CFE04C85A0119CE7'
+# On a re-run it is already running and its exe is locked: stop it, update, start it again.
+$running = @(Get-Process window-switcher -ErrorAction SilentlyContinue)
+$running | Stop-Process -Force
+if ($running) { Start-Sleep -Seconds 1 }
 Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
 Get-G11File -Url "$Base/window-switcher/window-switcher.ini" -OutFile "$dir\window-switcher.ini"
 New-G11Shortcut -Path "$Startup\window-switcher.lnk" -Target "$dir\window-switcher.exe"
+if ($running) { Start-Process -FilePath "$dir\window-switcher.exe" -WorkingDirectory $dir; 'window-switcher restarted' }
 }
 
 Step 'pi.rtss' {
