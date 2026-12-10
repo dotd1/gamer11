@@ -14,6 +14,7 @@ never stored here.
 | `timer-res/*` | timer resolution sweep + results | `C:\Tools\timer-res` |
 | `fluentcleaner/settings.json` | FluentCleaner cleaner selection + exclusions (only written when the PC has none yet) | `%APPDATA%\FluentCleaner` |
 | `fluentcleaner/Update-And-Clean.ps1` | daily task: update Winapp2, then `FluentCleaner.Classic.exe --clean` | `C:\Tools\FluentCleaner` |
+| `time-sync/time-sync.ps1` | logon task (SYSTEM): asks an NTP server for the time once (SNTP, no Windows Time service), sets the clock if it is 0.5 s+ off, exits. Install with `-Register`; log in `%ProgramData%\gamer11\time-sync.log` | `%ProgramData%\gamer11` (step `pi.timesync` downloads it and runs `-Register`) |
 
 Updating a config: change it here, commit, then put the new commit id in `$script:Base` in `catalog/60-postinstall.psd1`.
 

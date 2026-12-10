@@ -62,6 +62,14 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 | resmatch | dotd1/resmatch v0.1.0 release, SHA-256 | autostart via `resmatch --install` |
 | SkyKakapo | `Update-SkyKakapo.ps1` (hash-checks the browser itself), update check at logon | desktop shortcut "Apply SkyKakapo customizations" runs `install.ps1` from dotd1/firefox-profile. Start the browser once first, so a profile exists. |
 | LGHUB Toggle | gitlab.com/9dotd1/lghubdisable, pinned commit + SHA-256 | Start-menu shortcut, run as admin |
+| oc scripts (`pi.oc`) | `oc\` in this repo | `C:\Tools\oc` (viewers in `view\`); Start menu folder **oc**. Nothing is applied: CO, GPU cap and stress tests stay manual |
+| SMUDebugTool, ryzen-smu-cli | irusanov/SMUDebugTool v1.45, rawhide-kobayashi/ryzen-smu-cli 0.1.3, SHA-256 | `C:\Tools\oc\SMUDebugTool`, `C:\Tools\oc\ryzen-smu-cli` (used by the oc scripts) |
+| ZenTimings, CoreCycler, y-cruncher | irusanov/ZenTimings v143.791, sp00n/CoreCycler v0.11.0.3, numberworld.org y-cruncher v0.8.7.9547b, SHA-256 | `C:\Tools\ZenTimings`, `C:\Tools\CoreCycler` (logs kept on re-runs), `C:\Tools\y-cruncher` |
+| nvidiaProfileInspector | Orbmu2k/nvidiaProfileInspector v3.0.2.3, SHA-256 | `C:\Tools\nvidiaProfileInspector` |
+| HWiNFO | winget `REALiX.HWiNFO` (its site blocks scripted downloads of the portable zip) | turn on Shared Memory Support yourself for the oc scripts |
+| CS2 bench + SpikeWatch (`pi.cs2tools`) | `games\cs2` in this repo + GameTechDev/PresentMon v1.10.0 and v2.6.1, NuGet `python` 3.12.8, SHA-256 | `C:\Tools\cs2\bench`, `C:\Tools\cs2\spikewatch`; SpikeWatch shortcut in **oc** |
+| SCEWIN (`pi.scewin`) | AMI SCEWIN taken out of the official MSI Center download (the [SCEHUB](https://github.com/ab3lkaizen/SCEHUB) method, unpacked with innounp-2 because SCEHUB's innoextract can't read MSI's current installer). MSI Center changes with every release, so instead of a pinned hash, `SCEWIN_64.exe` must have a valid AMI signature | `C:\Tools\SCEWIN` with SCEHUB's `Export.bat`; shortcut in **oc**. No `Import.bat`: import only the blocks for one setting |
+| time sync (`pi.timesync`) | `postinstall\time-sync` | SYSTEM logon task: one SNTP sync, then exits (no Windows Time service) |
 
 - Log: `C:\Windows\Setup\Scripts\PostInstall.log`.
 - If the first logon was offline, run **gamer11 post-install** from Start. Every step can safely run again.
