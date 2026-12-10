@@ -359,6 +359,55 @@ New-G11Shortcut -Path "$Programs\oc\CS2 SpikeWatch.lnk" -Target $ps -Arguments "
 "CS2 bench in $bench, SpikeWatch in $spike"
 '@ }
 
+    @{ Id='pi.scewin'; When=@{ PostInstall='On' }; Source='ab3lkaizen/SCEHUB method (SCEWIN from MSI Center) + jrathlev/InnoUnpacker innounp-2 ui_2_2_14'
+       Note='AMI SCEWIN to C:\Tools\SCEWIN with SCEHUB''s Export.bat, taken out of the official MSI Center download (about 570 MB; only when SCEWIN is not there yet). MSI changes that file with every release, so it cannot be pinned: SCEWIN_64.exe must carry a valid AMI signature instead. Import.bat is left out on purpose: import only the blocks for one setting, never a whole export'
+       Script=@'
+$dir = "$Tools\SCEWIN"
+if (Test-Path -LiteralPath "$dir\SCEWIN_64.exe") { "SCEWIN already in $dir"; return }
+$w = "$env:TEMP\g11-scewin"
+if (Test-Path -LiteralPath $w) { Remove-Item -LiteralPath $w -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $w | Out-Null
+try {
+    # SCEHUB's own DL_SCEWIN.exe uses innoextract 1.9, which cannot read MSI's Inno Setup 6.7 installers; innounp-2 can.
+    Get-G11File -Url 'https://github.com/jrathlev/InnoUnpacker-Windows-GUI/releases/download/ui_2_2_14/innounp-2.zip' -OutFile "$w\innounp-2.zip" -Sha256 '078DDB005AA17E669F0B5545980BFF92200F7401418174172DCA0D75F9E5D8F0'
+    Expand-Archive -LiteralPath "$w\innounp-2.zip" -DestinationPath "$w\innounp" -Force
+    $iu = "$w\innounp\innounp.exe"
+    function Expand-G11Inno([string]$Exe, [string]$Out, [string[]]$Mask = @()) {
+        $r = & $iu -x -b -q -y -o "-d$Out" $Exe @Mask 2>&1
+        if ($LASTEXITCODE -ne 0) { throw "innounp failed on $(Split-Path $Exe -Leaf): $($r | Select-Object -Last 2)" }
+    }
+    Invoke-WebRequest -Uri 'https://download.msi.com/uti_exe/desktop/MSI-Center.zip' -OutFile "$w\MSI-Center.zip" -UseBasicParsing -TimeoutSec 1800
+    Expand-Archive -LiteralPath "$w\MSI-Center.zip" -DestinationPath "$w\mc" -Force
+    $setup = Get-ChildItem -LiteralPath "$w\mc" -Filter 'MSI Center_*.exe' | Sort-Object Name | Select-Object -Last 1
+    if (-not $setup) { throw 'MSI Center installer not found in MSI-Center.zip' }
+    Expand-G11Inno $setup.FullName "$w\x1" '*.appxbundle'
+    $bundle = Get-ChildItem -LiteralPath "$w\x1" -Recurse -Filter '*.appxbundle' | Select-Object -First 1
+    if (-not $bundle) { throw 'appxbundle not found in the MSI Center installer' }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::OpenRead($bundle.FullName)
+    try { $e = $z.Entries | Where-Object { $_.Name -match '_x64\.appx$' } | Select-Object -First 1
+          if (-not $e) { throw 'x64 appx not found in the bundle' }
+          [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$w\mc.appx", $true) } finally { $z.Dispose() }
+    $z = [IO.Compression.ZipFile]::OpenRead("$w\mc.appx")
+    try { $e = $z.Entries | Where-Object { $_.FullName -match 'Package/MSI(%20| )Center(%20| )SDK\.exe$' } | Select-Object -First 1
+          if (-not $e) { throw 'MSI Center SDK.exe not found in the appx' }
+          [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$w\sdk.exe", $true) } finally { $z.Dispose() }
+    Expand-G11Inno "$w\sdk.exe" "$w\x2"
+    $eng = Get-ChildItem -LiteralPath "$w\x2" -Recurse -Filter 'Engine Lib_*.exe' | Sort-Object Name | Select-Object -Last 1
+    if (-not $eng) { throw 'Engine Lib installer not found in MSI Center SDK' }
+    Expand-G11Inno $eng.FullName "$w\x3"
+    $exe = Get-ChildItem -LiteralPath "$w\x3" -Recurse -Filter 'SCEWIN_64.exe' | Sort-Object FullName | Select-Object -Last 1
+    if (-not $exe) { throw 'SCEWIN_64.exe not found in Engine Lib' }
+    $sig = Get-AuthenticodeSignature -LiteralPath $exe.FullName
+    if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'American Megatrends|AMI US HOLDINGS') { throw "SCEWIN_64.exe signature not valid/AMI ($($sig.Status), $($sig.SignerCertificate.Subject))" }
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    foreach ($f in 'SCEWIN_64.exe', 'amifldrv64.sys', 'amigendrv64.sys') { Copy-Item -LiteralPath (Join-Path $exe.DirectoryName $f) -Destination $dir -Force }
+    Get-G11File -Url 'https://raw.githubusercontent.com/ab3lkaizen/SCEHUB/63452abfb854f2df3c2876a7a4a94b8dc11d9aeb/Export.bat' -OutFile "$dir\Export.bat" -Sha256 '0DE9EB29AEA2D9CAF617AEC23668A8A4E08B118BAC32CDE9092AD20573C6158B'
+    "SCEWIN $(Split-Path $exe.DirectoryName -Leaf) from $($setup.Name) -> $dir (signed by $($sig.SignerCertificate.Subject -replace ',.*'))"
+} finally { if (Test-Path -LiteralPath $w) { Remove-Item -LiteralPath $w -Recurse -Force -ErrorAction SilentlyContinue } }
+New-G11Shortcut -Path "$Programs\oc\SCEWIN export (stop FACEIT first).lnk" -Target "$dir\Export.bat" -RunAsAdmin
+'@ }
+
     @{ Id='pi.timesync'; When=@{ PostInstall='On' }; Source='postinstall\time-sync in this repo'
        Note='logon task (SYSTEM) that asks an NTP server for the time once, sets the clock and exits; works without the Windows Time service'
        Script=@'
