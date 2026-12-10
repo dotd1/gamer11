@@ -19,3 +19,4 @@ never stored here.
 Updating a config: change it here, commit, then put the new commit id in `$script:Base` in `catalog/60-postinstall.psd1`.
 
 Game and app settings that are backed up but not restored automatically are in `games/` and `apps/`; see `BACKUP.md`.
+| `reschange/*` | resolution presets, fastest-monitor adapter settings, CRU .bat files (see `reschange/README.md`) | `D:\reschange` (or `C:\Tools\reschange`) |

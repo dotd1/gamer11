@@ -417,5 +417,65 @@ Get-G11File -Url "$Base/time-sync/time-sync.ps1" -OutFile $f
 if (-not (Get-ScheduledTask -TaskName 'gamer11 time sync at logon' -ErrorAction SilentlyContinue)) { throw 'time sync task was not registered' }
 & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $f 2>&1   # sync now as well
 '@ }
+
+    @{ Id='pi.everything'; When=@{ PostInstall='On' }; Source='voidtools Everything 1.4.1.1032 x64'
+       Note='Everything search, installed for all users (settings in %APPDATA%\Everything, runs as administrator). Skipped when Everything is already installed'
+       Script=@'
+$dir = "$env:ProgramFiles\Everything"
+if (Test-Path -LiteralPath "$dir\Everything.exe") { "Everything already installed ($((Get-Item -LiteralPath "$dir\Everything.exe").VersionInfo.FileVersion))"; return }
+$setup = "$env:TEMP\Everything-1.4.1.1032.x64-Setup.exe"
+Get-G11File -Url 'https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe' -OutFile $setup -Sha256 'C42EFAD041D4C0BB4D4AC97AE7CBE89F153EC1FE078772392E749C7F5D5282D3'
+$p = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+if (-not (Test-Path -LiteralPath "$dir\Everything.exe")) { throw "Everything.exe not found after setup (exit $($p.ExitCode))" }
+# Same choices as the build PC: settings and database in %APPDATA%\Everything, run as administrator (no service).
+Get-Process Everything -ErrorAction SilentlyContinue | Stop-Process -Force
+Set-Content -LiteralPath "$dir\Everything.ini" -Encoding ascii -Value @(
+    '; Please make sure Everything is not running before modifying this file.', '[Everything]',
+    '; settings stored in %APPDATA%\Everything\Everything.ini', 'app_data=1', 'run_as_admin=1')
+'Everything installed'
+'@ }
+
+    @{ Id='pi.helium'; When=@{ PostInstall='On' }; Source='imputnet/helium-windows 0.23.1.1'
+       Note='Helium browser, per-user install (%LOCALAPPDATA%\imput\Helium) with its desktop and Start-menu shortcuts. Skipped when Helium is already installed, so a running browser is never touched'
+       Script=@'
+$exe = "$env:LOCALAPPDATA\imput\Helium\Application\chrome.exe"
+if ((Test-Path -LiteralPath $exe) -or (Test-Path -LiteralPath "$env:ProgramFiles\imput\Helium\Application\chrome.exe")) { 'Helium already installed'; return }
+$setup = "$env:TEMP\helium_0.23.1.1_x64-installer.exe"
+Get-G11File -Url 'https://github.com/imputnet/helium-windows/releases/download/0.23.1.1/helium_0.23.1.1_x64-installer.exe' -OutFile $setup -Sha256 'E681E3EBAD098F46E2BDAED4BAD57ECDFCB39EE3AFBBB7F85EBBA27CB3F98F2E'
+# NSIS wrapper around Chromium's setup.exe: /S = current user, no browser launch
+$p = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+if (-not (Test-Path -LiteralPath $exe)) { throw "Helium not found after setup (exit $($p.ExitCode))" }
+Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue
+'Helium installed'
+'@ }
+
+    @{ Id='pi.reschange'; When=@{ PostInstall='On' }; Source='postinstall\reschange in this repo + ToastyX CRU 1.5.3'
+       Note='resolution switching: D:\reschange (C:\Tools\reschange without a D: drive) with NV-SetRes presets 2560x1440 / 1280x960 @ 360 Hz, the fastest-monitor adapter-settings opener and CRU. Your CRU EDID exports (cru\1920x.exe, cru\960x.exe) are personal and not in the repo: they are kept on D:, and their shortcuts are made only when they are there'
+       Script=@'
+$dir = if (Test-Path -LiteralPath 'D:\') { 'D:\reschange' } else { "$Tools\reschange" }
+foreach ($f in 'open-fastest-monitor-adapter.bat', 'nvclp-reschange/NV-SetRes.ps1', 'nvclp-reschange/SetRes.bat', 'nvclp-reschange/2560x1440.bat', 'nvclp-reschange/1280x960.bat', 'cru/1920.bat', 'cru/960.bat') {
+    Get-G11File -Url "$Base/reschange/$f" -OutFile (Join-Path $dir ($f -replace '/', '\'))
+}
+# CRU itself (to make or change EDID exports) and restart64.exe, which the CRU .bat files use to restart the driver
+$need = @('CRU.exe', 'restart64.exe') | Where-Object { -not (Test-Path -LiteralPath "$dir\cru\$_") }
+if ($need) {
+    $zip = "$env:TEMP\cru-1.5.3.zip"
+    Get-G11File -Url 'https://www.monitortests.com/download/cru/cru-1.5.3.zip' -OutFile $zip -Sha256 '9201E9770B4D3D2512EE7F7F979127E4A73E8F6BF77865A8570D662BA72F88C8'
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::OpenRead($zip)
+    try { foreach ($n in $need) { $e = $z.Entries | Where-Object Name -eq $n | Select-Object -First 1
+          if (-not $e) { throw "$n not in cru-1.5.3.zip" }
+          [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$dir\cru\$n", $true); "CRU: $n" } } finally { $z.Dispose() }
+}
+New-G11Shortcut -Path "$dir\2560x1440 360Hz.lnk" -Target "$dir\nvclp-reschange\2560x1440.bat"
+New-G11Shortcut -Path "$dir\1280x960 360Hz.lnk" -Target "$dir\nvclp-reschange\1280x960.bat"
+New-G11Shortcut -Path "$dir\Display adapter settings (fastest monitor).lnk" -Target "$dir\open-fastest-monitor-adapter.bat"
+New-G11Shortcut -Path "$([Environment]::GetFolderPath('Desktop'))\Display adapter settings.lnk" -Target "$dir\open-fastest-monitor-adapter.bat"
+foreach ($r in '1920', '960') {
+    if (Test-Path -LiteralPath "$dir\cru\${r}x.exe") { New-G11Shortcut -Path "$dir\CRU EDID $r (restarts driver).lnk" -Target "$dir\cru\$r.bat" }
+    else { "cru\${r}x.exe not there: make the export with $dir\cru\CRU.exe (File > Export) to use cru\$r.bat" }
+}
+"resolution tools in $dir"
+'@ }
 )
 }

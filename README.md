@@ -70,6 +70,9 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 | CS2 bench + SpikeWatch (`pi.cs2tools`) | `games\cs2` in this repo + GameTechDev/PresentMon v1.10.0 and v2.6.1, NuGet `python` 3.12.8, SHA-256 | `C:\Tools\cs2\bench`, `C:\Tools\cs2\spikewatch`; SpikeWatch shortcut in **oc** |
 | SCEWIN (`pi.scewin`) | AMI SCEWIN taken out of the official MSI Center download (the [SCEHUB](https://github.com/ab3lkaizen/SCEHUB) method, unpacked with innounp-2 because SCEHUB's innoextract can't read MSI's current installer). MSI Center changes with every release, so instead of a pinned hash, `SCEWIN_64.exe` must have a valid AMI signature | `C:\Tools\SCEWIN` with SCEHUB's `Export.bat`; shortcut in **oc**. No `Import.bat`: import only the blocks for one setting |
 | time sync (`pi.timesync`) | `postinstall\time-sync` | SYSTEM logon task: one SNTP sync, then exits (no Windows Time service) |
+| Everything (`pi.everything`) | voidtools Everything 1.4.1.1032 x64 setup, SHA-256 | all users, settings in `%APPDATA%\Everything`, runs as admin; skipped if already installed |
+| Helium (`pi.helium`) | imputnet/helium-windows 0.23.1.1 installer, SHA-256 | per-user install with desktop + Start shortcuts; skipped if already installed |
+| reschange (`pi.reschange`) | `postinstall\reschange` + ToastyX CRU 1.5.3 (SHA-256) | `D:\reschange` (else `C:\Tools\reschange`): 2560x1440 / 1280x960 @ 360 Hz presets, fastest-monitor adapter settings (also on the desktop), CRU. Your EDID exports stay on D: |
 
 - Log: `C:\Windows\Setup\Scripts\PostInstall.log`.
 - If the first logon was offline, run **gamer11 post-install** from Start. Every step can safely run again.
