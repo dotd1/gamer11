@@ -6,3 +6,12 @@
 /vain/
 /*.zip
 /*.7z.*
+
+# oc and CS2 tools: local binaries and results
+oc/results/
+oc/SMUDebugTool/
+games/cs2/bench/results/
+games/cs2/bench/tools/
+games/cs2/spikewatch/spikes/
+games/cs2/spikewatch/PresentMon/
+__pycache__/
