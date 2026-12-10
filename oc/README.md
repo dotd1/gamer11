@@ -1,0 +1,31 @@
+# oc: CPU / GPU tuning and clock viewers
+
+Tested on a Ryzen 7 5700X3D (AM4, MSI X570) and an RTX 3060. Run everything from an **elevated** PowerShell.
+If an anti-cheat driver blocks hardware access (ZenStates scripts), stop it first (`sc.exe stop FACEIT`), never disable it.
+
+Put SMUDebugTool (for `ZenStates-Core.dll`) in `oc\SMUDebugTool\`, or pass `-ZenStatesDll` / set `ZENSTATES_DLL`.
+`oc\results\` and `oc\SMUDebugTool\` are ignored by git.
+
+## Change settings
+
+| Script | What it does |
+| --- | --- |
+| `cpu-co.ps1` | Read or set the live Curve Optimizer per core (`-Set -15`, `-PerCore "-20,-15,..."`). Live only, lost on reboot; refuses values outside -30..0. |
+| `co_search.py` | Steps CO more negative (`python co_search.py -15 -20 -25`), stress-tests each step with y-cruncher + HWiNFO + single-core hash checks + WHEA, stops at the first failure and restores the last good value. Set `YCRUNCHER` to your y-cruncher.exe. |
+| `ycruncher_hwinfo.py` | y-cruncher stress run while logging HWiNFO sensors (HWiNFO with Shared Memory Support on). |
+| `gpu-undervolt.ps1` | NVIDIA undervolt as "offset + clock cap": `-Apply` caps the core clock (default 1800 MHz) now and at every logon; you add a +offset (e.g. +150 MHz) to the VF curve in Vain Tools / Afterburner. `-Remove` undoes the cap. Set the offset back to 0 **before** removing the cap. |
+
+## View only (`view\`, changes nothing)
+
+| Script | Shows |
+| --- | --- |
+| `view\ram-timings.ps1` | DDR4 timings the memory controller is really running, per channel (tCL ... tRFC). Use it to check that BIOS timings applied. |
+| `view\gpu-clocks.ps1` | GPU core/memory clock, temperature, power, fan, load and what limits the clock, every second (`-Once`, `-CsvPath`). |
+| `cpu-co.ps1` (no arguments) | Current Curve Optimizer per core. |
+
+## Results on the test PC
+
+| Change | Result (CS2, 3 runs each, nothing else open) |
+| --- | --- |
+| CO -15 all cores | Stable (y-cruncher 10 min, 0 WHEA). -30 crashed in daily use. |
+| RTX 3060 cap 1800 MHz + 150 MHz curve offset | 84.7 -> 68.6 C, 128 -> 102 W, 548 -> 554 fps, 0 driver errors. Cap alone: only -1.6 C. |

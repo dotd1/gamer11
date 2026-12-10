@@ -206,4 +206,8 @@ lib\Image.psm1       hives, registry (with ownership handling), file removal, IS
 lib\Setup.psm1       first-boot scripts + answer file generator
 Apply-ToThisPC.ps1   apply one catalog file to the running Windows
 catalog\*.psd1       all tweaks as data, each with its win-config source
+oc\                  CPU Curve Optimizer and GPU undervolt scripts (oc\README.md)
+oc\view\             read-only viewers: live RAM timings, GPU clocks
+games\cs2\bench\     unattended CS2 benchmarks (A/B tests)
+games\cs2\spikewatch\ frame-spike watcher
 ```
