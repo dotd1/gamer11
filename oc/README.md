@@ -3,7 +3,10 @@
 Tested on a Ryzen 7 5700X3D (AM4, MSI X570) and an RTX 3060. Run everything from an **elevated** PowerShell.
 If an anti-cheat driver blocks hardware access (ZenStates scripts), stop it first (`sc.exe stop FACEIT`), never disable it.
 
-Put SMUDebugTool (for `ZenStates-Core.dll`) in `oc\SMUDebugTool\`, or pass `-ZenStatesDll` / set `ZENSTATES_DLL`.
+Post-install (`pi.oc`) puts these scripts in `C:\Tools\oc` with SMUDebugTool and ryzen-smu-cli next to them, y-cruncher in `C:\Tools\y-cruncher`,
+plus ZenTimings, CoreCycler, nvidiaProfileInspector and HWiNFO, with shortcuts in the Start menu folder **oc**.
+By hand: put SMUDebugTool (for `ZenStates-Core.dll`) in `oc\SMUDebugTool\`, or pass `-ZenStatesDll` / set `ZENSTATES_DLL`.
+For `cpu-loadtest.ps1`, turn on HWiNFO's REST API (Settings, port 8080).
 `oc\results\` and `oc\SMUDebugTool\` are ignored by git.
 
 ## Change settings

@@ -272,5 +272,101 @@ Register-ScheduledTask -TaskName 'FluentCleaner AutoClean' -Action $action -Trig
 New-G11Shortcut -Path "$Programs\FluentCleaner.lnk" -Target "$dir\FluentCleaner.Classic.exe" -RunAsAdmin
 'FluentCleaner installed, daily clean at 3:00 scheduled'
 '@ }
+
+    @{ Id='pi.oc'; When=@{ PostInstall='On' }; Source='oc\ in this repo + irusanov/SMUDebugTool v1.45, irusanov/ZenTimings v143.791, rawhide-kobayashi/ryzen-smu-cli 0.1.3, y-cruncher v0.8.7.9547b, sp00n/CoreCycler v0.11.0.3, Orbmu2k/nvidiaProfileInspector v3.0.2.3, winget REALiX.HWiNFO'
+       Note='oc scripts to C:\Tools\oc (view\ = read-only viewers) with the tools they use, plus ZenTimings, CoreCycler, nvidiaProfileInspector and HWiNFO with Start-menu shortcuts. Nothing is applied or started: CO, GPU cap and stress tests stay manual (stop the FACEIT driver before ZenStates tools)'
+       Script=@'
+$repo = $Base -replace '/postinstall$', ''
+$oc = "$Tools\oc"
+# Unpack a zip (or 7z, with Windows' bsdtar) into $Dest, replacing what was there. $Inner = folder inside the archive to take.
+function Expand-G11([string]$Archive, [string]$Dest, [string]$Inner = '') {
+    $x = "$env:TEMP\g11-expand"; if (Test-Path -LiteralPath $x) { Remove-Item -LiteralPath $x -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $x | Out-Null
+    if ($Archive -like '*.7z') {
+        # bsdtar skips a few files with non-ASCII names (unused digit samples) and then exits non-zero: check the result instead
+        Start-Process -FilePath "$env:SystemRoot\System32\tar.exe" -ArgumentList '-xf', "`"$Archive`"", '-C', "`"$x`"" -Wait -WindowStyle Hidden
+    } else { Expand-Archive -LiteralPath $Archive -DestinationPath $x -Force }
+    $src = if ($Inner) { Join-Path $x $Inner } else { $x }
+    if (-not (Test-Path -LiteralPath $src)) { throw "$Inner not found in $Archive" }
+    if (Test-Path -LiteralPath $Dest) { Remove-Item -LiteralPath $Dest -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Dest) | Out-Null
+    Move-Item -LiteralPath $src -Destination $Dest
+    if (Test-Path -LiteralPath $x) { Remove-Item -LiteralPath $x -Recurse -Force }
+}
+# Scripts from this repo, same commit as this post-install
+foreach ($f in 'README.md', 'bios-os-tweak-triage.md', 'cpu-co.ps1', 'co_search.py', 'ycruncher_hwinfo.py', 'co-at-startup.ps1', 'cpu-loadtest.ps1', 'gpu-undervolt.ps1',
+               'view/ram-timings.ps1', 'view/gpu-clocks.ps1', 'view/hwinfo-sensors.ps1') {
+    Get-G11File -Url "$repo/oc/$f" -OutFile (Join-Path $oc ($f -replace '/', '\'))
+}
+# ZenStates-Core.dll for cpu-co.ps1 / ram-timings.ps1 comes with SMUDebugTool (oc\SMUDebugTool\)
+Get-G11File -Url 'https://github.com/irusanov/SMUDebugTool/releases/download/v1.45/SMUDebugTool_v1.45.zip' -OutFile "$env:TEMP\SMUDebugTool_v1.45.zip" -Sha256 '9022B1604D6239DC21D97839C6D14575C0FF9E7D081ECBFF73F5FBAFE08593E4'
+Expand-G11 "$env:TEMP\SMUDebugTool_v1.45.zip" "$oc\SMUDebugTool"
+# ryzen-smu-cli for co-at-startup.ps1 (oc\ryzen-smu-cli\)
+Get-G11File -Url 'https://github.com/rawhide-kobayashi/ryzen-smu-cli/releases/download/0.1.3/ryzen-smu-cli-0.1.3.zip' -OutFile "$env:TEMP\ryzen-smu-cli-0.1.3.zip" -Sha256 '0131955F780566D43F464350C65DE7F929DD9CB57A583C401FE7545712E98FFB'
+Expand-G11 "$env:TEMP\ryzen-smu-cli-0.1.3.zip" "$oc\ryzen-smu-cli"
+# y-cruncher at the path co_search.py / ycruncher_hwinfo.py use by default
+Get-G11File -Url 'https://www.numberworld.org/y-cruncher/y-cruncher%20v0.8.7.9547b.zip' -OutFile "$env:TEMP\y-cruncher-0.8.7.9547b.zip" -Sha256 '3BE696C1CC44907F2EA73AAC35DE4A5D45048255308F34ED4410A743163A4F87'
+Expand-G11 "$env:TEMP\y-cruncher-0.8.7.9547b.zip" "$Tools\y-cruncher" 'y-cruncher v0.8.7.9547b'
+Get-G11File -Url 'https://github.com/irusanov/ZenTimings/releases/download/v143.791/ZenTimings_v143.791.zip' -OutFile "$env:TEMP\ZenTimings_v143.791.zip" -Sha256 'E3BA2FF40D2BF66680D974158842A3682A8B22256E11433225EE72102E1B3968'
+Expand-G11 "$env:TEMP\ZenTimings_v143.791.zip" "$Tools\ZenTimings"
+# CoreCycler keeps its logs and configs in its own folder: only unpack when this version is not there yet
+if (-not (Test-Path -LiteralPath "$Tools\CoreCycler\.g11-v0.11.0.3")) {
+    Get-G11File -Url 'https://github.com/sp00n/CoreCycler/releases/download/v0.11.0.3/CoreCycler-v0.11.0.3.7z' -OutFile "$env:TEMP\CoreCycler-v0.11.0.3.7z" -Sha256 '721ED2948B51A2FC7C60289ECB7CBF62057B22D54C4BA5DC70AC5A107FCC1A63'
+    Expand-G11 "$env:TEMP\CoreCycler-v0.11.0.3.7z" "$Tools\CoreCycler" 'CoreCycler-v0.11.0.3'
+    if (-not (Test-Path -LiteralPath "$Tools\CoreCycler\script-corecycler.ps1")) { throw 'CoreCycler did not unpack (script-corecycler.ps1 missing)' }
+    New-Item -ItemType File -Force -Path "$Tools\CoreCycler\.g11-v0.11.0.3" | Out-Null
+} else { 'CoreCycler v0.11.0.3 already there' }
+Get-G11File -Url 'https://github.com/Orbmu2k/nvidiaProfileInspector/releases/download/v3.0.2.3/nvidiaProfileInspector.zip' -OutFile "$env:TEMP\nvidiaProfileInspector-3.0.2.3.zip" -Sha256 'E2D12F0956377EFD0021BF5B1F63E5B05ECD6732A311274DB679DBE598AD4E61'
+Expand-G11 "$env:TEMP\nvidiaProfileInspector-3.0.2.3.zip" "$Tools\nvidiaProfileInspector"
+# HWiNFO: its site blocks scripted downloads of the portable zip, so the winget installer is used
+$hw = "$env:ProgramFiles\HWiNFO64\HWiNFO64.exe"
+if (-not (Test-Path -LiteralPath $hw)) {
+    $wg = Get-G11Winget
+    if (-not $wg) { throw 'winget is not available (HWiNFO not installed; the rest of this step is done)' }
+    & $wg install --id REALiX.HWiNFO --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-String
+    if (-not (Test-Path -LiteralPath $hw)) { throw "HWiNFO64.exe not found after winget install (winget exit $LASTEXITCODE)" }
+}
+$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+New-G11Shortcut -Path "$Programs\oc\ZenTimings.lnk" -Target "$Tools\ZenTimings\ZenTimings.exe" -RunAsAdmin
+New-G11Shortcut -Path "$Programs\oc\SMUDebugTool.lnk" -Target "$oc\SMUDebugTool\SMUDebugTool.exe" -RunAsAdmin
+New-G11Shortcut -Path "$Programs\oc\nvidiaProfileInspector.lnk" -Target "$Tools\nvidiaProfileInspector\nvidiaProfileInspector.exe" -RunAsAdmin
+New-G11Shortcut -Path "$Programs\oc\HWiNFO64.lnk" -Target $hw -RunAsAdmin
+New-G11Shortcut -Path "$Programs\oc\CoreCycler.lnk" -Target "$Tools\CoreCycler\Run CoreCycler.bat" -RunAsAdmin
+New-G11Shortcut -Path "$Programs\oc\RAM timings (live).lnk" -Target $ps -Arguments "-NoProfile -NoExit -ExecutionPolicy Bypass -File `"$oc\view\ram-timings.ps1`"" -WorkDir $oc -RunAsAdmin
+New-G11Shortcut -Path "$Programs\oc\GPU clocks (live).lnk" -Target $ps -Arguments "-NoProfile -NoExit -ExecutionPolicy Bypass -File `"$oc\view\gpu-clocks.ps1`"" -WorkDir $oc
+New-G11Shortcut -Path "$Programs\oc\oc scripts (PowerShell here).lnk" -Target $ps -Arguments '-NoProfile -NoExit -ExecutionPolicy Bypass' -WorkDir $oc -RunAsAdmin
+"oc scripts and tools in $oc and $Tools; Start menu folder 'oc'"
+'@ }
+
+    @{ Id='pi.cs2tools'; When=@{ PostInstall='On' }; Source='games\cs2 in this repo + GameTechDev/PresentMon v1.10.0 and v2.6.1, NuGet python 3.12.8'
+       Note='CS2 benchmark scripts (C:\Tools\cs2\bench, with PresentMon 1.10 and a private Python) and SpikeWatch (C:\Tools\cs2\spikewatch, with PresentMon 2.6.1). Nothing is started'
+       Script=@'
+$repo = $Base -replace '/postinstall$', ''
+$bench = "$Tools\cs2\bench"; $spike = "$Tools\cs2\spikewatch"
+foreach ($f in 'README.md', 'affinity_sweep.py', 'logon-bench.ps1', 'timer-ab-bench.ps1', 'gpu-uv-bench.ps1') { Get-G11File -Url "$repo/games/cs2/bench/$f" -OutFile "$bench\$f" }
+foreach ($f in 'README.md', 'cs2-spikewatch.ps1') { Get-G11File -Url "$repo/games/cs2/spikewatch/$f" -OutFile "$spike\$f" }
+Get-G11File -Url 'https://github.com/GameTechDev/PresentMon/releases/download/v1.10.0/PresentMon-1.10.0-x64.exe' -OutFile "$bench\tools\PresentMon-1.10.0-x64.exe" -Sha256 'E57A2F8EE1DE1EF1A5516D875F1B115E881943CD729FE9C5A2F88B1DC79A8A3B'
+Get-G11File -Url 'https://github.com/GameTechDev/PresentMon/releases/download/v2.6.1/PresentMon-2.6.1-x64.exe' -OutFile "$spike\PresentMon\PresentMon-2.6.1-x64.exe" -Sha256 '809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A'
+# The bench scripts look for tools\python-pkg\tools\python.exe (the NuGet "python" package: a full Python, no installer, not on PATH)
+if (-not (Test-Path -LiteralPath "$bench\tools\python-pkg\tools\python.exe")) {
+    Get-G11File -Url 'https://www.nuget.org/api/v2/package/python/3.12.8' -OutFile "$env:TEMP\python.3.12.8.zip" -Sha256 '406856BE971D957E0BEE7A5CEFE20A5EC78D70A495E9E33CD0E53D31FAEC049D'
+    Expand-Archive -LiteralPath "$env:TEMP\python.3.12.8.zip" -DestinationPath "$bench\tools\python-pkg" -Force
+    if (-not (Test-Path -LiteralPath "$bench\tools\python-pkg\tools\python.exe")) { throw 'python.exe missing after unpacking the NuGet package' }
+}
+$ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$pwsh = "$env:ProgramFiles\PowerShell\7\pwsh.exe"; if (Test-Path -LiteralPath $pwsh) { $ps = $pwsh }   # SpikeWatch keeps up better on PowerShell 7
+New-G11Shortcut -Path "$Programs\oc\CS2 SpikeWatch.lnk" -Target $ps -Arguments "-NoProfile -ExecutionPolicy Bypass -File `"$spike\cs2-spikewatch.ps1`"" -WorkDir $spike -RunAsAdmin
+"CS2 bench in $bench, SpikeWatch in $spike"
+'@ }
+
+    @{ Id='pi.timesync'; When=@{ PostInstall='On' }; Source='postinstall\time-sync in this repo'
+       Note='logon task (SYSTEM) that asks an NTP server for the time once, sets the clock and exits; works without the Windows Time service'
+       Script=@'
+$f = "$Tools\time-sync\time-sync.ps1"
+Get-G11File -Url "$Base/time-sync/time-sync.ps1" -OutFile $f
+& "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $f -Register 2>&1
+if (-not (Get-ScheduledTask -TaskName 'gamer11 time sync at logon' -ErrorAction SilentlyContinue)) { throw 'time sync task was not registered' }
+& "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $f 2>&1   # sync now as well
+'@ }
 )
 }
