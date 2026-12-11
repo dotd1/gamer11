@@ -7,6 +7,28 @@
     "rules": {
       "values": {},
       "keys": {
+        "aces.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "AimLab_tb.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "ApplicationFrameHost.exe": {
           "values": {
             "AffinityMask": "qword:1"
@@ -16,6 +38,28 @@
         "backgroundTaskHost.exe": {
           "values": {
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "BF2042.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "cod.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -77,8 +121,8 @@
         "deadlock.exe": {
           "values": {
             "BoostEnabled": "dword:1",
-            "ThreadDirector": "dword:1",
             "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
             "PriorityClass": "dword:128",
             "EcoQoS": "dword:0",
             "AffinityMask": "qword:254"
@@ -105,6 +149,17 @@
             }
           }
         },
+        "DeltaForceClient-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "denuvo-anti-cheat-update-service.exe": {
           "values": {
             "BoostEnabled": "dword:0",
@@ -122,8 +177,8 @@
         "Discovery.exe": {
           "values": {
             "BoostEnabled": "dword:1",
-            "ThreadDirector": "dword:1",
             "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
             "PriorityClass": "dword:128",
             "EcoQoS": "dword:0",
             "AffinityMask": "qword:254"
@@ -133,6 +188,17 @@
         "dllhost.exe": {
           "values": {
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "dota2.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -171,6 +237,17 @@
           },
           "keys": {}
         },
+        "EscapeFromTarkov.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "fontdrvhost.exe": {
           "values": {
             "AffinityMask": "qword:1"
@@ -184,21 +261,21 @@
           },
           "keys": {}
         },
-        "FortniteClient-Win64-Shipping.exe": {
-          "values": {
-            "BoostEnabled": "dword:1",
-            "ThreadDirector": "dword:1",
-            "GpuPriority": "dword:4",
-            "PriorityClass": "dword:128",
-            "EcoQoS": "dword:0",
-            "AffinityMask": "qword:254"
-          },
-          "keys": {}
-        },
         "FortniteClient-Win64-Shipping_EAC_EOS.exe": {
           "values": {
             "BoostEnabled": "dword:0",
             "ThreadDirector": "dword:3"
+          },
+          "keys": {}
+        },
+        "FortniteClient-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -212,8 +289,8 @@
         "FPSAimTrainer-Win64-Shipping.exe": {
           "values": {
             "BoostEnabled": "dword:1",
-            "ThreadDirector": "dword:1",
             "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
             "PriorityClass": "dword:128",
             "EcoQoS": "dword:0",
             "AffinityMask": "qword:254"
@@ -260,9 +337,53 @@
           },
           "keys": {}
         },
+        "HaloInfinite.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "HuntGame.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "League of Legends.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "low_audio_latency.exe": {
           "values": {
             "BoostEnabled": "dword:0"
+          },
+          "keys": {}
+        },
+        "Marvel-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -309,8 +430,19 @@
         "osu!.exe": {
           "values": {
             "BoostEnabled": "dword:1",
-            "ThreadDirector": "dword:1",
             "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "Overwatch.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
             "PriorityClass": "dword:128",
             "EcoQoS": "dword:0",
             "AffinityMask": "qword:254"
@@ -321,6 +453,61 @@
           "values": {
             "BoostEnabled": "dword:0",
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "PioneerGame.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "Polaris-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "r5apex_dx12.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "r5apex.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "RainbowSix.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -355,9 +542,53 @@
             }
           }
         },
+        "RobloxPlayerBeta.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "RocketLeague.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "RuntimeBroker.exe": {
           "values": {
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "RustClient.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
+        "SC2_x64.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -421,6 +652,17 @@
           },
           "keys": {}
         },
+        "StreetFighter6.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "taskhostw.exe": {
           "values": {
             "AffinityMask": "qword:1"
@@ -430,6 +672,17 @@
         "TextInputHost.exe": {
           "values": {
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "tf_win64.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -449,6 +702,17 @@
         "TrustedInstaller.exe": {
           "values": {
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "TslGame.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
@@ -483,6 +747,17 @@
           },
           "keys": {}
         },
+        "VALORANT-Win64-Shipping.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
+          },
+          "keys": {}
+        },
         "window-switcher.exe": {
           "values": {
             "BoostEnabled": "dword:0",
@@ -505,6 +780,17 @@
         "WmiPrvSE.exe": {
           "values": {
             "AffinityMask": "qword:1"
+          },
+          "keys": {}
+        },
+        "WorldOfTanks.exe": {
+          "values": {
+            "BoostEnabled": "dword:1",
+            "GpuPriority": "dword:4",
+            "ThreadDirector": "dword:1",
+            "PriorityClass": "dword:128",
+            "EcoQoS": "dword:0",
+            "AffinityMask": "qword:254"
           },
           "keys": {}
         },
