@@ -40,7 +40,7 @@ function Mock([string]$case) { $f = "$T\mock-$case.ps1"; [IO.File]::WriteAllText
 
 switch -Wildcard ($Part) {
     'hang' { # two Helium installers at once hang: take the lock away and shorten the limit to see the limit work
-        [IO.File]::WriteAllText("$T\Install-Browser.ps1", $auth.Replace('Gamer11BrowserInstaller', "'+`$PID+'").Replace('Wait-Setup $p 10', 'Wait-Setup $p 1')); $Part = 'both-Helium' }
+        [IO.File]::WriteAllText("$T\Install-Browser.ps1", $auth.Replace("'Local\Gamer11BrowserInstaller'", '"Local\g11$PID"').Replace('Wait-Setup $p 10', 'Wait-Setup $p 1')); $Part = 'both-Helium' }
     'gui-*' { $i = @{ 'gui-thorium' = 0; 'gui-helium' = 1 }[$Part]; $w = Open-Gui "$T\Install-Browser.ps1" $i; Follow @{} 'is installed\.|not installed\.$' 150; Temp; Post $w 0x10; Start-Sleep 2; "  windows after closing: $(@(Wins).Count)" }
     'open-*' {
         $n = @{ 'open-thorium' = 'Thorium'; 'open-helium' = 'Helium' }[$Part]
