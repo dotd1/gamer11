@@ -45,7 +45,8 @@ if ($Part -like 'cli-*') {
     $w = $null; for ($k = 0; $k -lt 60 -and -not $w; $k++) { Start-Sleep -Milliseconds 500; $w = Wins | Where-Object { $_.Current.Name -eq 'Install a browser' } | Select-Object -First 1 }
     if (-not $w) { throw 'window not found' }
     Start-Sleep 1; Shot 'window' $w
-    Click $w "Install or update $target"
+    $btns = @($w.FindAll('Descendants', $all) | Where-Object { $_.Current.ClassName -match 'BUTTON' })
+    "buttons: $($btns.Count)"; [void][T.U]::PostMessage([IntPtr]$btns[@('Thorium', 'Helium', 'SkyKakapo').IndexOf($target)].Current.NativeWindowHandle, 0xF5, [IntPtr]::Zero, [IntPtr]::Zero)
     $seen = @{}; $sw = [Diagnostics.Stopwatch]::StartNew()
     while ($sw.Elapsed.TotalSeconds -lt 150) {
         foreach ($x in @(Wins)) { try {

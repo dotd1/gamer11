@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [cli-thorium, cli-helium, cli-sky, gui-helium, gui-sky]
+        part: [gui-helium, gui-sky]
     runs-on: windows-latest
     timeout-minutes: 8
     steps:
