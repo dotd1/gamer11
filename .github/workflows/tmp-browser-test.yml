@@ -9,15 +9,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [cli-thorium, cli-helium, cli-sky, gui]
+        part: [cli-thorium, cli-helium, cli-sky, gui-helium, gui-sky]
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: ./.github/tmp-test.ps1 -Part ${{ matrix.part }}
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: out-${{ matrix.part }}
-          path: out

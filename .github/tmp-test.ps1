@@ -14,6 +14,8 @@ Get-Content out\postinstall.log
 $lnk = "$([Environment]::GetFolderPath('Desktop'))\Install a browser.lnk"
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk); "LNK $($s.TargetPath) $($s.Arguments) icon=$($s.IconLocation)"
 $tool = 'C:\Tools\Install-Browser.ps1'
+# Test machines share an address, so its anonymous API allowance is often used up: sign in for the test copy only
+$src = [IO.File]::ReadAllText($tool); [IO.File]::WriteAllText($tool, $src.Replace('-UserAgent $UA -TimeoutSec 30', '-UserAgent $UA -TimeoutSec 30 -Headers @{ Authorization = "Bearer $env:GH_TOKEN" }'))
 if ($Part -like 'cli-*') {
     $b = @{ 'cli-thorium' = 'Thorium'; 'cli-helium' = 'Helium'; 'cli-sky' = 'SkyKakapo' }[$Part]
     & $ps -NoProfile -ExecutionPolicy Bypass -File $tool -List
@@ -29,29 +31,32 @@ if ($Part -like 'cli-*') {
         $ErrorActionPreference = 'Continue'; & $ps -NoProfile -ExecutionPolicy Bypass -File C:\Tools\bad.ps1 -Browser $b 2>&1 | Out-String; "tampered exit $LASTEXITCODE"
     }
 } else {
+    $target = @{ 'gui-helium' = 'Helium'; 'gui-sky' = 'SkyKakapo' }[$Part]
     Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
-    function Shot([string]$n) { $r = [Windows.Forms.SystemInformation]::VirtualScreen; $m = New-Object Drawing.Bitmap $r.Width, $r.Height; $g = [Drawing.Graphics]::FromImage($m); $g.CopyFromScreen($r.Location, [Drawing.Point]::Empty, $r.Size); $m.Save("$PWD\out\$n.png") }
-    function Texts($w) { ($w.FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) -join ' | ' }
-    Shot 'desktop'
+    Add-Type -Namespace T -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
+    $AE = [Windows.Automation.AutomationElement]; $all = [Windows.Automation.Condition]::TrueCondition
+    function Shot([string]$n, $el) { $r = $el.Current.BoundingRectangle; $m = New-Object Drawing.Bitmap ([int]$r.Width), ([int]$r.Height); $g = [Drawing.Graphics]::FromImage($m)
+        $g.CopyFromScreen([int]$r.X, [int]$r.Y, 0, 0, $m.Size); $ms = New-Object IO.MemoryStream; $m.Save($ms, [Drawing.Imaging.ImageFormat]::Png); "IMG:${n}:$([Convert]::ToBase64String($ms.ToArray()))" }
+    function Wins { $AE::RootElement.FindAll('Children', $all) | Where-Object { $_.Current.ClassName -match '^WindowsForms|^#32770' } }
+    function Texts($w) { ($w.FindAll('Descendants', $all) | ForEach-Object { $_.Current.Name } | Where-Object { $_ }) -join ' | ' }
+    function Click($w, [string]$name) { $b = $w.FindAll('Descendants', $all) | Where-Object { $_.Current.Name -like $name } | Select-Object -First 1
+        "click '$($b.Current.Name)'"; [void][T.U]::PostMessage([IntPtr]$b.Current.NativeWindowHandle, 0xF5, [IntPtr]::Zero, [IntPtr]::Zero) }
     Start-Process $lnk
-    $cond = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, 'Install a browser')
-    $w = $null; for ($k = 0; $k -lt 60 -and -not $w; $k++) { Start-Sleep -Milliseconds 500
-        $w = [Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $cond) | Where-Object { $_.Current.ClassName -like 'WindowsForms*' } | Select-Object -First 1 }
-    if (-not $w) { Shot 'nowindow'; throw 'window not found' }
-    Start-Sleep 1; Texts $w; Shot 'window'
-    $bc = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, 'Install or update Helium')
-    $btn = $w.FindFirst('Descendants', $bc)
-    # Invoke blocks until the click handler ends, so do it from another process
-    $job = Start-Job { Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-        $r = [Windows.Automation.AutomationElement]::RootElement
-        $b = $r.FindFirst('Descendants', (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, 'Install or update Helium')))
-        $b.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() }
-    $last = ''; $shots = 0
-    for ($k = 0; $k -lt 400; $k++) {
-        $t = Texts $w; if ($t -ne $last) { "[$k] $t"; $last = $t; if ($t -match 'Downloading' -and $shots -lt 2) { $shots++; Start-Sleep -Milliseconds 700; Shot "downloading$shots" } }
-        if ($t -match 'is installed\.|not installed\.') { break }
+    $w = $null; for ($k = 0; $k -lt 60 -and -not $w; $k++) { Start-Sleep -Milliseconds 500; $w = Wins | Where-Object { $_.Current.Name -eq 'Install a browser' } | Select-Object -First 1 }
+    if (-not $w) { throw 'window not found' }
+    Start-Sleep 1; Shot 'window' $w
+    Click $w "Install or update $target"
+    $seen = @{}; $sw = [Diagnostics.Stopwatch]::StartNew()
+    while ($sw.Elapsed.TotalSeconds -lt 150) {
+        foreach ($x in @(Wins)) { try {
+            $t = Texts $x; $key = $x.Current.Name + ($t -replace '[\d.,/]+ MB', '')
+            if (-not $seen[$key]) { $seen[$key] = 1; "[$([int]$sw.Elapsed.TotalSeconds)s] <$($x.Current.Name)> $t"; Start-Sleep -Milliseconds 600; Shot "w$($seen.Count)" $x
+                if ($t -match 'Install stable') { Click $x 'Install stable*' } elseif ($x.Current.Name -eq 'SkyKakapo Updater') { Click $x 'OK' } }
+        } catch { "gone: $($_.Exception.Message)" } }
+        if ((Texts $w) -match 'is installed\.|not installed\.') { break }
         Start-Sleep -Milliseconds 300
     }
-    Start-Sleep 1; Shot 'done'
+    "end: $(Texts $w)"; Shot 'done' $w
 }
 Stop-Transcript | Out-Null
+exit 0

@@ -68,7 +68,11 @@ function Get-Latest([string]$Name) {
     $b = $Browsers[$Name]
     $found = foreach ($repo in $b.Repos) {
         # Assigned first: Windows PowerShell passes a JSON array down the pipeline as one object.
-        $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=10" -UserAgent $UA -TimeoutSec 30
+        try { $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=10" -UserAgent $UA -TimeoutSec 30 }
+        catch {
+            if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -in 403, 429) { throw 'GitHub allows 60 lookups an hour without signing in, and they are used up. Try again in an hour.' }
+            throw "Could not reach GitHub: $($_.Exception.Message)"
+        }
         foreach ($r in $releases) {
             if ($r.draft -or $r.prerelease -or $r.tag_name -notmatch '^[Mv]?(\d+(?:\.\d+){1,3})$') { continue }
             $version = [version]$Matches[1]
