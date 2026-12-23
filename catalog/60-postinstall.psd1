@@ -88,7 +88,7 @@ New-G11Shortcut -Path "$Startup\Vain Tools.lnk" -Target $vt
 # The playbook removes the Start menu package. Here only the two programs are renamed (*.exe.g11off), so the package
 # stays registered and it can be undone by renaming them back. (An Image File Execution Options "Debugger" does not
 # work: Windows starts both through app activation, which ignores it.) A cumulative update that replaces the files
-# turns them on again; run this step again after one. Only done when Vain Start is there to take over the Win key.
+# turns them on again; pi.reapply then runs this step again. Only done when Vain Start is there to take over the Win key.
 $vs = "$env:ProgramFiles\vain\Vain Start.exe"
 if (-not (Test-Path -LiteralPath $vs)) { throw "Vain Start not found ($vs): leaving the Windows Start menu on. Run pi.vain first." }
 $vk = 'HKCU:\Software\VainTools'
@@ -142,6 +142,85 @@ foreach ($id in $missing) {
 }
 $still = @($want.Keys | Where-Object { -not (Get-AppxPackage -Name $want[$_] -ErrorAction SilentlyContinue) } | ForEach-Object { $want[$_] })
 if ($still) { throw "not installed yet: $($still -join ', ') (the Microsoft Store may need a sign-in or a moment after the first boot)" }
+'@ }
+
+    @{ Id='pi.runtimes'; When=@{ PostInstall='On' }; Source='Microsoft: aka.ms/vc14 permalinks + DirectX End-User Runtimes (June 2010), download id 8109'
+       Note='Visual C++ v14 runtime (2015 and later, x64 + x86) and the DirectX June 2010 libraries (d3dx9, XInput 1.3, XAudio 2.7) that older games need. Downloaded from Microsoft, installed, installers deleted. The Visual C++ links always serve the newest version, so they cannot be pinned: every file must carry a valid Microsoft signature instead'
+       Script=@'
+$w = "$env:SystemRoot\Temp\g11-runtimes"   # no spaces, and only administrators can change files in it
+function Get-G11MsInstaller([string]$Url, [string]$OutFile) {
+    Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing -TimeoutSec 900
+    $sig = Get-AuthenticodeSignature -LiteralPath $OutFile
+    if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '^CN=Microsoft Corporation,') { throw "$(Split-Path $OutFile -Leaf): no valid Microsoft signature ($($sig.Status))" }
+}
+function Get-G11VcVersion([string]$Arch) {
+    foreach ($k in "HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\$Arch", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\$Arch") {
+        $r = Get-ItemProperty -LiteralPath $k -ErrorAction SilentlyContinue
+        if ($r -and $r.Installed -eq 1) { return [version]("$($r.Version)".TrimStart('v')) }
+    }
+}
+function Get-G11MissingDx {
+    foreach ($d in 'System32', 'SysWOW64') { foreach ($f in 'd3dx9_43.dll', 'd3dx10_43.dll', 'd3dx11_43.dll', 'D3DCompiler_43.dll', 'xinput1_3.dll', 'XAudio2_7.dll') {
+        if (-not (Test-Path -LiteralPath "$env:SystemRoot\$d\$f")) { "$d\$f" }
+    } }
+}
+$vcMin = [version]'14.44'   # last Visual Studio 2022 runtime; anything older is updated
+if (Test-Path -LiteralPath $w) { Remove-Item -LiteralPath $w -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $w | Out-Null
+try {
+    foreach ($arch in 'x64', 'x86') {
+        $have = Get-G11VcVersion $arch
+        if ($have -and $have -ge $vcMin) { "Visual C++ $arch $have already installed"; continue }
+        Get-G11MsInstaller "https://aka.ms/vc14/vc_redist.$arch.exe" "$w\vc_redist.$arch.exe"
+        $p = Start-Process -FilePath "$w\vc_redist.$arch.exe" -ArgumentList '/install /quiet /norestart' -Wait -PassThru
+        if ($p.ExitCode -notin 0, 1638, 3010) { throw "vc_redist.$arch.exe failed (exit $($p.ExitCode))" }   # 1638: newer one there, 3010: done, wants a restart
+        $have = Get-G11VcVersion $arch
+        if (-not $have) { throw "Visual C++ $arch not found after setup (exit $($p.ExitCode))" }
+        "Visual C++ $arch $have installed$(if ($p.ExitCode -eq 3010) { ' (restart to finish)' })"
+    }
+    if (Get-G11MissingDx) {
+        Get-G11MsInstaller 'https://download.microsoft.com/download/8/4/a/84a35bf1-dafe-4ae8-82af-ad2ae20b6b14/directx_Jun2010_redist.exe' "$w\directx_Jun2010_redist.exe"
+        New-Item -ItemType Directory -Force -Path "$w\dx" | Out-Null
+        $p = Start-Process -FilePath "$w\directx_Jun2010_redist.exe" -ArgumentList "/Q /C /T:$w\dx" -Wait -PassThru
+        if (-not (Test-Path -LiteralPath "$w\dx\DXSETUP.exe")) { throw "DirectX package did not unpack (exit $($p.ExitCode))" }
+        $p = Start-Process -FilePath "$w\dx\DXSETUP.exe" -ArgumentList '/silent' -Wait -PassThru
+        $missing = @(Get-G11MissingDx)
+        if ($missing) { throw "DirectX setup (exit $($p.ExitCode)) left out: $($missing -join ', ')" }
+        'DirectX June 2010 libraries installed'
+    } else { 'DirectX June 2010 libraries already installed' }
+} finally {
+    Remove-Item -LiteralPath $w -Recurse -Force -ErrorAction SilentlyContinue
+    if (Test-Path -LiteralPath $w) { "could not delete $w yet; the next run does" } else { 'installers deleted' }
+}
+'@ }
+
+    @{ Id='pi.nvtelemetry'; When=@{ PostInstall='On' }; Source='BlitzStock (NVIDIA telemetry)'
+       Note='NVIDIA driver telemetry off: two registry values, the NvTm* scheduled tasks and the old telemetry service. No driver file is touched. Without an NVIDIA driver it does nothing; pi.reapply runs it again after each driver install'
+       Script=@'
+$drv = 'HKLM:\SYSTEM\CurrentControlSet\Services\nvlddmkm'
+if (-not (Test-Path -LiteralPath $drv)) { 'no NVIDIA driver installed, nothing to do'; return }
+foreach ($v in @(@('HKLM:\SOFTWARE\NVIDIA Corporation\NvControlPanel2\Client', 'OptInOrOutPreference'), @("$drv\Global\Startup", 'SendTelemetryData'))) {
+    if (-not (Test-Path -LiteralPath $v[0])) { New-Item -Path $v[0] -Force | Out-Null }
+    Set-ItemProperty -LiteralPath $v[0] -Name $v[1] -Value 0 -Type DWord
+    "$($v[1]) = 0"
+}
+Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -match '^NvTm(Mon|Rep)' -and $_.State -ne 'Disabled' } |
+    ForEach-Object { $_ | Disable-ScheduledTask | Out-Null; "disabled task $($_.TaskName)" }
+if (Get-Service -Name NvTelemetryContainer -ErrorAction SilentlyContinue) {   # older drivers only
+    Set-Service -Name NvTelemetryContainer -StartupType Disabled
+    Stop-Service -Name NvTelemetryContainer -Force -ErrorAction SilentlyContinue
+    'NvTelemetryContainer disabled'
+}
+'@ }
+
+    @{ Id='pi.reapply'; When=@{ PostInstall='On' }; Source='postinstall\reapply in this repo; idea from BlitzStock'
+       Note='logon task that compares the Windows build and NVIDIA driver version with the last ones it saw and, when either changed, runs pi.vainstart and pi.nvtelemetry again and disables the telemetry tasks setup had disabled'
+       Script=@'
+$dir = "$env:SystemRoot\Setup\Scripts"
+Get-G11File -Url "$Base/PostInstall.ps1" -OutFile "$dir\Reapply-PostInstall.ps1"   # the steps it runs, same commit as this script
+Get-G11File -Url "$Base/reapply/reapply-after-update.ps1" -OutFile "$dir\Reapply-AfterUpdate.ps1"
+& "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "$dir\Reapply-AfterUpdate.ps1" -Register 2>&1
+if (-not (Get-ScheduledTask -TaskName 'gamer11 re-apply after update' -ErrorAction SilentlyContinue)) { throw 're-apply task was not registered' }
 '@ }
 
     @{ Id='pi.timerset'; When=@{ PostInstall='On' }; Source='OtaK/timertool-rs v0.4.0'
