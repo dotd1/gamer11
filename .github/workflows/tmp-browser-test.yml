@@ -1,0 +1,23 @@
+name: tmp-browser-test
+on:
+  push:
+    branches: [claude/project-thread-a5dzho]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [cli-thorium, cli-helium, cli-sky, gui]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./.github/tmp-test.ps1 -Part ${{ matrix.part }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.part }}
+          path: out
