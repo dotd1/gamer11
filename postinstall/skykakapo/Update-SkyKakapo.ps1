@@ -243,14 +243,18 @@ function Get-File([string]$url, [string]$out, [string]$label) {
         # The task says when the download is over; the events only move the progress bar. An event can already be gone
         # from the queue when it is removed ("Event with identifier ... does not exist"), which must not stop the update.
         $task = $wc.DownloadFileTaskAsync([uri]$url, $out)
+        $got = 0L; $idle = [Diagnostics.Stopwatch]::StartNew()
         while (-not $task.IsCompleted) {
             [System.Windows.Forms.Application]::DoEvents()
             foreach ($e in @(Get-Event -SourceIdentifier skyProg -ErrorAction SilentlyContinue)) {
                 $a = $e.SourceEventArgs
+                if ($a.BytesReceived -gt $got) { $got = $a.BytesReceived; $idle.Restart() }
                 $bar.Value = [Math]::Min(100, [Math]::Max(0, $a.ProgressPercentage))
                 $pct.Text = '{0:N1} / {1:N1} MB' -f ($a.BytesReceived / 1MB), ($a.TotalBytesToReceive / 1MB)
                 Remove-Event -EventIdentifier $e.EventIdentifier -ErrorAction SilentlyContinue
             }
+            # This window has no close button, so a dead connection must not keep it open forever.
+            if ($idle.Elapsed.TotalSeconds -gt 60) { $wc.CancelAsync(); throw 'Download failed: nothing received for 60 seconds.' }
             Start-Sleep -Milliseconds 50
         }
     }

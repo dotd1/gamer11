@@ -63,16 +63,21 @@ function Get-Installed([string]$Name) {
     }
 }
 
+function Get-SkyBuild { [string](Get-Content -LiteralPath "$SkyRoot\installed-build.txt" -ErrorAction SilentlyContinue | Select-Object -First 1) }
+
 # Newest full release that has the installer for this PC: version, url, SHA-256.
 function Get-Latest([string]$Name) {
     $b = $Browsers[$Name]
     $found = foreach ($repo in $b.Repos) {
-        # Assigned first: Windows PowerShell passes a JSON array down the pipeline as one object.
-        try { $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=10" -UserAgent $UA -TimeoutSec 30 }
-        catch {
-            if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -in 403, 429) { throw 'GitHub allows 60 lookups an hour without signing in, and they are used up. Try again in an hour.' }
-            throw "Could not reach GitHub: $($_.Exception.Message)"
-        }
+        $json = [IO.Path]::GetTempFileName()
+        try {
+            Save-File "https://api.github.com/repos/$repo/releases?per_page=10" $json $null
+            # Assigned first: Windows PowerShell passes a JSON array down the pipeline as one object.
+            $releases = [IO.File]::ReadAllText($json) | ConvertFrom-Json
+        } catch {
+            if ($_.Exception.Message -match '\((403|429)\)') { throw 'GitHub allows 60 lookups an hour without signing in, and they are used up. Try again in an hour.' }
+            throw "Could not look up $Name on GitHub: $($_.Exception.Message)"
+        } finally { Remove-Item -LiteralPath $json -Force -ErrorAction SilentlyContinue }
         foreach ($r in $releases) {
             if ($r.draft -or $r.prerelease -or $r.tag_name -notmatch '^[Mv]?(\d+(?:\.\d+){1,3})$') { continue }
             $version = [version]$Matches[1]
@@ -86,16 +91,29 @@ function Get-Latest([string]$Name) {
     $new
 }
 
+# Waits for a network task while the window stays usable. Gives up when it takes too long or the window is closed.
+function Wait-Net($Task, [Net.HttpWebRequest]$Request, [int]$Seconds) {
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    while (-not $Task.IsCompleted) {
+        if ($Gui) { [Windows.Forms.Application]::DoEvents() }
+        if ($script:Cancel) { $Request.Abort(); throw 'Cancelled.' }
+        if ($sw.Elapsed.TotalSeconds -gt $Seconds) { $Request.Abort(); throw "The connection stalled (nothing received for $Seconds seconds)." }
+        [void][Threading.Tasks.Task]::WaitAny(@($Task), 50)
+    }
+    if ($Task.IsFaulted) { throw $Task.Exception.GetBaseException().Message }
+    $Task.Result
+}
+
 # Download in blocks, so the window stays usable. $OnProgress gets (bytes done, bytes total).
 function Save-File([string]$Url, [string]$OutFile, [scriptblock]$OnProgress) {
     $req = [Net.HttpWebRequest]::Create($Url)
-    $req.UserAgent = $UA; $req.Timeout = 30000; $req.ReadWriteTimeout = 60000
-    $res = $req.GetResponse()
+    $req.UserAgent = $UA
+    $res = Wait-Net $req.GetResponseAsync() $req 30
     try {
         $in = $res.GetResponseStream(); $out = [IO.File]::Create($OutFile)
         try {
             $buf = New-Object byte[] 262144; $done = 0L
-            while (($n = $in.Read($buf, 0, $buf.Length)) -gt 0) {
+            while (($n = Wait-Net $in.ReadAsync($buf, 0, $buf.Length) $req 60) -gt 0) {
                 $out.Write($buf, 0, $n); $done += $n
                 if ($OnProgress) { & $OnProgress $done $res.ContentLength }
                 if ($script:Cancel) { throw 'Cancelled.' }
@@ -116,6 +134,7 @@ function Install-Browser([string]$Name, [scriptblock]$OnStatus, [scriptblock]$On
     if ($Name -eq 'SkyKakapo') {
         if (-not (Test-Path -LiteralPath $SkyUpdater)) { throw "$SkyUpdater is missing. Run `"gamer11 post-install`" from Start to get it." }
         & $OnStatus 'Checking for the newest SkyKakapo...'
+        $before = Get-SkyBuild
         # Picking it here overrides an earlier "Skip this version" in the updater.
         Remove-Item -LiteralPath "$SkyRoot\skipped-build.txt" -Force -ErrorAction SilentlyContinue
         $psArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$SkyUpdater`" -NoPrerelease " + $(if ($Gui) { '-ShowUpToDate' } else { '-Unattended' })
@@ -124,7 +143,10 @@ function Install-Browser([string]$Name, [scriptblock]$OnStatus, [scriptblock]$On
         $code = Wait-Setup (Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $psArgs -NoNewWindow -PassThru)
         if ($code -ne 0) { throw "The SkyKakapo updater failed. Details: $SkyRoot\update.log" }
         $v = Get-Installed $Name
-        if ($v) { return "SkyKakapo $v is installed." } else { return 'SkyKakapo was not installed.' }
+        if (-not $v) { return 'SkyKakapo was not installed.' }
+        # Unchanged: already the newest, or the update was put off (dialog closed, or SkyKakapo was open).
+        if ((Get-SkyBuild) -eq $before) { return "SkyKakapo stays at $v." }
+        return "SkyKakapo $v is installed."
     }
 
     $b = $Browsers[$Name]
