@@ -72,6 +72,7 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 | time sync (`pi.timesync`) | `postinstall\time-sync` | SYSTEM logon task: one SNTP sync, then exits (no Windows Time service) |
 | Everything (`pi.everything`) | voidtools Everything 1.4.1.1032 x64 setup, SHA-256 | all users, settings in `%APPDATA%\Everything`, runs as admin; skipped if already installed |
 | Helium (`pi.helium`) | imputnet/helium-windows 0.23.1.1 installer, SHA-256 | per-user install with desktop + Start shortcuts; skipped if already installed |
+| Install a browser (`pi.browsers`) | newest release at the moment you pick it: Thorium (gz83/thorium, which Alex313031/Thorium-Win links to), Helium (imputnet/helium-windows) or SkyKakapo (`Update-SkyKakapo.ps1`). Checked against the publisher's SHA-256; Helium also needs a valid imput LLC signature. Thorium is not signed | desktop shortcut **Install a browser**; installs nothing until you pick. Picking an installed browser updates it |
 | reschange (`pi.reschange`) | `postinstall\reschange` + ToastyX CRU 1.5.3 (SHA-256) | `D:\reschange` (else `C:\Tools\reschange`): 2560x1440 / 1280x960 @ 360 Hz presets, fastest-monitor adapter settings (also on the desktop), CRU. Your EDID exports stay on D: |
 
 - Log: `C:\Windows\Setup\Scripts\PostInstall.log`.

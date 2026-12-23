@@ -453,6 +453,16 @@ Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue
 'Helium installed'
 }
 
+Step 'pi.browsers' {
+Get-G11File -Url "$Base/browsers/Install-Browser.ps1" -OutFile "$Tools\Install-Browser.ps1"
+Get-G11File -Url "$Base/skykakapo/Update-SkyKakapo.ps1" -OutFile "$Tools\Update-SkyKakapo.ps1"   # Install-Browser.ps1 uses it for SkyKakapo
+# Not as administrator: all three install for the current user.
+$lnk = "$([Environment]::GetFolderPath('Desktop'))\Install a browser.lnk"
+New-G11Shortcut -Path $lnk -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Tools\Install-Browser.ps1`"" -WorkDir $Tools
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+$s.IconLocation = "$env:SystemRoot\System32\shell32.dll,13"; $s.WindowStyle = 7; $s.Save()   # globe icon, console minimized
+}
+
 Step 'pi.reschange' {
 $dir = if (Test-Path -LiteralPath 'D:\') { 'D:\reschange' } else { "$Tools\reschange" }
 foreach ($f in 'open-fastest-monitor-adapter.bat', 'nvclp-reschange/NV-SetRes.ps1', 'nvclp-reschange/SetRes.bat', 'nvclp-reschange/2560x1440.bat', 'nvclp-reschange/1280x960.bat', 'cru/1920.bat', 'cru/960.bat') {

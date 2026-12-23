@@ -449,6 +449,18 @@ Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue
 'Helium installed'
 '@ }
 
+    @{ Id='pi.browsers'; When=@{ PostInstall='On' }; Source='postinstall\browsers in this repo; Alex313031/Thorium-Win + gz83/thorium, imputnet/helium-windows, Update-SkyKakapo.ps1'
+       Note='desktop shortcut "Install a browser": pick Thorium, Helium or SkyKakapo and it downloads and installs the newest version at that moment. Nothing is installed by this step. Newest versions cannot be pinned, so the script checks each download against the publisher''s SHA-256 (Helium also its signature)'
+       Script=@'
+Get-G11File -Url "$Base/browsers/Install-Browser.ps1" -OutFile "$Tools\Install-Browser.ps1"
+Get-G11File -Url "$Base/skykakapo/Update-SkyKakapo.ps1" -OutFile "$Tools\Update-SkyKakapo.ps1"   # Install-Browser.ps1 uses it for SkyKakapo
+# Not as administrator: all three install for the current user.
+$lnk = "$([Environment]::GetFolderPath('Desktop'))\Install a browser.lnk"
+New-G11Shortcut -Path $lnk -Target "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Arguments "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$Tools\Install-Browser.ps1`"" -WorkDir $Tools
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+$s.IconLocation = "$env:SystemRoot\System32\shell32.dll,13"; $s.WindowStyle = 7; $s.Save()   # globe icon, console minimized
+'@ }
+
     @{ Id='pi.reschange'; When=@{ PostInstall='On' }; Source='postinstall\reschange in this repo + ToastyX CRU 1.5.3'
        Note='resolution switching: D:\reschange (C:\Tools\reschange without a D: drive) with NV-SetRes presets 2560x1440 / 1280x960 @ 360 Hz, the fastest-monitor adapter-settings opener and CRU. Your CRU EDID exports (cru\1920x.exe, cru\960x.exe) are personal and not in the repo: they are kept on D:, and their shortcuts are made only when they are there'
        Script=@'
