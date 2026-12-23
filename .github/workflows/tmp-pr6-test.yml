@@ -1,0 +1,25 @@
+name: tmp-pr6-probe
+on: { push: { branches: ['claude/project-thread-tili3d'] } }
+permissions: { contents: read }
+jobs:
+  win:
+    strategy: { fail-fast: false, matrix: { os: [windows-2025, windows-2022] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - shell: powershell
+        run: |
+          $ErrorActionPreference='Continue'
+          Get-CimInstance Win32_ComputerSystem | fl Model,HypervisorPresent,TotalPhysicalMemory,NumberOfLogicalProcessors
+          Get-CimInstance Win32_Processor | fl Name,VirtualizationFirmwareEnabled,VMMonitorModeExtensions,SecondLevelAddressTranslationExtensions
+          Get-WindowsFeature *Hyper* | ft Name,InstallState
+          Get-Service vmms,vmcompute -EA SilentlyContinue | ft Name,Status
+          Get-Volume | ft DriveLetter,Size,SizeRemaining
+          try { New-VM -Name p -Generation 2 -MemoryStartupBytes 1GB -NoVHD -EA Stop | Out-Null; Start-VM p -EA Stop; Start-Sleep 5; Get-VM p | ft Name,State,Uptime } catch { "VM: $_" }
+          foreach ($u in 'https://go.microsoft.com/fwlink/?linkid=2334167&clcid=0x409&culture=en-us&country=us','https://go.microsoft.com/fwlink/?linkid=2289031&clcid=0x409&culture=en-us&country=us') { curl.exe -sIL $u | Select-String '^HTTP|^location|^content-length' }
+          exit 0
+  lin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: ls -l /dev/kvm; nproc; free -g; df -h / /mnt
