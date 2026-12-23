@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [gui-helium, gui-sky]
+        part: [quiet, plain, verbose]
     runs-on: windows-latest
     timeout-minutes: 8
     steps:
