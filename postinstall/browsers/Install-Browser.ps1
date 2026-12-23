@@ -73,7 +73,7 @@ function Get-Latest([string]$Name) {
         try {
             Save-File "https://api.github.com/repos/$repo/releases?per_page=10" $json $null
             # Assigned first: Windows PowerShell passes a JSON array down the pipeline as one object.
-            $releases = [IO.File]::ReadAllText($json) | ConvertFrom-Json
+            try { $releases = [IO.File]::ReadAllText($json) | ConvertFrom-Json } catch { throw 'the answer was not from GitHub. Does this network need a sign-in page first?' }
         } catch {
             if ($_.Exception.Message -match '\((403|429)\)') { throw 'GitHub allows 60 lookups an hour without signing in, and they are used up. Try again in an hour.' }
             throw "Could not look up $Name on GitHub: $($_.Exception.Message)"

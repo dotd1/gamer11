@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [open-thorium, open-helium, sky-d, sky-open, net, net-gui, sky-net, user, path]
+        part: [open-thorium, open-helium, sky-open, net-gui, sky-net, user]
     runs-on: windows-latest
     timeout-minutes: 14
     steps:

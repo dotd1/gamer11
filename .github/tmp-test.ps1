@@ -16,7 +16,7 @@ Add-Type -Namespace T -Name U -MemberDefinition '[DllImport("user32.dll")] publi
 $all = [Windows.Automation.Condition]::TrueCondition
 function Wins { [Windows.Automation.AutomationElement]::RootElement.FindAll('Children', $all) | Where-Object { $_.Current.ClassName -match '^WindowsForms|^#32770' -and $_.Current.Name -match '^Install a browser$|^SkyKakapo' } }
 function Desc($w) { $w.FindAll('Descendants', $all) }
-function Texts($w) { (Desc $w | ForEach-Object { $_.Current.Name } | Where-Object { $_ } | Select-Object -Last 4) -join ' | ' }
+function Texts($w) { (Desc $w | ForEach-Object { $_.Current.Name } | Where-Object { $_ -and $_ -notmatch '^(System|Minimize|Maximize|Close|Thorium|Helium|SkyKakapo|Chromium .*|Firefox-based.*)$' }) -join ' | ' }
 function Post($el, [int]$m) { [void][T.U]::PostMessage([IntPtr]$el.Current.NativeWindowHandle, $m, [IntPtr]::Zero, [IntPtr]::Zero) }
 function Open-Gui([string]$File, [int]$Button) {
     Start-Process $ps -ArgumentList "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$File`""
@@ -48,7 +48,7 @@ switch -Wildcard ($Part) {
         Run "$T\Install-Browser.ps1" "-Browser $n"; Reg $n; Temp
         "still open after update: $(-not $b.HasExited)"; Get-ChildItem (Split-Path $exe) | ForEach-Object { "  $($_.Name) $($_.VersionInfo.ProductVersion)" }
         Get-Process | Where-Object { $_.Path -eq $exe -or $_.Path -like (Join-Path (Split-Path $exe) 'old_*') } | Stop-Process -Force; Start-Sleep 3
-        $b = Start-Process $exe '--no-first-run about:blank' -PassThru; Start-Sleep 8; "reopened: $(-not $b.HasExited), $(((Get-Item $exe).VersionInfo.ProductVersion)); dlls loaded from: $((Get-Process -Id $b.Id).Modules | Where-Object ModuleName -eq 'chrome.dll' | ForEach-Object FileName)"
+        $b = Start-Process $exe '--no-first-run about:blank' -PassThru; Start-Sleep 8; "reopened: $(@(Get-Process | Where-Object Path -eq $exe).Count) processes, $(((Get-Item $exe).VersionInfo.ProductVersion)); dlls loaded from: $((Get-Process | Where-Object Path -eq $exe | Select-Object -First 1).Modules | Where-Object ModuleName -eq 'chrome.dll' | ForEach-Object FileName)"
         Run "$T\Install-Browser.ps1" '-List'
     }
     'sky-d' {
@@ -77,9 +77,9 @@ switch -Wildcard ($Part) {
         'nothing new: '; Post @(Desc $w | Where-Object { $_.Current.ClassName -match 'BUTTON' })[2] 0xF5; Follow @{ 'Nothing newer' = 'OK'; 'up to date' = 'OK'; 'Latest stable' = 'OK' } 'NEVER' 8
     }
     'net' { Server
-        foreach ($c in 'limit', 'badjson', 'nodigest', 'prerelease', 'noassets', 'missing', 'err500', 'cut', 'corrupt', 'offline', 'dns', 'stallapi', 'stall') { "== $c"; Run (Mock $c) '-Browser Thorium' }
+        foreach ($c in 'badjson') { "== $c"; Run (Mock $c) '-Browser Thorium' }
         Temp; Reg 'Thorium' }
-    'net-gui' { Server
+    'net-gui' { Server; Run (Mock 'badjson') '-Browser Thorium'
         '== stalled download: window must stay alive and close at once'; $w = Open-Gui (Mock 'stall') 0; Follow @{} 'Downloading' 15; Start-Sleep 3
         $r = [IntPtr]::Zero; $ok = [T.U]::SendMessageTimeout([IntPtr]$w.Current.NativeWindowHandle, 0, [IntPtr]::Zero, [IntPtr]::Zero, 2, 1000, [ref]$r); "  answers within 1s: $($ok -ne [IntPtr]::Zero)"
         $sw = [Diagnostics.Stopwatch]::StartNew(); Post $w 0x10; while (@(Wins).Count -and $sw.Elapsed.TotalSeconds -lt 70) { Start-Sleep -Milliseconds 200 }; "  closed after $([int]$sw.Elapsed.TotalMilliseconds) ms"; Start-Sleep 1; Temp
@@ -96,7 +96,7 @@ switch -Wildcard ($Part) {
         $pw = 'G11!' + [guid]::NewGuid().ToString('N').Substring(0, 12); $s = ConvertTo-SecureString $pw -AsPlainText -Force
         New-LocalUser g11test -Password $s | Out-Null; Add-LocalGroupMember Users g11test -EA 0; & icacls $T /grant 'g11test:(OI)(CI)M' | Out-Null
         $c = New-Object Management.Automation.PSCredential("$env:COMPUTERNAME\g11test", $s)
-        [IO.File]::WriteAllText("$T\u.ps1", "`$env:TEMP = `$env:TMP = `"`$env:LOCALAPPDATA\Temp`"; New-Item -ItemType Directory -Force `$env:TEMP | Out-Null; `"user `$env:USERNAME admin=`$(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')) `$env:LOCALAPPDATA`"`nforeach (`$b in 'Helium', 'Thorium', 'SkyKakapo') { try { & C:\Tools\Install-Browser.ps1 -Browser `$b 6>&1 } catch { `"ERROR `$_`" } }`n& C:\Tools\Install-Browser.ps1 -List | Out-String`nGet-ChildItem ([Environment]::GetFolderPath('Desktop')) | % Name`n(Get-ChildItem `$env:TEMP -Filter 'g11-browser-*').Count")
+        [IO.File]::WriteAllText("$T\u.ps1", "`$env:GH_TOKEN = '$env:GH_TOKEN'; foreach (`$k in 'Startup', 'Desktop', 'Programs') { [void][Environment]::GetFolderPath(`$k, 'Create') }; `$env:TEMP = `$env:TMP = `"`$env:LOCALAPPDATA\Temp`"; New-Item -ItemType Directory -Force `$env:TEMP | Out-Null; `"user `$env:USERNAME admin=`$(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')) `$env:LOCALAPPDATA`"`nforeach (`$b in 'Helium', 'Thorium', 'SkyKakapo') { try { & C:\Tools\Install-Browser.ps1 -Browser `$b 6>&1 } catch { `"ERROR `$_`" } }`n& C:\Tools\Install-Browser.ps1 -List | Out-String`nGet-ChildItem ([Environment]::GetFolderPath('Desktop')) | % Name`n(Get-ChildItem `$env:TEMP -Filter 'g11-browser-*').Count")
         $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -Command `"& C:\Tools\u.ps1 *> C:\Tools\u.txt`"" -Credential $c -LoadUserProfile -WorkingDirectory $T -PassThru; [void]$p.Handle; "finished: $($p.WaitForExit(600000)) code $($p.ExitCode)"; Get-Content "$T\u.txt" | Where-Object { $_ -match '\S' }
     }
     'path' {
