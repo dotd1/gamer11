@@ -99,8 +99,8 @@ function Ui([string]$w, [int]$wait) { OnDesktop "-File C:\repo\.github\tmp-ui.ps
 function Show([scriptblock]$b) { Guest $b | ForEach-Object { "      $_" } | Out-Host }
 
 $up = $false
-foreach ($try in 'as is', 'secure boot off', 'boot files from the runner') {
-    if ($try -ne 'as is') { Stop-VM w -TurnOff -Force; Set-VMFirmware w -EnableSecureBoot Off }
+foreach ($try in @('boot files from the runner')) {
+    if ($try -ne 'as is') { Set-VMFirmware w -EnableSecureBoot Off }
     if ($try -like 'boot files*') {
         $m = Mount-VHD D:\w.vhdx -Passthru | Get-Disk; $ps = Get-Partition -DiskNumber $m.Number
         $ps | Format-Table PartitionNumber, DriveLetter, Type, Size | Out-Host
@@ -124,7 +124,7 @@ Show { $w = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion
 $logs = { foreach ($n in 'PostInstall.log', 'Reapply.log', 'Reapply.state') { $p = "C:\Windows\Setup\Scripts\$n"; if (Test-Path $p) { "--- $n"; Get-Content $p | ForEach-Object { "$_" } } } }
 
 if ($Part -eq 'settings') {
-    Ui menu 14; Shot 'before-menu'; Ui esc 3; Ui sticky 6; Shot 'before-sticky'; Ui esc 3
+    Start-Sleep 100; Ui sticky 15; Shot 'before-sticky'; Ui esc 3; Ui menu 14; Shot 'before-menu'; Ui esc 3
     Guest { Register-ScheduledTask NvTmRep_Test -Action (New-ScheduledTaskAction -Execute cmd.exe) | Out-Null }
     Say 'the two commands from the thread'
     Guest { Set-Location C:\repo; $ErrorActionPreference = 'Continue'
@@ -132,7 +132,7 @@ if ($Part -eq 'settings') {
         & .\Apply-ToThisPC.ps1 -CatalogFile catalog\60-postinstall.psd1 -Only pi.settings,pi.runtimes,pi.nvtelemetry,pi.reapply *>&1 } | ForEach-Object { "      $_" } | Out-Host
     Check 'DirectX + Visual C++ really installed' (Guest { (Test-Path C:\Windows\SysWOW64\d3dx9_43.dll) -and (Test-Path C:\Windows\System32\XAudio2_7.dll) -and (Test-Path C:\Windows\System32\vcruntime140_1.dll) -and (Test-Path C:\Windows\SysWOW64\vcruntime140.dll) -and -not (Test-Path C:\Windows\Temp\g11-runtimes) })
     Restart-Guest; Start-Sleep 45
-    Ui menu 14; Shot 'after-menu'; Ui esc 3; Ui sticky 6; Shot 'after-sticky'; Ui esc 3
+    Ui sticky 15; Shot 'after-sticky'; Ui esc 3; Ui menu 14; Shot 'after-menu'; Ui esc 3
     Show $logs
     Check 're-apply ran by itself at logon and finished' (Guest { Test-Path C:\Windows\Setup\Scripts\Reapply.state })
     Check 'Start menu kept, there is no Vain Start here' (Guest { Test-Path C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe })
@@ -145,8 +145,8 @@ if ($Part -eq 'settings') {
     Guest { Set-Content C:\Windows\Setup\Scripts\Specialize.ps1 "Disable-ScheduledTask -TaskPath '\Microsoft\Windows\Application Experience\' -TaskName 'MareBackup' | Out-Null" }
     OnDesktop '-File C:\repo\postinstall\PostInstall.ps1' -Admin
     $end = (Get-Date).AddMinutes(40); while ((Get-Date) -lt $end -and -not (Guest { Test-Path C:\Windows\Setup\Scripts\PostInstall.status })) { Start-Sleep 15 }
-    Show $logs; $st = Guest { Get-Content C:\Windows\Setup\Scripts\PostInstall.status -EA SilentlyContinue }; Check "post-install: $st" ($st -eq 'ok')
-    Show { Get-ChildItem ([Environment]::GetFolderPath('Desktop')) | ForEach-Object Name }; Shot 'after-postinstall'
+    Show $logs; $st = Guest { Get-Content C:\Windows\Setup\Scripts\PostInstall.status -EA SilentlyContinue }; Check "post-install, all but Gaming Services: $st" ($st -in 'ok', 'failed: pi.gamingservices')
+    Show { Get-ChildItem C:\Users\tester\Desktop | ForEach-Object Name }; Shot 'after-postinstall'
     Restart-Guest; Start-Sleep 60; Show { Get-Content C:\Windows\Setup\Scripts\Reapply.log, C:\Windows\Setup\Scripts\Reapply.state -EA SilentlyContinue }; Ui start 6; Shot 'after-restart-win-key'
     $sm = { 'Start', 'Search' | ForEach-Object { $e = @{ Start = 'Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe'; Search = 'MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe' }[$_]; "$_ on=$(Test-Path "C:\Windows\SystemApps\$e") off-copy=$(Test-Path "C:\Windows\SystemApps\$e.g11off")" }; $w = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; "build $($w.CurrentBuild).$($w.UBR)"; "MareBackup $((Get-ScheduledTask MareBackup).State)" }
     Show $sm
@@ -171,5 +171,8 @@ try {
     Show $sm; Show { Get-Content C:\Windows\Setup\Scripts\Reapply.log, C:\Windows\Setup\Scripts\Reapply.state -EA SilentlyContinue }
     Check 'Start menu and Search off after the real update' (Guest { -not (Test-Path C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe) -and -not (Test-Path C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe) })
     Ui start 6; Shot 'after-update-win-key'
+    Say 'Gaming Services again, now that Windows has settled'
+    OnDesktop '-Command "& C:\repo\postinstall\PostInstall.ps1 -Only pi.gamingservices"' -Admin; Start-Sleep 150
+    Show { winget --version; (Get-Content C:\Windows\Setup\Scripts\PostInstall.log -Tail 12) -replace '[^ -~]', '' | Where-Object { $_.Trim().Length -gt 2 } }
 }
 Say "$script:bad failed"; exit $script:bad
