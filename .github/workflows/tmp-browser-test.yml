@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [quiet, plain, verbose]
+        part: [cli-thorium, gui-thorium, gui-sky]
     runs-on: windows-latest
     timeout-minutes: 8
     steps:

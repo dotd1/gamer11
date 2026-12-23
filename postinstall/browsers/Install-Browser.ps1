@@ -44,7 +44,7 @@ $ThoriumBuild = if ([Gamer11.Native]::IsProcessorFeaturePresent(40)) { 'AVX2' } 
 $Browsers = [ordered]@{
     Thorium   = @{ About = "Chromium tuned for speed ($ThoriumBuild build for this CPU)"
                    Repos = 'Alex313031/Thorium-Win', 'gz83/thorium'; File = "^thorium_${ThoriumBuild}_mini_installer\.exe$"
-                   Arguments = '--do-not-launch-chrome' }
+                   Arguments = '--silent --do-not-launch-chrome' }   # without --silent its setup window waits for clicks
     Helium    = @{ About = 'Chromium without Google, with an ad blocker'
                    Repos = @('imputnet/helium-windows'); File = '^helium_[\d.]+_x64-installer\.exe$'
                    Arguments = '/S'; Signer = 'O=imput LLC,' }
@@ -120,7 +120,8 @@ function Install-Browser([string]$Name, [scriptblock]$OnStatus, [scriptblock]$On
         Remove-Item -LiteralPath "$SkyRoot\skipped-build.txt" -Force -ErrorAction SilentlyContinue
         $psArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$SkyUpdater`" -NoPrerelease " + $(if ($Gui) { '-ShowUpToDate' } else { '-Unattended' })
         if (Test-Path -LiteralPath "$SkyProfile\prefs.js") { $psArgs += " -ProfilePath `"$SkyProfile`"" }
-        $code = Wait-Setup (Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $psArgs -WindowStyle Hidden -PassThru)
+        # -NoNewWindow, not -WindowStyle Hidden: Windows would hide the updater's own dialog as well.
+        $code = Wait-Setup (Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $psArgs -NoNewWindow -PassThru)
         if ($code -ne 0) { throw "The SkyKakapo updater failed. Details: $SkyRoot\update.log" }
         $v = Get-Installed $Name
         if ($v) { return "SkyKakapo $v is installed." } else { return 'SkyKakapo was not installed.' }
