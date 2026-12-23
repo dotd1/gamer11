@@ -54,6 +54,9 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 
 | Tool | Where it comes from | Your settings |
 | --- | --- | --- |
+| Visual C++ + DirectX runtimes (`pi.runtimes`) | Microsoft: the newest Visual C++ v14 (2015 and later) x64 + x86, and the DirectX June 2010 libraries. The Visual C++ links change with every release, so each file must have a valid Microsoft signature instead of a pinned hash | none; skipped when already installed. The installers are deleted afterwards |
+| NVIDIA telemetry off (`pi.nvtelemetry`) | two registry values, the `NvTmMon*` / `NvTmRep*` scheduled tasks and the old telemetry service | no driver file is touched; does nothing without an NVIDIA driver |
+| re-apply after updates (`pi.reapply`) | `postinstall\reapply` | logon task, see "After a Windows update" |
 | Vain Tools (Toolbox, Governor, Start, Shell) | official `VainUpdater.exe` from flashhez/VainTools, pinned commit + SHA-256 | Vain Governor rules (`postinstall/vain/VainGovernor.reg`, profile vainv3); Vain Start replaces the Windows Start menu and Search (see below) |
 | TimerSet | OtaK/timertool-rs v0.4.0, SHA-256 | starts at logon with `-t 5065` (your best sweep value) |
 | Timer sweep | `postinstall/timer-res` | copied to `C:\Tools\timer-res`, never run automatically |
@@ -89,15 +92,26 @@ and nothing is deleted. The Windows Search service is disabled and the taskbar s
 starts them through app activation, which ignores it.) Explorer tries to start them a few times after the rename,
 then stops.
 
-A cumulative update that replaces either file turns it on again: run the step again
-(`.\Apply-ToThisPC.ps1 -CatalogFile catalog\60-postinstall.psd1 -Only pi.vainstart`).
+A cumulative update that replaces either file turns it on again; `pi.reapply` (below) then renames it again.
 
-To undo, in an elevated PowerShell, then sign out and back in:
+To undo, in an elevated PowerShell, then sign out and back in (the last line keeps `pi.reapply` from doing it again):
 
 ```powershell
 foreach ($e in "$env:SystemRoot\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe", "$env:SystemRoot\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe") { Rename-Item "$e.g11off" (Split-Path $e -Leaf); icacls $e /setowner 'NT SERVICE\TrustedInstaller' }
 Set-Service WSearch -StartupType AutomaticDelayedStart; Start-Service WSearch
+Add-Content "$env:SystemRoot\Setup\Scripts\Reapply.skip" 'pi.vainstart'
 ```
+
+#### After a Windows update (`pi.reapply`)
+
+At each logon, the task **gamer11 re-apply after update** compares the Windows build and the NVIDIA driver version with
+the ones it last ran for. If both are the same it exits. If either changed, it runs `pi.vainstart` and
+`pi.nvtelemetry` again and disables any telemetry task from setup that is enabled again. It uses copies saved in
+`C:\Windows\Setup\Scripts`, so it downloads nothing. Log: `Reapply.log` in that folder.
+
+- Leave a step out: add its Id on a line of `C:\Windows\Setup\Scripts\Reapply.skip`.
+- Run it now, or remove it (elevated): `C:\Windows\Setup\Scripts\Reapply-AfterUpdate.ps1 -Force`, or `-Unregister`.
+- Not covered: services, policies, and WebView2 files (`WebView2=Remove`). Run `Apply-ToThisPC.ps1` for those.
 
 ### Updates
 
@@ -168,6 +182,10 @@ No mode deletes Windows Update services. That is what makes nano11 unserviceable
   - Desktop only: the ACPI WMI driver (`WmiAcpi`) off, so RGB, fan and overclocking utilities (e.g. Ryzen Master)
     can no longer talk to the motherboard firmware
   - Nothing that FACEIT AC checks is touched: TPM, Secure Boot, IOMMU / DMA protection, virtualization, VBS.
+- **Everyday settings** (`catalog\47-windows-settings.psd1`):
+  - classic right-click menu, file extensions shown
+  - the Sticky Keys, Toggle Keys and Filter Keys keyboard shortcuts off
+  - other sounds keep their volume during calls, no automatic app archiving
 - **Deliberately untouched:** Game Mode, fullscreen optimizations, MMCSS, timer, kernel and scheduler "tweaks".
   The win-config research shows no gain over Windows 11 defaults.
 
@@ -186,6 +204,7 @@ profile value, `-Only` limits it to some entry Ids (wildcards allowed):
 ```powershell
 .\Apply-ToThisPC.ps1 -Override @{ WebView2 = 'Remove' } -Only wv2.*                  # remove WebView2 + EdgeUpdate
 .\Apply-ToThisPC.ps1 -CatalogFile catalog\60-postinstall.psd1 -Only pi.vainstart   # Start menu + Search off
+.\Apply-ToThisPC.ps1 -CatalogFile catalog\47-windows-settings.psd1                 # everyday settings
 ```
 
 A Windows update can put the inbox WebView2 copy (`System32\Microsoft-Edge-Webview`) back; run the first line again.
