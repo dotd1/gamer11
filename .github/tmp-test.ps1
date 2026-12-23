@@ -85,7 +85,8 @@ switch -Wildcard ($Part) {
         $sw = [Diagnostics.Stopwatch]::StartNew(); Post $w 0x10; while (@(Wins).Count -and $sw.Elapsed.TotalSeconds -lt 70) { Start-Sleep -Milliseconds 200 }; "  closed after $([int]$sw.Elapsed.TotalMilliseconds) ms"; Start-Sleep 1; Temp
         '== error shows, then the window works again'; $w = Open-Gui (Mock 'cut') 0; Follow @{ 'stopped early|closed|Could not' = 'OK' } 'was not installed' 20; Start-Sleep 1; Follow @{ '.' = 'OK' } 'Thorium was not installed' 5
         "  buttons enabled: $(@(Desc $w | Where-Object { $_.Current.ClassName -match 'BUTTON' -and $_.Current.IsEnabled }).Count) of 3"
-        '== second window at the same time'; $w2 = Open-Gui (Mock 'stall2') 0; Start-Sleep 2; "  windows: $(@(Wins).Count)" }
+        '== second window at the same time'; Start-Process $ps -ArgumentList "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $T\mock-cut.ps1"; Start-Sleep 4; Follow @{ 'already open' = 'OK' } 'already open' 6; Start-Sleep 1; "  windows: $(@(Wins).Count)"
+        Get-CimInstance Win32_Process | Where-Object CommandLine -match 'mock-cut' | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 1; $w = Open-Gui (Mock 'cut') 0; "  opens again after being killed: $([bool]$w)" }
     'sky-net' { Server
         foreach ($c in 'cut', 'stall', 'corrupt', 'missing') { "== $c"
             [IO.File]::WriteAllText("$T\Update-SkyKakapo.ps1", [IO.File]::ReadAllText("$PWD\postinstall\skykakapo\Update-SkyKakapo.ps1").Replace('$url = "$SfFiles$([uri]::EscapeUriString($target.Path))/download"', "`$url = 'http://127.0.0.1:8099/$c/file'"))

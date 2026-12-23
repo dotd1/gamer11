@@ -167,7 +167,11 @@ function Install-Browser([string]$Name, [scriptblock]$OnStatus, [scriptblock]$On
             if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notlike "*$($b.Signer)*") { throw "$($new.Name) has no valid $Name signature ($($sig.Status)). Nothing was installed." }
         }
         & $OnStatus "Installing $Name $($new.Version)..."
-        $code = Wait-Setup (Start-Process -FilePath $setup -ArgumentList $b.Arguments -PassThru)
+        # The installers unpack into TEMP and Helium's leaves its files there: give them this folder, removed below.
+        $temp = $env:TEMP, $env:TMP
+        try { $env:TEMP = $env:TMP = $dir; $p = Start-Process -FilePath $setup -ArgumentList $b.Arguments -PassThru }
+        finally { $env:TEMP, $env:TMP = $temp }
+        $code = Wait-Setup $p
         $v = Get-Installed $Name
         if ($code -ne 0 -or -not $v) { throw "The $Name installer failed (exit code $code)." }
         "$Name $($new.Version) is installed. If it was open, restart it to finish the update."
@@ -181,6 +185,17 @@ if ($List) {
     }
     return
 }
+
+# One at a time: two installers of the same browser get in each other's way.
+$mutex = New-Object Threading.Mutex($false, 'Local\Gamer11BrowserInstaller')
+try { $first = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $first = $true }   # the last one was killed
+if (-not $first) {
+    if (-not $Gui) { throw 'Another browser install is already open.' }
+    Add-Type -AssemblyName System.Windows.Forms
+    [void][Windows.Forms.MessageBox]::Show('"Install a browser" is already open.', 'Install a browser', 'OK', 'Information')
+    return
+}
+
 if ($Browser) { Install-Browser $Browser { param($t) Write-Host $t } $null; return }
 
 # ---------------------------------------------------------------- the window
