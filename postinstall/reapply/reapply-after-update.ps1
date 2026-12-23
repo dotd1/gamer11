@@ -59,6 +59,8 @@ try {
     $failed = @()
 
     $skip = @(if (Test-Path -LiteralPath $skipFile) { Get-Content -LiteralPath $skipFile | ForEach-Object { $_.Trim() } })
+    # Without Vain Start there is nothing to replace the Start menu, and pi.vainstart would fail at every logon.
+    if (-not (Test-Path -LiteralPath "$env:ProgramFiles\vain\Vain Start.exe")) { $skip += 'pi.vainstart' }
     $only = @('pi.vainstart', 'pi.nvtelemetry' | Where-Object { $skip -notcontains $_ })
     if ($only) {
         $status = Join-Path $dir 'PostInstall.only.status'
