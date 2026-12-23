@@ -11,6 +11,7 @@ never stored here.
 | `window-switcher/window-switcher.ini` | Alt+Tab per app, Ctrl+` per window | `%LOCALAPPDATA%\Programs\window-switcher` |
 | `rtss/Profiles/*` | RTSS settings (`Config`), global profile + CS2, Deadlock, KovaaK's profiles | `RivaTuner Statistics Server\Profiles` |
 | `skykakapo/Update-SkyKakapo.ps1` | installs / updates the SkyKakapo browser (desktop shortcut, profile on D: pinned, fx-autoconfig loader carried over on updates). Extensions: [collection](https://addons.mozilla.org/en-US/firefox/collections/20210016/base/) | `C:\Tools` |
+| `browsers/Install-Browser.ps1` | window behind the desktop shortcut **Install a browser**: Thorium, Helium or SkyKakapo, newest version | `C:\Tools` |
 | `timer-res/*` | timer resolution sweep + results | `C:\Tools\timer-res` |
 | `fluentcleaner/settings.json` | FluentCleaner cleaner selection + exclusions (only written when the PC has none yet) | `%APPDATA%\FluentCleaner` |
 | `fluentcleaner/Update-And-Clean.ps1` | daily task: update Winapp2, then `FluentCleaner.Classic.exe --clean` | `C:\Tools\FluentCleaner` |
