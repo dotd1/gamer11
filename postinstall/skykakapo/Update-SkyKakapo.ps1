@@ -262,7 +262,7 @@ function Get-File([string]$url, [string]$out, [string]$label) {
         Unregister-Event skyProg -ErrorAction SilentlyContinue
         $wc.Dispose(); $f.Close(); $f.Dispose()
     }
-    if ($task.IsFaulted) { throw "Download failed: $($task.Exception.InnerException.Message)" }
+    if ($task.IsFaulted) { throw "Download failed: $($task.Exception.GetBaseException().Message)" }
 }
 
 # Sets Key=Value inside [Section] of an ini file, creating section/key/file as needed.

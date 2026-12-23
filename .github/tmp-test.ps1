@@ -99,11 +99,16 @@ switch -Wildcard ($Part) {
         [IO.File]::WriteAllText("$T\u.ps1", "`$env:GH_TOKEN = '$env:GH_TOKEN'; foreach (`$k in 'Startup', 'Desktop', 'Programs') { [void][Environment]::GetFolderPath(`$k, 'Create') }; `$env:TEMP = `$env:TMP = `"`$env:LOCALAPPDATA\Temp`"; New-Item -ItemType Directory -Force `$env:TEMP | Out-Null; `"user `$env:USERNAME admin=`$(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')) `$env:LOCALAPPDATA`"`nforeach (`$b in 'Helium', 'Thorium', 'SkyKakapo') { try { & C:\Tools\Install-Browser.ps1 -Browser `$b 6>&1 } catch { `"ERROR `$_`" } }`n& C:\Tools\Install-Browser.ps1 -List | Out-String`nGet-ChildItem ([Environment]::GetFolderPath('Desktop')) | % Name`n(Get-ChildItem `$env:TEMP -Filter 'g11-browser-*').Count")
         $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -Command `"& C:\Tools\u.ps1 *> C:\Tools\u.txt`"" -Credential $c -LoadUserProfile -WorkingDirectory $T -PassThru; [void]$p.Handle; "finished: $($p.WaitForExit(600000)) code $($p.ExitCode)"; Get-Content "$T\u.txt" | Where-Object { $_ -match '\S' }
     }
-    'path' {
-        $d = "C:\Temp Dir " + [char]0xFC + " [1] & 'x'"; [void][IO.Directory]::CreateDirectory($d); $env:TEMP = $env:TMP = $d; "TEMP=$d"
-        Run "$T\Install-Browser.ps1" '-Browser Helium'; Run "$T\Install-Browser.ps1" '-Browser Thorium'; "  temp left: $(@([IO.Directory]::GetFileSystemEntries($d)).Count)"; Reg 'Helium|^Thorium'
-        'two installs of the same browser at once'; $j = 1, 2 | ForEach-Object { Start-Job { param($ps) & $ps -NoProfile -ExecutionPolicy Bypass -File C:\Tools\Install-Browser.ps1 -Browser Helium 2>&1 | ForEach-Object { "$_" } | Select-Object -Last 3 } -ArgumentList $ps }; $j | Wait-Job -Timeout 240 | Receive-Job | ForEach-Object { "  | $_" }
-        Run "$T\Install-Browser.ps1" '-Browser SkyKakapo'
+    'both-*' {
+        $n = $Part.Substring(5); "$n twice at once"; Get-Date
+        $l = 1, 2 | ForEach-Object { Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File $T\Install-Browser.ps1 -Browser $n" -RedirectStandardOutput "$T\o$_.txt" -RedirectStandardError "$T\e$_.txt" -WindowStyle Hidden -PassThru }
+        $l | ForEach-Object { [void]$_.Handle }
+        foreach ($k in 1, 2) { "run $k finished=$($l[$k-1].WaitForExit(200000)) code=$($l[$k-1].ExitCode)"; Get-Content "$T\o$k.txt", "$T\e$k.txt" | Select-Object -First 8 | ForEach-Object { "  | $_" } }
+        Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'g11-browser|setup\.exe' } | ForEach-Object { "  still running: $($_.CommandLine)" }; Reg $n; Temp
+    }
+    'path*' {
+        $d = "C:\Temp Dir " + [char]0xFC + " & 'x'"; [void][IO.Directory]::CreateDirectory($d); $env:TEMP = $env:TMP = $d; "TEMP=$d"
+        $b = $Part.Substring(5); Run "$T\Install-Browser.ps1" "-Browser $b"; "left:"; [IO.Directory]::GetFileSystemEntries($d); Reg $b; "sky: $(Test-Path "$sky\current\skykakapo.exe")"
     }
 }
 exit 0
