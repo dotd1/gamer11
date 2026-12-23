@@ -32,7 +32,12 @@ $d = Mount-VHD D:\w.vhdx -Passthru | Get-Disk; Initialize-Disk $d.Number -Partit
 $efi = New-Partition $d.Number -Size 260MB -GptType '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}' -DriveLetter S; $efi | Format-Volume -FileSystem FAT32 | Out-Null
 New-Partition $d.Number -UseMaximumSize -DriveLetter W | Format-Volume -FileSystem NTFS | Out-Null
 Expand-WindowsImage -ImagePath $wim.FullName -Index 1 -ApplyPath W:\ | Out-Null
-W:\Windows\System32\bcdboot.exe W:\Windows /s S: /f UEFI | Out-Null
+$ErrorActionPreference = 'Continue'
+& W:\Windows\System32\bcdboot.exe W:\Windows /s S: /f UEFI /v 2>&1 | Select-Object -Last 6 | Out-Host; Say "bcdboot exit $LASTEXITCODE"
+Get-ChildItem S:\ -Recurse -Force -File | Where-Object Name -match '^(BCD|bootmgfw|bootx64)' | ForEach-Object { "$($_.FullName) $($_.Length)" } | Out-Host
+bcdedit.exe /store S:\EFI\Microsoft\Boot\BCD /enum all 2>&1 | Out-Host
+Get-ChildItem W:\Windows\System32\winload.efi | Out-Host
+$ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force W:\Windows\Panther, W:\demo, W:\repo, W:\Windows\Setup\Scripts | Out-Null
 Set-Content W:\demo\notes.txt 'x'; Set-Content W:\demo\run.bat 'x'
 & robocopy.exe $repo W:\repo /E /XD .git /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -58,7 +63,7 @@ try { New-NetNat g11 -InternalIPInterfaceAddressPrefix 10.77.0.0/24 | Out-Null }
 New-VM w -Generation 2 -MemoryStartupBytes 8GB -VHDPath D:\w.vhdx -SwitchName g11 | Out-Null
 Set-VM w -ProcessorCount 4 -StaticMemory -AutomaticCheckpointsEnabled $false -CheckpointType Disabled
 Set-VMFirmware w -FirstBootDevice (Get-VMHardDiskDrive w)
-Start-VM w; Say 'virtual machine started'
+
 $cred = New-Object pscredential 'tester', (ConvertTo-SecureString $pw -AsPlainText -Force)
 function Guest([scriptblock]$b, [object[]]$a) { Invoke-Command -VMName w -Credential $cred -ScriptBlock $b -ArgumentList $a }
 function Wait-Desktop([datetime]$after = [datetime]::MinValue, [int]$min = 25) {
@@ -93,6 +98,20 @@ function OnDesktop([string]$exeArgs, [switch]$Admin, [string]$User = 'tester') {
 function Ui([string]$w, [int]$wait) { OnDesktop "-File C:\repo\.github\tmp-ui.ps1 $w"; Start-Sleep $wait }
 function Show([scriptblock]$b) { Guest $b | ForEach-Object { "      $_" } | Out-Host }
 
+$up = $false
+foreach ($try in 'as is', 'secure boot off', 'boot files from the runner') {
+    if ($try -ne 'as is') { Stop-VM w -TurnOff -Force; Set-VMFirmware w -EnableSecureBoot Off }
+    if ($try -like 'boot files*') {
+        $m = Mount-VHD D:\w.vhdx -Passthru | Get-Disk; $ps = Get-Partition -DiskNumber $m.Number
+        $ps | Format-Table PartitionNumber, DriveLetter, Type, Size | Out-Host
+        $ps | Where-Object { $_.Size -gt 80GB } | Set-Partition -NewDriveLetter W -EA SilentlyContinue; $ps | Where-Object { $_.Size -eq 260MB } | Set-Partition -NewDriveLetter S -EA SilentlyContinue
+        bcdboot.exe W:\Windows /s S: /f UEFI | Out-Host; Dismount-VHD D:\w.vhdx
+    }
+    Start-VM w; Say "started: $try"
+    for ($i = 0; $i -lt 40 -and -not $up; $i++) { Start-Sleep 5; $up = "$((Get-VM w).Heartbeat)" -like 'Ok*' }
+    if ($up) { break }; Shot ('boot-' + ($try -replace ' ', '-'))
+}
+if (-not $up) { throw 'does not boot' }; Say 'Windows is starting'
 Wait-Desktop
 Guest {
     Set-ExecutionPolicy Bypass -Scope LocalMachine -Force -EA SilentlyContinue
