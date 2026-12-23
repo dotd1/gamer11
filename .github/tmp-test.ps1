@@ -31,7 +31,7 @@ if ($Part -like 'cli-*') {
         $ErrorActionPreference = 'Continue'; & $ps -NoProfile -ExecutionPolicy Bypass -File C:\Tools\bad.ps1 -Browser $b 2>&1 | Out-String; "tampered exit $LASTEXITCODE"
     }
 } else {
-    $target = @{ 'gui-thorium' = 'Thorium'; 'gui-sky' = 'SkyKakapo' }[$Part]
+    $target = @{ 'gui-thorium' = 'Thorium'; 'gui-sky' = 'SkyKakapo'; 'gui-sky2' = 'SkyKakapo'; 'gui-sky3' = 'SkyKakapo'; 'gui-cancel' = 'Thorium' }[$Part]
     Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
     Add-Type -Namespace T -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
     $AE = [Windows.Automation.AutomationElement]; $all = [Windows.Automation.Condition]::TrueCondition
@@ -50,8 +50,10 @@ if ($Part -like 'cli-*') {
     $seen = @{}; $sw = [Diagnostics.Stopwatch]::StartNew()
     while ($sw.Elapsed.TotalSeconds -lt 330) {
         foreach ($x in @(Wins)) { try {
-            $t = Texts $x; $key = $x.Current.Name + ($t -replace '[\d.,/]+ MB', '')
+            $t = Texts $x; $key = $x.Current.Name + ($t -replace '[\d.,/ ]+ MB', '')
             if (-not $seen[$key]) { $seen[$key] = 1; "[$([int]$sw.Elapsed.TotalSeconds)s] <$($x.Current.Name)> $t"; Start-Sleep -Milliseconds 600; Shot "w$($seen.Count)" $x
+                if ($Part -eq 'gui-cancel' -and $t -match 'Downloading') { 'closing'; [void][T.U]::PostMessage([IntPtr]$x.Current.NativeWindowHandle, 0x10, [IntPtr]::Zero, [IntPtr]::Zero); Start-Sleep 4
+                    "windows left: $(@(Wins).Count), temp left: $(@(Get-ChildItem $env:TEMP -Filter 'g11-browser-*').Count), thorium: $(Test-Path "$env:LOCALAPPDATA\Thorium"), processes: $(@(Get-CimInstance Win32_Process | Where-Object CommandLine -match 'Install-Browser').Count)"; exit 0 }
                 if ($t -match 'Install stable') { Click $x 'Install stable*' } elseif ($x.Current.Name -eq 'SkyKakapo Updater') { Click $x 'OK' } }
         } catch { "gone: $($_.Exception.Message)" } }
         if ((Texts $w) -match 'is installed\.|not installed\.') { break }
