@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [both-Helium, path-Helium, path-Thorium, open-helium, open-thorium, net-gui, user]
+        part: [hang, both-Helium, gui-helium, gui-thorium, open-helium, open-thorium]
     runs-on: windows-latest
     timeout-minutes: 14
     steps:

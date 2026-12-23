@@ -123,9 +123,13 @@ function Save-File([string]$Url, [string]$OutFile, [scriptblock]$OnProgress) {
     } finally { $res.Dispose() }
 }
 
-function Wait-Setup([Diagnostics.Process]$Process) {
+function Wait-Setup([Diagnostics.Process]$Process, [int]$Minutes) {   # 0 = no limit
     [void]$Process.Handle   # keeps ExitCode readable after the process has ended
-    while (-not $Process.WaitForExit(100)) { if ($Gui) { [Windows.Forms.Application]::DoEvents() } }
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    while (-not $Process.WaitForExit(100)) {
+        if ($Gui) { [Windows.Forms.Application]::DoEvents() }
+        if ($Minutes -and $sw.Elapsed.TotalMinutes -gt $Minutes) { throw "The installer is still not done after $Minutes minutes. Restart the PC and try again." }
+    }
     $Process.ExitCode
 }
 
@@ -171,7 +175,7 @@ function Install-Browser([string]$Name, [scriptblock]$OnStatus, [scriptblock]$On
         $temp = $env:TEMP, $env:TMP
         try { $env:TEMP = $env:TMP = $dir; $p = Start-Process -FilePath $setup -ArgumentList $b.Arguments -PassThru }
         finally { $env:TEMP, $env:TMP = $temp }
-        $code = Wait-Setup $p
+        $code = Wait-Setup $p 10
         $v = Get-Installed $Name
         if ($code -ne 0 -or -not $v) { throw "The $Name installer failed (exit code $code)." }
         "$Name $($new.Version) is installed. If it was open, restart it to finish the update."

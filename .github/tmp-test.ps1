@@ -39,6 +39,9 @@ function Server { Start-Process python -ArgumentList '-I', "$PWD\.github\tmp-ser
 function Mock([string]$case) { $f = "$T\mock-$case.ps1"; [IO.File]::WriteAllText($f, $src.Replace('https://api.github.com/repos/$repo/', $(if ($case -eq 'offline') { 'http://127.0.0.1:8098/' } elseif ($case -eq 'dns') { 'https://no-such-host.invalid/' } else { "http://127.0.0.1:8099/$case/" })).Replace('^thorium_${ThoriumBuild}_', '^thorium_AVX2_')); $f }
 
 switch -Wildcard ($Part) {
+    'hang' { # two Helium installers at once hang: take the lock away and shorten the limit to see the limit work
+        [IO.File]::WriteAllText("$T\Install-Browser.ps1", $auth.Replace('Gamer11BrowserInstaller', "'+`$PID+'").Replace('Wait-Setup $p 10', 'Wait-Setup $p 1')); $Part = 'both-Helium' }
+    'gui-*' { $i = @{ 'gui-thorium' = 0; 'gui-helium' = 1 }[$Part]; $w = Open-Gui "$T\Install-Browser.ps1" $i; Follow @{} 'is installed\.|not installed\.$' 150; Temp; Post $w 0x10; Start-Sleep 2; "  windows after closing: $(@(Wins).Count)" }
     'open-*' {
         $n = @{ 'open-thorium' = 'Thorium'; 'open-helium' = 'Helium' }[$Part]
         if ($n -eq 'Thorium') { $u = 'https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium_AVX2_mini_installer.exe'; $a = '--silent --do-not-launch-chrome'; $exe = "$env:LOCALAPPDATA\Thorium\Application\thorium.exe" }
@@ -100,8 +103,8 @@ switch -Wildcard ($Part) {
         [IO.File]::WriteAllText("$T\u.ps1", "`$env:GH_TOKEN = '$env:GH_TOKEN'; foreach (`$k in 'Startup', 'Desktop', 'Programs') { [void][Environment]::GetFolderPath(`$k, 'Create') }; `$env:TEMP = `$env:TMP = `"`$env:LOCALAPPDATA\Temp`"; New-Item -ItemType Directory -Force `$env:TEMP | Out-Null; `"user `$env:USERNAME admin=`$(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')) `$env:LOCALAPPDATA`"`nforeach (`$b in 'Helium', 'Thorium', 'SkyKakapo') { try { & C:\Tools\Install-Browser.ps1 -Browser `$b 6>&1 } catch { `"ERROR `$_`" } }`n& C:\Tools\Install-Browser.ps1 -List | Out-String`nGet-ChildItem ([Environment]::GetFolderPath('Desktop')) | % Name`n(Get-ChildItem `$env:TEMP -Filter 'g11-browser-*').Count")
         $p = Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -Command `"& C:\Tools\u.ps1 *> C:\Tools\u.txt`"" -Credential $c -LoadUserProfile -WorkingDirectory $T -PassThru; [void]$p.Handle; "finished: $($p.WaitForExit(600000)) code $($p.ExitCode)"; Get-Content "$T\u.txt" | Where-Object { $_ -match '\S' }
     }
-    'both-*' {
-        $n = $Part.Substring(5); "$n twice at once"; Get-Date
+    { $_ -like 'both-*' -or $_ -eq 'hang' } {
+        $n = 'Helium'; "$n twice at once"; Get-Date
         $l = 1, 2 | ForEach-Object { Start-Process $ps "-NoProfile -ExecutionPolicy Bypass -File $T\Install-Browser.ps1 -Browser $n" -RedirectStandardOutput "$T\o$_.txt" -RedirectStandardError "$T\e$_.txt" -WindowStyle Hidden -PassThru }
         $l | ForEach-Object { [void]$_.Handle }
         foreach ($k in 1, 2) { "run $k finished=$($l[$k-1].WaitForExit(200000)) code=$($l[$k-1].ExitCode)"; Get-Content "$T\o$k.txt", "$T\e$k.txt" | Select-Object -First 8 | ForEach-Object { "  | $_" } }
