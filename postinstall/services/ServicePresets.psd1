@@ -33,6 +33,7 @@ Services = @(
     @{ Name='AppXSvc';                Xbox='Manual';   Steam='Manual';   Default='Manual';      Why='installs Store apps' }
     @{ Name='InstallService';         Xbox='Manual';   Steam='Manual';   Default='Manual';      Why='Store installs' }
     @{ Name='wuauserv';               Xbox='Manual';   Steam='Disabled'; Default='Manual';      Why='Windows Update: Store and Game Pass downloads go through it' }
+    @{ Name='UsoSvc';                 Xbox='Manual';   Steam='Manual';   Default='AutoDelayed'; Why='Windows Update scheduling' }
     @{ Name='DoSvc';                  Xbox='Manual';   Steam='Manual';   Default='AutoDelayed'; Why='Store and Game Pass downloads' }
 
     # --- Windows features no Steam or Xbox game uses. Off in both gaming presets, back in Default.
@@ -66,6 +67,50 @@ Services = @(
     @{ Name='NgcCtnrSvc';             Xbox='Disabled'; Steam='Disabled'; Default='Manual';      Why='PIN sign-in' }
     @{ Name='fhsvc';                  Xbox='Disabled'; Steam='Disabled'; Default='Manual';      Why='File History' }
     @{ Name='TrkWks';                 Xbox='Disabled'; Steam='Disabled'; Default='Auto';        Why='shortcuts to moved files' }
+
+    # --- Rarely used Windows services, same rule
+    @{ Name='AppIDSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Application Identity' }
+    @{ Name='autotimesvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Cellular Time' }
+    @{ Name='ConsentUxUserSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='ConsentUX User Service' }
+    @{ Name='DevicePickerUserSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='DevicePicker' }
+    @{ Name='DevicesFlowUserSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='DevicesFlow' }
+    @{ Name='dot3svc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Wired AutoConfig' }
+    @{ Name='DusmSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Auto'; Why='Data Usage' }
+    @{ Name='EapHost'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Extensible Authentication Protocol' }
+    @{ Name='MapsBroker'; Xbox='Disabled'; Steam='Disabled'; Default='AutoDelayed'; Why='Downloaded Maps Manager' }
+    @{ Name='McpManagementService'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='McpManagementService' }
+    @{ Name='MessagingService'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='MessagingService' }
+    @{ Name='MSDTC'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Distributed Transaction Coordinator' }
+    @{ Name='MSiSCSI'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Microsoft iSCSI Initiator Service' }
+    @{ Name='NaturalAuthentication'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Natural Authentication' }
+    @{ Name='NcaSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Network Connectivity Assistant' }
+    @{ Name='NcdAutoSetup'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Network Connected Devices Auto-Setup' }
+    @{ Name='PeerDistSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='BranchCache' }
+    @{ Name='PenService'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='PenService' }
+    @{ Name='PimIndexMaintenanceSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Contact Data' }
+    @{ Name='RetailDemo'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Retail Demo Service' }
+    @{ Name='RmSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Radio Management Service' }
+    @{ Name='SCardSvr'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Smart Card' }
+    @{ Name='ScDeviceEnum'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Smart Card Device Enumeration Service' }
+    @{ Name='SCPolicySvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Smart Card Removal Policy' }
+    @{ Name='SEMgrSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Payments and NFC/SE Manager' }
+    @{ Name='SensorDataService'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Sensor Data Service' }
+    @{ Name='SensorService'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Sensor Service' }
+    @{ Name='SensrSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Sensor Monitoring Service' }
+    @{ Name='smphost'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Microsoft Storage Spaces SMP' }
+    @{ Name='SmsRouter'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Microsoft Windows SMS Router Service.' }
+    @{ Name='SNMPTrap'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='SNMP Trap' }
+    @{ Name='TapiSrv'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Telephony' }
+    @{ Name='UnistoreSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='User Data Storage' }
+    @{ Name='UserDataSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='User Data Access' }
+    @{ Name='WalletService'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='WalletService' }
+    @{ Name='WarpJITSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Warp JIT Service' }
+    @{ Name='wcncsvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Windows Connect Now - Config Registrar' }
+    @{ Name='WEPHOSTSVC'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Windows Encryption Provider Host Service' }
+    @{ Name='wisvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Windows Insider Service' }
+    @{ Name='wlpasvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Local Profile Assistant Service' }
+    @{ Name='WpcMonSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='Parental Controls' }
+    @{ Name='WwanSvc'; Xbox='Disabled'; Steam='Disabled'; Default='Manual'; Why='WWAN AutoConfig' }
 )
 
 # What Deadlock and other Steam games run on. The presets never change these; the script only warns when one is disabled.
