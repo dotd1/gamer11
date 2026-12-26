@@ -75,6 +75,7 @@ Services = @(
     @{ Id='vp.svc.semgr';      Name='SEMgrSvc';           Start=4; Source='Vain-Playbook 05-services.yml (Payments and NFC)' }
     @{ Id='vp.svc.spooler';    Name='Spooler';            Start=4; Source='Vain-Playbook 05-services.yml (Printing)'; Note='printing off; set Spooler back to Automatic to print' }
     @{ Id='vp.svc.printnotify'; Name='PrintNotify';       Start=4; Source='Vain-Playbook 05-services.yml (Printing)' }
+    @{ Id='vp.svc.printdevcfg'; Name='PrintDeviceConfigurationService'; Start=4; Source='BlitzStock 1.3.1 (Printing)'; Note='newer Windows 11 builds only; set it back to Manual to print' }
     # --- RGB / motherboard utilities off: the ACPI WMI driver is how vendor tools (RGB, fan, OC utilities such as
     #     AMD's AOD interface for Ryzen Master) talk to the firmware. Desktop only: laptops need it for hotkeys,
     #     brightness and battery features. Needs a reboot.
