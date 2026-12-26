@@ -14,6 +14,11 @@ Registry = @(
 
     @{ Id='ws.ducking';       Hive='NTUSER';   Key='Software\Microsoft\Multimedia\Audio'; Name='UserDuckingPreference'; Type='DWord'; Data=3; Source='BlitzStock'; Note='other sounds keep their volume during calls (3 = do nothing)' }
     @{ Id='ws.apparchiving';  Hive='SOFTWARE'; Key='Policies\Microsoft\Windows\Appx'; Name='AllowAutomaticAppArchiving'; Type='DWord'; Data=0; Source='BlitzStock'; Note='Windows never archives apps you rarely open' }
+
+    # --- Apps in the Startup folders and Run keys start right after sign-in (TimerSet, window-switcher, RTSS). By default
+    #     Explorer first waits a fixed delay and then until the PC is idle.
+    @{ Id='ws.startupdelay';  Hive='NTUSER';   Key='Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize'; Name='StartupDelayInMSec'; Type='DWord'; Data=0; Source='BlitzStock 1.3.1 (which writes 1)' }
+    @{ Id='ws.startupidle';   Hive='NTUSER';   Key='Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize'; Name='WaitForIdleState'; Type='DWord'; Data=0; Source='BlitzStock 1.3.1' }
 )
 
 FirstLogon = @(
