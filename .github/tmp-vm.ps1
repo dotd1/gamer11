@@ -126,29 +126,24 @@ $logs = { foreach ($n in 'PostInstall.log', 'Reapply.log', 'Reapply.state') { $p
 
 # Startup folder + Run key write their start time; compared with the start of Explorer in the same session.
 Guest {
-    Set-Content C:\t.cmd "@echo off`r`npowershell -NoProfile -Command `"Add-Content C:\starts.txt ('%1 ' + (Get-CimInstance Win32_Process -Filter ('ProcessId=' + (Get-CimInstance Win32_Process -Filter ('ProcessId=' + `$PID)).ParentProcessId)).CreationDate.ToString('o'))`""
+    Set-Content C:\t.cmd "@echo off`r`npowershell -NoProfile -Command `"Add-Content C:\Users\tester\starts.txt ('%1 ' + (Get-CimInstance Win32_Process -Filter ('ProcessId=' + (Get-CimInstance Win32_Process -Filter ('ProcessId=' + `$PID)).ParentProcessId)).CreationDate.ToString('o'))`""
     $s = (New-Object -ComObject WScript.Shell).CreateShortcut('C:\Users\tester\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\t.lnk'); $s.TargetPath = 'C:\t.cmd'; $s.Arguments = 'folder'; $s.WindowStyle = 7; $s.Save()
     Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' tst 'C:\t.cmd run'
 }
 function Measure-Startup([string]$label, [int]$n) {
     for ($k = 1; $k -le $n; $k++) {
-        Guest { Remove-Item C:\starts.txt -EA SilentlyContinue }
+        Guest { Remove-Item C:\Users\tester\starts.txt -EA SilentlyContinue }
         Restart-Guest
-        for ($i = 0; $i -lt 36 -and @(Guest { Get-Content C:\starts.txt -EA SilentlyContinue }).Count -lt 2; $i++) { Start-Sleep 5 }
+        for ($i = 0; $i -lt 24 -and @(Guest { Get-Content C:\Users\tester\starts.txt -EA SilentlyContinue }).Count -lt 2; $i++) { Start-Sleep 5 }
         $r = Guest { $e = (Get-CimInstance Win32_Process -Filter "Name='explorer.exe'" | Sort-Object CreationDate | Select-Object -First 1).CreationDate
-            foreach ($l in Get-Content C:\starts.txt -EA SilentlyContinue) { $w, $t = $l -split ' ', 2; '{0}={1:N1}s' -f $w, ([datetime]::Parse($t, $null, 'RoundtripKind') - $e).TotalSeconds } }
+            foreach ($l in Get-Content C:\Users\tester\starts.txt -EA SilentlyContinue) { $w, $t = $l -split ' ', 2; '{0}={1:N1}s' -f $w, ([datetime]::Parse($t, $null, 'RoundtripKind') - $e).TotalSeconds } }
         Say "$label #${k}: $($r -join '  ')"
+        if (@($r).Count -lt 2) { throw 'no reading: the probe did not run' }
     }
 }
 Restart-Guest; Start-Sleep 60   # first restart after setup is not typical
-Measure-Startup 'default' 5
-Guest { Set-Location C:\repo; & .\Apply-ToThisPC.ps1 -CatalogFile catalog\47-windows-settings.psd1 *>&1 } | ForEach-Object { "      $_" } | Out-Host
-Measure-Startup 'new' 5
-Guest { Remove-Item HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize -Recurse }
-Measure-Startup 'default again' 3
-Show { Get-Service Spooler, PrintNotify, PrintDeviceConfigurationService -EA SilentlyContinue | ForEach-Object { "before: $($_.Name) $($_.Status) $($_.StartType)" } }
-Guest { Set-Location C:\repo; & .\Apply-ToThisPC.ps1 -Only vp.svc.spooler,vp.svc.printnotify,vp.svc.printdevcfg *>&1 } | ForEach-Object { "      $_" } | Out-Host
-Restart-Guest
-Show { Get-Service Spooler, PrintNotify, PrintDeviceConfigurationService -EA SilentlyContinue | ForEach-Object { "after: $($_.Name) $($_.Status) $($_.StartType)" } }
-Check 'printing services off after a restart' (Guest { -not (Get-Service Spooler, PrintNotify, PrintDeviceConfigurationService -EA SilentlyContinue | Where-Object { $_.StartType -ne 'Disabled' -or $_.Status -ne 'Stopped' }) })
+$new = { Guest { Set-Location C:\repo; & .\Apply-ToThisPC.ps1 -CatalogFile catalog\47-windows-settings.psd1 -Only ws.startup* *>&1 } | ForEach-Object { "      $_" } | Out-Host }
+$old = { Guest { Remove-Item HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize -Recurse -EA SilentlyContinue } }
+if ($Part -eq 'ab') { Measure-Startup 'default' 4; & $new; Measure-Startup 'new' 4 }
+else { & $new; Measure-Startup 'new' 4; & $old; Measure-Startup 'default' 4 }
 Say "$script:bad failed"; exit $script:bad

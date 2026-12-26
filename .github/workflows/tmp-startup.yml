@@ -3,7 +3,7 @@ on: { push: { branches: ['claude/project-thread-tili3d'] } }
 permissions: { contents: read }
 jobs:
   vm:
-    strategy: { fail-fast: false, matrix: { part: [startup] } }
+    strategy: { fail-fast: false, matrix: { part: [ab, ba] } }
     runs-on: windows-2025
     timeout-minutes: 90
     steps:
