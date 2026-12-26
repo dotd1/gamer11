@@ -17,6 +17,7 @@ never stored here.
 | `fluentcleaner/Update-And-Clean.ps1` | daily task: update Winapp2, then `FluentCleaner.Classic.exe --clean` | `C:\Tools\FluentCleaner` |
 | `time-sync/time-sync.ps1` | logon task (SYSTEM): asks an NTP server for the time once (SNTP, no Windows Time service), sets the clock if it is 0.5 s+ off, exits. Install with `-Register`; log in `%ProgramData%\gamer11\time-sync.log` | `%ProgramData%\gamer11` (step `pi.timesync` downloads it and runs `-Register`) |
 | `reapply/reapply-after-update.ps1` | logon task (you, elevated): when the Windows build or NVIDIA driver changed, applies again what the update undid | `C:\Windows\Setup\Scripts` (step `pi.reapply` downloads it and runs `-Register`) |
+| `services/*` | Windows service presets: Xbox, Steam games, Default, Undo (see `services/README.md`) | not installed automatically; run the `.bat` files |
 
 Updating a config: change it here, commit, then put the new commit id in `$script:Base` in `catalog/60-postinstall.psd1`.
 
