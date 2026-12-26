@@ -1,0 +1,13 @@
+name: tmp-startup-vm
+on: { push: { branches: ['claude/project-thread-tili3d'] } }
+permissions: { contents: read }
+jobs:
+  vm:
+    strategy: { fail-fast: false, matrix: { part: [startup] } }
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - shell: powershell
+        run: .\.github\tmp-vm.ps1 ${{ matrix.part }}
