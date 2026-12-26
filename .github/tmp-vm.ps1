@@ -146,4 +146,9 @@ Guest { Set-Location C:\repo; & .\Apply-ToThisPC.ps1 -CatalogFile catalog\47-win
 Measure-Startup 'new' 5
 Guest { Remove-Item HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize -Recurse }
 Measure-Startup 'default again' 3
+Show { Get-Service Spooler, PrintNotify, PrintDeviceConfigurationService -EA SilentlyContinue | ForEach-Object { "before: $($_.Name) $($_.Status) $($_.StartType)" } }
+Guest { Set-Location C:\repo; & .\Apply-ToThisPC.ps1 -Only vp.svc.spooler,vp.svc.printnotify,vp.svc.printdevcfg *>&1 } | ForEach-Object { "      $_" } | Out-Host
+Restart-Guest
+Show { Get-Service Spooler, PrintNotify, PrintDeviceConfigurationService -EA SilentlyContinue | ForEach-Object { "after: $($_.Name) $($_.Status) $($_.StartType)" } }
+Check 'printing services off after a restart' (Guest { -not (Get-Service Spooler, PrintNotify, PrintDeviceConfigurationService -EA SilentlyContinue | Where-Object { $_.StartType -ne 'Disabled' -or $_.Status -ne 'Stopped' }) })
 Say "$script:bad failed"; exit $script:bad

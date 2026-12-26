@@ -5,7 +5,7 @@ jobs:
   vm:
     strategy: { fail-fast: false, matrix: { part: [startup] } }
     runs-on: windows-2025
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
