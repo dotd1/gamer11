@@ -187,6 +187,7 @@ No mode deletes Windows Update services. That is what makes nano11 unserviceable
   - classic right-click menu, file extensions shown
   - the Sticky Keys, Toggle Keys and Filter Keys keyboard shortcuts off
   - other sounds keep their volume during calls, no automatic app archiving
+  - startup apps start right after sign-in, without Explorer's built-in wait
 - **Deliberately untouched:** Game Mode, fullscreen optimizations, MMCSS, timer, kernel and scheduler "tweaks".
   The win-config research shows no gain over Windows 11 defaults.
 
