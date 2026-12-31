@@ -1,0 +1,47 @@
+{
+  "hudpp": {
+    "passives": true,
+    "actives": true,
+    "oldBars": true,
+    "barsCL": false,
+    "barsMin": true,
+    "missing": true,
+    "rift": true,
+    "names": false,
+    "buys": true,
+    "gaugesOff": true,
+
+    "mmOp": 100,
+    "mmBg": 70,
+    "mmSize": 95,
+    "mmX": 0,
+    "mmY": 0,
+    "mmRings": true,
+    "mmRingF": 0,
+    "mmRingE": 0,
+    "mmUlt": true,
+
+    "xCustom": true,
+    "xStyle": 7,
+    "xDot": 50,
+    "xDotOp": 100,
+    "xColor": 18,
+
+    "xBody": 50,
+    "xHead": 11,
+    "xDur": 0.1,
+    "xFlash": false,
+    "xNoLines": false,
+    "xLength": 4,
+    "xWidth": 2,
+    "xGap": 7,
+    "xScale": 100,
+    "xOp": 100,
+    "xBorder": 0,
+    "xBorderOp": 0,
+    "xGlow": true
+  },
+  "hideInvestments": {
+    "mode": 0
+  }
+}

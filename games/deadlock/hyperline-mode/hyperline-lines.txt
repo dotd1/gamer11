@@ -1,0 +1,9 @@
+			// HYPERLINE STARTUP BEGIN
+			Game			citadel/hyperline/8f20a32f8e9bbb9c0908006d81027795a59eced3bcf13ad9af06a9cc06344afc
+			Mod			"citadel"
+			Write			"citadel"
+			// HYPERLINE STARTUP END
+			// HYPERLINE PANORAMA BEGIN
+			Game			citadel/hyperline/cbe52537dcd5e82afa6751fb73808f35e6b0be322257f1d91bb7815f99bd8430
+			addonroot			citadel/hyperline_addons
+			// HYPERLINE PANORAMA END

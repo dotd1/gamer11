@@ -8,7 +8,8 @@ rem launcher start avoids that, and this script retries automatically if it stil
 
 rem Use AimMod's fixed WebView2 runtime only if it is installed (a missing folder would break the launcher UI)
 if exist "%LOCALAPPDATA%\AimMod\webview2-fixed\msedgewebview2.exe" set "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=%LOCALAPPDATA%\AimMod\webview2-fixed"
-set "EGL=C:\Program Files\Epic Games\Launcher\Engine\Binaries\Win64\EpicGamesLauncher.exe"
+rem New Epic Games Launcher: a per-user install (the old Program Files launcher was removed)
+set "EGL=%LOCALAPPDATA%\Epic Games\Launcher\EpicGamesLauncher.exe"
 set "CPUJOB=C:\Tools\NoEpicWebHelper\StartInCpuJob.ps1"
 set "FNURI=com.epicgames.launcher://apps/fn%%3A4fe75bbc5a674f4f9b356b5c90567da5%%3AFortnite?action=launch&silent=true"
 set "SETRES=D:\reschange\nvcpl-reschange\nvclp-reschange\NV-SetRes.ps1"
@@ -46,7 +47,7 @@ tasklist /fi "imagename eq FortniteClient-Win64-Shipping.exe" | find /i "Fortnit
 
 rem Only retry if the launcher's newest log shows the known "offline, no login token" failure.
 rem Anything else (e.g. a Fortnite update downloading, slow EAC start) -> leave the launcher alone.
-powershell -NoProfile -Command "$l = Get-ChildItem \"$env:LOCALAPPDATA\com.epicgames.eglv2\logs\EpicGamesLauncher_*.log\" | Sort-Object LastWriteTime | Select-Object -Last 1; if ($l -and (Select-String -Path $l.FullName -Pattern 'ExchangeCodeSkippedOffline' -Quiet)) { exit 1 } else { exit 0 }"
+powershell -NoProfile -Command "$l = Get-ChildItem \"$env:LOCALAPPDATA\com.epicgames.eglv2\",\"$env:LOCALAPPDATA\Epic Games\Launcher\",\"$env:LOCALAPPDATA\EpicGamesLauncher\Saved\Logs\" -Recurse -Filter 'EpicGamesLauncher*.log' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 1; if ($l -and (Select-String -Path $l.FullName -Pattern 'ExchangeCodeSkippedOffline' -Quiet)) { exit 1 } else { exit 0 }"
 if errorlevel 1 (
     if !TRY! lss 4 (
         echo Launcher thought it was offline - retrying...
