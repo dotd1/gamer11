@@ -242,6 +242,13 @@ if (Get-Service -Name NvTelemetryContainer -ErrorAction SilentlyContinue) {   # 
 }
 }
 
+Step 'pi.crossdevice' {
+$k = 'HKLM:\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume'
+if (-not (Test-Path -LiteralPath $k)) { 'this Windows has no Cross Device Resume policy, nothing to do'; return }
+Set-ItemProperty -LiteralPath $k -Name 'value' -Value 1 -Type DWord
+'Cross Device Resume off (DisableCrossDeviceResume = 1)'
+}
+
 Step 'pi.reapply' {
 $dir = "$env:SystemRoot\Setup\Scripts"
 Get-G11File -Url "$Base/PostInstall.ps1" -OutFile "$dir\Reapply-PostInstall.ps1"   # the steps it runs, same commit as this script
