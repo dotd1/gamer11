@@ -13,7 +13,6 @@ The .lnk files point at these paths. Targets on C: are gone after a reinstall un
 | Kill_Steam_Entirely.bat.lnk | `D:\blit\Kill_Steam_Entirely.bat`  |
 | Kill_Steam_WebHelper.bat.lnk | `D:\blit\Kill_Steam_WebHelper.bat`  |
 | KovaaK's.url | `steam://rungameid/824270` |
-| lite-steam.bat.lnk | `D:\blit\lite-steam.bat`  |
 | output.lnk | `C:\Users\Administrator\Documents\proj\csinput\cs-demo-highlight-overlay\output`  |
 | Pomodoro.exe.lnk | `C:\Users\Administrator\Documents\pomodoro\pomodoro-timer\bin\Release\Pomodoro.exe`  |
 | Release.lnk | `C:\Users\Administrator\Documents\proj\fthr\FTHRcapture\x64\Release`  |

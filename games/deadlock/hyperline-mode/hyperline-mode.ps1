@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Hyperline = "$env:LOCALAPPDATA\Programs\Hyperline\hyperline.exe"
-$LiteSteam = "$([Environment]::GetFolderPath('Desktop'))\lite-steam.bat"
+$LiteSteam = "${env:ProgramFiles(x86)}\Steam\steam_lite.ps1"
 $HelperKey = 'HKCU:\Software\NoSteamWebHelper'
 $Latin1 = [Text.Encoding]::GetEncoding(28591)   # keeps every byte as it is
 
@@ -73,7 +73,7 @@ try {
   $started = $true
   Set-Helper 0                         # Steam reads this when it starts, so before the restart
   Add-Lines
-  $p = Start-Process cmd.exe -ArgumentList '/c', "`"$LiteSteam`"" -WindowStyle Hidden -PassThru
+  $p = Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$LiteSteam`"" -WindowStyle Hidden -PassThru
   [void]$p.WaitForExit(90000)
   $end = (Get-Date).AddSeconds(120)    # until Steam is signed in
   while ((Get-Date) -lt $end) {

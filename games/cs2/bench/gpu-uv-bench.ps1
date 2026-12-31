@@ -4,7 +4,7 @@
 param(
     [int]$Cap = 1800,
     [string]$Tag = 'gpu-cap1800',
-    [string]$SteamLauncher = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'lite-steam.bat'),
+    [string]$SteamLauncher = (Join-Path ${env:ProgramFiles(x86)} 'Steam\steam_lite.ps1'),
     [string]$Python = $(if (Test-Path "$PSScriptRoot\tools\python-pkg\tools\python.exe") { "$PSScriptRoot\tools\python-pkg\tools\python.exe" } else { 'python' }),
     [string]$PresentMon = "$PSScriptRoot\tools\PresentMon-1.10.0-x64.exe")
 $repo = $PSScriptRoot
@@ -19,7 +19,7 @@ Start-Sleep 10
 Add-Content $log "Claude processes after close: $(@(Get-Process claude -ea 0).Count)"
 if ($Cap -gt 0) { & nvidia-smi -lgc "0,$Cap" *>> $log } else { & nvidia-smi -rgc *>> $log }
 if (-not (Get-Process steam -ErrorAction SilentlyContinue)) {
-    if (Test-Path $SteamLauncher) { Start-Process cmd.exe -ArgumentList '/c', "`"$SteamLauncher`"" -WindowStyle Minimized } else { Start-Process 'steam://open/main' }
+    if (Test-Path $SteamLauncher) { Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$SteamLauncher`"" -WindowStyle Minimized } else { Start-Process 'steam://open/main' }
     Start-Sleep 120
 }
 $start = Get-Date

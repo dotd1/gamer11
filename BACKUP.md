@@ -31,7 +31,7 @@ Everything else is restored by hand: copy each folder back to the place in the t
 | `fortnite/WindowsClient/` | video settings: GameUserSettings.ini (Epic account id blanked; real file on D:) and Engine.ini. Set the files read-only afterwards if Fortnite keeps resetting them | `%LOCALAPPDATA%\FortniteGame\Saved\Config\WindowsClient` |
 | `fortnite/scripts/` | `FortniteNoEpic.bat` (NoEpicWebHelper + launcher in a CPU job, stretched 1920x1440 while playing, retries the "offline, no login token" launch) and `Epic Games (WebView2 fix).bat` (launcher with AimMod's fixed WebView2). Need `C:\Tools\NoEpicWebHelper` and `D:\reschange` | anywhere; run from a shortcut |
 | `pinned/shortcuts/` | the `Desktop\pinned` shortcuts (+ `reschange-targets` from `D:\reschange`) | `Desktop\pinned` |
-| `pinned/scripts/` | the .bat files the shortcuts open (Kill Steam, lite-steam, d1dash) | already on D: (`D:\blit`, `D:\short\niche`); copies here |
+| `pinned/scripts/` | the .bat files the shortcuts open (Kill Steam, d1dash) and `steam_lite.ps1`, the light Steam launcher | the .bat files are already on D: (`D:\blit`, `D:\short\niche`); copy `steam_lite.ps1` to the Steam folder and run it once, it makes its own desktop shortcut |
 | `pinned/targets.md` | what each shortcut opens | - |
 
 ## SkyKakapo
