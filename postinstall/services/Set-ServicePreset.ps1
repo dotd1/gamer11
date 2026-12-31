@@ -15,6 +15,7 @@ param(
     [Parameter(Mandatory = $true)][ValidateSet('Xbox', 'Steam', 'Default', 'Undo')][string]$Preset,
     [switch]$WhatIf,
     [switch]$Yes,             # don't ask
+    [switch]$Elevated,        # set by the script when it restarts itself as administrator
     [string]$ServicesRoot,    # tests only: a registry key to use in place of the real services
     [string]$BackupFile = (Join-Path $env:ProgramData 'gamer11\services-before.json')
 )
@@ -24,7 +25,9 @@ if ($real) { $ServicesRoot = 'HKLM:\SYSTEM\CurrentControlSet\Services' }
 
 $isAdmin = (New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if ($real -and -not $WhatIf -and -not $isAdmin) {
-    $a = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Preset $Preset -BackupFile `"$BackupFile`""
+    # With UAC switched off, RunAs gives the same rights again: stop here, or it would restart itself forever.
+    if ($Elevated) { Write-Host 'This needs administrator rights, and Windows did not give them. Nothing was changed.' -ForegroundColor Red; if (-not $Yes) { Read-Host 'Press Enter to close' }; exit 1 }
+    $a = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Preset $Preset -Elevated -BackupFile `"$BackupFile`""
     if ($Yes) { $a += ' -Yes' }
     Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList $a -Verb RunAs
     return
