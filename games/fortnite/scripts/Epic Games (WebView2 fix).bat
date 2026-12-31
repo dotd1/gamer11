@@ -16,4 +16,4 @@ taskkill /f /im EpicWebHelper.exe >nul 2>&1
 rem Start NoEpicWebHelper (freezes the launcher's WebView2 UI while Fortnite runs; only one copy ever runs)
 start "" "C:\Tools\NoEpicWebHelper\NoEpicWebHelper.exe"
 
-start "" "C:\Program Files\Epic Games\Launcher\Engine\Binaries\Win64\EpicGamesLauncher.exe"
+start "" "%LOCALAPPDATA%\Epic Games\Launcher\EpicGamesLauncher.exe"
