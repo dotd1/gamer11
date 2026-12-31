@@ -56,7 +56,7 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 | --- | --- | --- |
 | Visual C++ + DirectX runtimes (`pi.runtimes`) | Microsoft: the newest Visual C++ v14 (2015 and later) x64 + x86, and the DirectX June 2010 libraries. The Visual C++ links change with every release, so each file must have a valid Microsoft signature instead of a pinned hash | none; skipped when already installed. The installers are deleted afterwards |
 | NVIDIA telemetry off (`pi.nvtelemetry`) | two registry values, the `NvTmMon*` / `NvTmRep*` scheduled tasks and the old telemetry service | no driver file is touched; does nothing without an NVIDIA driver |
-| Cross Device Resume off (`pi.crossdevice`) | Microsoft's `DisableCrossDeviceResume` policy value | does nothing on a Windows version without that policy |
+| Cross Device Resume off (`pi.crossdevice`) | an Image File Execution Options entry that opens `systray.exe` instead, plus Microsoft's `DisableCrossDeviceResume` policy (Windows still starts the program with only the policy) | also renames `CrossDeviceResume.exe.disabled` back, so Windows doesn't show "cannot find" at sign-in |
 | re-apply after updates (`pi.reapply`) | `postinstall\reapply` | logon task, see "After a Windows update" |
 | Vain Tools (Toolbox, Governor, Start, Shell) | official `VainUpdater.exe` from flashhez/VainTools, pinned commit + SHA-256 | Vain Governor rules (`postinstall/vain/VainGovernor.reg`, profile vainv3); Vain Start replaces the Windows Start menu and Search (see below) |
 | TimerSet | OtaK/timertool-rs v0.4.0, SHA-256 | starts at logon with `-t 5065` (your best sweep value) |

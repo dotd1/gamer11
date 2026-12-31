@@ -243,10 +243,23 @@ if (Get-Service -Name NvTelemetryContainer -ErrorAction SilentlyContinue) {   # 
 }
 
 Step 'pi.crossdevice' {
+# Windows starts CrossDeviceResume.exe at every sign-in, also with the DisableCrossDeviceResume policy on. If the file was
+# renamed, or its Image File Execution Options "Debugger" points to a program that doesn't exist, every boot shows
+# "Windows cannot find ...\CrossDeviceResume.exe". So the file keeps its name and the Debugger is systray.exe, which exits at once.
+$exe = "$env:SystemRoot\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe"
+if (-not (Test-Path -LiteralPath $exe) -and (Test-Path -LiteralPath "$exe.disabled")) {
+    # Owned by TrustedInstaller: Administrators take ownership of this one file to rename it.
+    & takeown.exe /F "$exe.disabled" /A 2>&1 | Out-Null
+    & icacls.exe "$exe.disabled" /grant '*S-1-5-32-544:F' /Q 2>&1 | Out-Null
+    Rename-Item -LiteralPath "$exe.disabled" -NewName 'CrossDeviceResume.exe'
+    'CrossDeviceResume.exe.disabled renamed back to CrossDeviceResume.exe'
+}
+$k = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CrossDeviceResume.exe'
+if (-not (Test-Path -LiteralPath $k)) { New-Item -Path $k -Force | Out-Null }
+Set-ItemProperty -LiteralPath $k -Name 'Debugger' -Value "$env:SystemRoot\System32\systray.exe" -Type String
+'CrossDeviceResume.exe opens systray.exe instead'
 $k = 'HKLM:\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume'
-if (-not (Test-Path -LiteralPath $k)) { 'this Windows has no Cross Device Resume policy, nothing to do'; return }
-Set-ItemProperty -LiteralPath $k -Name 'value' -Value 1 -Type DWord
-'Cross Device Resume off (DisableCrossDeviceResume = 1)'
+if (Test-Path -LiteralPath $k) { Set-ItemProperty -LiteralPath $k -Name 'value' -Value 1 -Type DWord; 'DisableCrossDeviceResume policy = 1' }
 }
 
 Step 'pi.reapply' {
