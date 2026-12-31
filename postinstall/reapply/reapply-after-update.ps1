@@ -2,6 +2,7 @@
 # build and the NVIDIA driver version with the ones it last ran for. Same: it exits. Different: it applies again:
 #   pi.vainstart     Windows Start menu and Search off (an update puts the two programs back)
 #   pi.nvtelemetry   NVIDIA telemetry off (a new driver turns it on again)
+#   pi.crossdevice   Cross Device Resume off (an update can reset the policy value)
 #   the scheduled tasks that setup disabled (read from Specialize.ps1, so only what this PC was built with)
 # It runs the PostInstall.ps1 copy saved next to it: nothing is downloaded, and it works offline.
 #
@@ -61,7 +62,7 @@ try {
     $skip = @(if (Test-Path -LiteralPath $skipFile) { Get-Content -LiteralPath $skipFile | ForEach-Object { $_.Trim() } })
     # Without Vain Start there is nothing to replace the Start menu, and pi.vainstart would fail at every logon.
     if (-not (Test-Path -LiteralPath "$env:ProgramFiles\vain\Vain Start.exe")) { $skip += 'pi.vainstart' }
-    $only = @('pi.vainstart', 'pi.nvtelemetry' | Where-Object { $skip -notcontains $_ })
+    $only = @('pi.vainstart', 'pi.nvtelemetry', 'pi.crossdevice' | Where-Object { $skip -notcontains $_ })
     if ($only) {
         $status = Join-Path $dir 'PostInstall.only.status'
         Remove-Item -LiteralPath $status -Force -ErrorAction SilentlyContinue
