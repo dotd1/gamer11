@@ -16,3 +16,9 @@ games/cs2/spikewatch/spikes/
 games/cs2/spikewatch/PresentMon/
 __pycache__/
 oc/ryzen-smu-cli/
+
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Built by apps/thorium/Build.ps1
+/apps/thorium/ThoriumFrameless.exe
