@@ -1,0 +1,37 @@
+name: tmp-crossdevice
+on: { push: { branches: [claude/project-thread-3vzhlt] } }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = "$env:SystemRoot\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe"
+          $ifeo = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\CrossDeviceResume.exe'
+          "real exe on this runner: $(Test-Path $exe)"
+          New-Item -ItemType Directory -Force (Split-Path $exe), C:\Windows\Setup\Scripts | Out-Null
+          if (-not (Test-Path $exe)) { Copy-Item C:\Windows\System32\where.exe $exe }
+          function Launch { try { $p = Start-Process $exe -PassThru; Start-Sleep 2; "started" } catch { "FAILED: $($_.Exception.Message)" } }
+          function RunStep { .\postinstall\PostInstall.ps1 -Only pi.crossdevice; $s = (Get-Content C:\Windows\Setup\Scripts\PostInstall.only.status -Raw).Trim(); "status: $s"; if ($s -ne 'ok') { throw 'step failed' } }
+          # the state the PC was in
+          takeown.exe /F $exe /A | Out-Null; icacls.exe $exe /grant '*S-1-5-32-544:F' /Q | Out-Null
+          Rename-Item $exe CrossDeviceResume.exe.disabled
+          icacls.exe "$exe.disabled" /setowner 'NT SERVICE\TrustedInstaller' | Out-Null
+          New-Item $ifeo -Force | Out-Null
+          Set-ItemProperty $ifeo Debugger 'C:\Windows\System32\blocked-by-user.exe'
+          $before = Launch; "before: $before"
+          if ($before -eq 'started') { throw 'did not reproduce the error' }
+          RunStep
+          $after = Launch; "after: $after"
+          if ($after -ne 'started') { throw 'still broken' }
+          if (-not (Test-Path $exe) -or (Test-Path "$exe.disabled")) { throw 'file name not restored' }
+          "debugger: $((Get-ItemProperty $ifeo).Debugger)"
+          RunStep   # second run
+          "again: $(Launch)"
+          Get-Content C:\Windows\Setup\Scripts\PostInstall.log
+      - shell: powershell
+        run: .\gamer11.ps1 -SelfTest; exit $LASTEXITCODE
