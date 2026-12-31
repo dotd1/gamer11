@@ -11,7 +11,7 @@ param(
     [int]$Runs = 3,
     [string]$Configs = 'gm0+1-7@high',
     [int]$WaitSeconds = 150,   # after logon: let Steam log in and GPU tools apply their profile
-    [string]$SteamLauncher = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'lite-steam.bat'),
+    [string]$SteamLauncher = (Join-Path ${env:ProgramFiles(x86)} 'Steam\steam_lite.ps1'),
     [string]$Python = $(if (Test-Path "$PSScriptRoot\tools\python-pkg\tools\python.exe") { "$PSScriptRoot\tools\python-pkg\tools\python.exe" } else { 'python' }),
     [string]$PresentMon = "$PSScriptRoot\tools\PresentMon-1.10.0-x64.exe",
     [string]$Rtss = 'C:\Program Files (x86)\RivaTuner Statistics Server\RTSS.exe',
@@ -36,8 +36,8 @@ $hags = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDriver
 "bench $Tag start $(Get-Date); HwSchMode=$hags (1 = HAGS off, 2 = on)" | Out-File $log
 Get-Process claude -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 if (-not (Get-Process steam -ErrorAction SilentlyContinue)) {
-    # lite-steam.bat restarts Steam when it is already running, so only call it when it is not
-    if (Test-Path $SteamLauncher) { Start-Process cmd.exe -ArgumentList '/c', "`"$SteamLauncher`"" -WindowStyle Minimized }
+    # steam_lite.ps1 restarts Steam when it is already running, so only call it when it is not
+    if (Test-Path $SteamLauncher) { Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$SteamLauncher`"" -WindowStyle Minimized }
     else { Start-Process 'steam://open/main' }
 }
 Start-Sleep $WaitSeconds

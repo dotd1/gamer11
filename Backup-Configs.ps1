@@ -141,7 +141,7 @@ Write-Host 'pinned'
 $pin = "$env:USERPROFILE\Desktop\pinned"
 Copy-G11 $pin "$repo\games\pinned\shortcuts" -Exclude 'desktop.ini'
 Copy-G11 'D:\reschange' "$repo\games\pinned\shortcuts\reschange-targets" -Include '*.lnk'
-foreach ($f in 'D:\blit\Kill_Steam_Entirely.bat', 'D:\blit\Kill_Steam_WebHelper.bat', 'D:\blit\lite-steam.bat', 'D:\short\niche\d1dash.bat') {
+foreach ($f in 'D:\blit\Kill_Steam_Entirely.bat', 'D:\blit\Kill_Steam_WebHelper.bat', "${env:ProgramFiles(x86)}\Steam\steam_lite.ps1", 'D:\short\niche\d1dash.bat') {
     Copy-G11 $f "$repo\games\pinned\scripts\$(Split-Path -Leaf $f)"
 }
 $sh = New-Object -ComObject WScript.Shell
