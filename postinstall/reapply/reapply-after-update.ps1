@@ -2,7 +2,7 @@
 # build and the NVIDIA driver version with the ones it last ran for. Same: it exits. Different: it applies again:
 #   pi.vainstart     Windows Start menu and Search off (an update puts the two programs back)
 #   pi.nvtelemetry   NVIDIA telemetry off (a new driver turns it on again)
-#   pi.crossdevice   Cross Device Resume off (an update can reset the policy value)
+#   pi.crossdevice   Cross Device Resume off without a "cannot find" error at sign-in (an update can undo it)
 #   the scheduled tasks that setup disabled (read from Specialize.ps1, so only what this PC was built with)
 # It runs the PostInstall.ps1 copy saved next to it: nothing is downloaded, and it works offline.
 #
