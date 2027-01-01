@@ -308,6 +308,7 @@ foreach ($f in 'Config', 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTra
 }
 $action = New-ScheduledTaskAction -Execute "$rt\RTSS.exe" -Argument '/s'
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)
+$trigger.Delay = 'PT30S'   # Vain Shell has to be up first
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Highest
 Register-ScheduledTask -TaskName 'RTSS' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
 }
