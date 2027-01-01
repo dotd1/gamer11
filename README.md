@@ -62,7 +62,7 @@ These are the tools it installs, the way the Vain Playbook installs Vain Tools:
 | TimerSet | OtaK/timertool-rs v0.4.0, SHA-256 | starts at logon with `-t 5065` (your best sweep value) |
 | Timer sweep | `postinstall/timer-res` | copied to `C:\Tools\timer-res`, never run automatically |
 | window-switcher | sigoden/window-switcher v1.19.0, SHA-256 | your `window-switcher.ini`, starts at logon |
-| RivaTuner Statistics Server | winget `Guru3D.RTSS` | your Global + per-game profiles, starts at logon |
+| RivaTuner Statistics Server | winget `Guru3D.RTSS` | your Global + per-game profiles, starts 30 seconds after logon (Vain Shell has to be up first) |
 | resmatch | dotd1/resmatch v0.1.0 release, SHA-256 | autostart via `resmatch --install` |
 | SkyKakapo | `Update-SkyKakapo.ps1` (hash-checks the browser itself), update check at logon | desktop shortcut "Apply SkyKakapo customizations" runs `install.ps1` from dotd1/firefox-profile. Start the browser once first, so a profile exists. |
 | LGHUB Toggle | gitlab.com/9dotd1/lghubdisable, pinned commit + SHA-256 | Start-menu shortcut, run as admin |

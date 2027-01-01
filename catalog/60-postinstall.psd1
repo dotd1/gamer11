@@ -275,7 +275,7 @@ if ($running) { Start-Process -FilePath "$dir\window-switcher.exe" -WorkingDirec
 '@ }
 
     @{ Id='pi.rtss'; When=@{ PostInstall='On' }; Source='winget Guru3D.RTSS'
-       Note='RivaTuner Statistics Server from winget (Guru3D does not allow re-hosting) + your Global and per-game profiles, starts at logon'
+       Note='RivaTuner Statistics Server from winget (Guru3D does not allow re-hosting) + your Global and per-game profiles, starts 30 seconds after logon'
        Script=@'
 $wg = Get-G11Winget
 if (-not $wg) { throw 'winget is not available' }
@@ -291,6 +291,7 @@ foreach ($f in 'Config', 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTra
 }
 $action = New-ScheduledTaskAction -Execute "$rt\RTSS.exe" -Argument '/s'
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)
+$trigger.Delay = 'PT30S'   # Vain Shell has to be up first
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Highest
 Register-ScheduledTask -TaskName 'RTSS' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
 '@ }
