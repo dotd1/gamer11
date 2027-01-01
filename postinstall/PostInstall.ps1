@@ -308,9 +308,11 @@ foreach ($f in 'Config', 'Global', 'CS2.exe.cfg', 'Deadlock.exe.cfg', 'FPSAimTra
 }
 $action = New-ScheduledTaskAction -Execute "$rt\RTSS.exe" -Argument '/s'
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)
-$trigger.Delay = 'PT30S'   # Vain Shell has to be up first
+$trigger.Delay = 'PT30S'   # the replacement shell has to be up first
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Highest
-Register-ScheduledTask -TaskName 'RTSS' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
+# Not named 'RTSS': RTSS manages a task of that name itself (StartWithWindows in Config, 0 here), without a delay.
+Unregister-ScheduledTask -TaskName 'RTSS' -Confirm:$false -ErrorAction SilentlyContinue
+Register-ScheduledTask -TaskName 'RTSS delayed start' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
 }
 
 Step 'pi.resmatch' {
